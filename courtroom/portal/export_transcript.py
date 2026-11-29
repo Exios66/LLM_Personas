@@ -12,6 +12,7 @@ Output defaults to portal/exports/<basename>.html
 """
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -212,9 +213,12 @@ def apply_personality_styling(html: str) -> str:
         (r"\b(NO)\b", "vote-no"),
         (r"\b(ABSTAIN|RECUSED)\b", "vote-abstain"),
     ]
-    for pattern, cls in patterns:
-        html = re.sub(pattern, rf'<span class="{cls}">\1</span>', html)
-    return html
+    # Style prose only: leave tags/attributes and <pre>/<code> content untouched.
+    segments = re.split(r"(<pre[\s\S]*?</pre>|<code[\s\S]*?</code>|<[^>]+>)", html)
+    for i in range(0, len(segments), 2):  # even indexes are text between tags
+        for pattern, cls in patterns:
+            segments[i] = re.sub(pattern, rf'<span class="{cls}">\1</span>', segments[i])
+    return "".join(segments)
 
 
 def resolve_transcript_path(raw: str) -> Path:
@@ -226,10 +230,10 @@ def resolve_transcript_path(raw: str) -> Path:
     src = Path(raw)
     if src.is_absolute():
         return src
-    rel = raw.lstrip("/")
-    if rel.startswith("courtroom/"):
-        rel = rel[len("courtroom/") :]
-    return BASE_DIR / rel
+    parts = Path(os.path.normpath(raw)).parts  # folds "./" and "//"
+    if parts and parts[0] == "courtroom":
+        parts = parts[1:]
+    return BASE_DIR.joinpath(*parts)
 
 
 def extract_title(md_path: Path, content: str) -> str:

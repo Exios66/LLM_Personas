@@ -27,6 +27,12 @@ def _patch_calendar_year(monkeypatch: pytest.MonkeyPatch, year: int) -> None:
     monkeypatch.setattr(litigation_run, "datetime", FixedDatetime)
 
 
+@pytest.fixture(autouse=True)
+def _pin_calendar_year(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every test here expects 2026 values; never depend on the real clock."""
+    _patch_calendar_year(monkeypatch, 2026)
+
+
 def _case_no(content: str) -> str:
     match = re.search(r"\*\*Case No\.:\*\*\s*(.+)", content)
     assert match is not None, content

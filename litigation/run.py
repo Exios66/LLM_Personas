@@ -88,7 +88,6 @@ def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:
     """
     import yaml
 
-    calendar_year = datetime.now().strftime("%Y")
     REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     # O_CREAT without O_TRUNC creates a missing registry atomically and never
@@ -98,6 +97,9 @@ def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:
     with os.fdopen(fd, "r+", encoding="utf-8") as registry_file:
         _lock_registry_file(registry_file)
         try:
+            # Sample the year under the lock: a year read before waiting on the
+            # lock could look like a rollover *backwards* and reset counters.
+            calendar_year = datetime.now().strftime("%Y")
             registry_file.seek(0)
             raw = registry_file.read()
             data = yaml.safe_load(raw) or {}

@@ -96,6 +96,7 @@ def test_run_checks_alerts_on_invalid_override_proof(
     actions_path = tmp_path / "executive_actions.log"
     secret_path = tmp_path / ".executive_secret"
     secret_path.write_bytes(bytes.fromhex("99" * 32))
+    monkeypatch.delenv("EXECUTIVE_PROOF_SECRET", raising=False)
 
     proof = OverrideProof.generate(
         "2026-DEL-001",
@@ -113,7 +114,9 @@ def test_run_checks_alerts_on_invalid_override_proof(
 
     monkeypatch.setattr(watchdog, "JudicialLog", lambda: JudicialLog(log_path=log_path))
     monkeypatch.setattr(watchdog, "_actions_log_path", lambda: actions_path)
-    monkeypatch.setenv("EXECUTIVE_PROOF_SECRET", "99" * 64)
+    # Same key on both sides, so only the ruling-ID mismatch can fail the proof.
+    monkeypatch.setenv("EXECUTIVE_PROOF_SECRET", "99" * 32)
+    assert OverrideProof.verify(proof, "2026-DEL-001", "emergency") is not None
 
     ok, alerts = watchdog.run_checks()
     assert ok is False
@@ -183,3 +186,28 @@ def test_judicial_ruling_ids_not_tied_to_2026() -> None:
 
     ids = watchdog._judicial_ruling_ids(FakeLog())
     assert {"2027-DEL-004-001", "2030-ARCH-012"} <= ids
+
+
+def test_run_checks_verifies_proof_on_non_override_label(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A proof attached to an 'execute' action must still be verified."""
+    log_path = tmp_path / "judicial_decisions.log"
+    actions_path = tmp_path / "executive_actions.log"
+    log = JudicialLog(log_path=log_path)
+    log.append("2026-DEL-007: approved matter", compute_ruling_hash("r"), "src.md")
+
+    _write_action(
+        actions_path,
+        action_type="execute",
+        ruling_id="2026-DEL-007",
+        description="deploy",
+        override_proof="2026-05-25T12:00:00+00:00||" + "0" * 64,
+    )
+    monkeypatch.setattr(watchdog, "JudicialLog", lambda: JudicialLog(log_path=log_path))
+    monkeypatch.setattr(watchdog, "_actions_log_path", lambda: actions_path)
+    monkeypatch.setenv("EXECUTIVE_PROOF_SECRET", "11" * 32)
+
+    ok, alerts = watchdog.run_checks()
+    assert ok is False
+    assert any("Invalid override proof" in a for a in alerts)

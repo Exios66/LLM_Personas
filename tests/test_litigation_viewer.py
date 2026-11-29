@@ -49,3 +49,12 @@ def test_resolve_transcript_prefers_exact_suffix_over_broader_match(tmp_path: Pa
     ]
     resolved = _resolve_transcript("bar", rows)
     assert resolved == bar
+
+
+def test_resolve_transcript_ambiguous_prefix_prefers_newest() -> None:
+    rows = [  # newest-first, as _collect_transcripts returns them
+        (Path("2026-06-30-important-review.md"), "2026-06-30", "Important Review"),
+        (Path("2026-06-01-a.md"), "2026-06-01", "A"),
+    ]
+    assert _resolve_transcript("2026-06", rows) == Path("2026-06-30-important-review.md")
+    assert _resolve_transcript("2026-06-01-a", rows) == Path("2026-06-01-a.md")

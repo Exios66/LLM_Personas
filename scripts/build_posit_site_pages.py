@@ -136,6 +136,8 @@ def write_page(src: Path, dest: Path, title: str) -> None:
     # Drop leading H1 if it duplicates the Quarto title
     body = re.sub(r"^#\s+.+\n+", "", raw, count=1)
     body = rewrite_wiki_links(body)
+    # The portal README is published as courtroom/portal.md, not a directory.
+    body = body.replace("../courtroom/portal/README.md", "../courtroom/portal.md")
     body = neutralize_yaml_breaks(body)
     body = strip_emoji_heading_noise(body)
     dest.parent.mkdir(parents=True, exist_ok=True)

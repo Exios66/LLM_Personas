@@ -123,7 +123,9 @@ def run_checks() -> tuple[bool, list[str]]:
         action_type = a.get("action_type", "").lower()
         proof = a.get("override_proof")
 
-        if "override" in action_type:
+        # Verify every record that carries a proof, whatever its label; an
+        # override-labelled record without one is itself an alert.
+        if proof or "override" in action_type:
             if not proof:
                 alerts.append(f"Override action without proof: ruling_id={rid}")
                 continue

@@ -93,3 +93,23 @@ def test_secret_file_and_env_produce_same_key(tmp_path, monkeypatch) -> None:
 
     monkeypatch.setenv(SECRET_ENV, hex_secret)
     assert OverrideProof.verify(proof, "2027-DEL-001", "emergency") is not None
+
+
+def test_legacy_text_key_proofs_still_verify(tmp_path, monkeypatch) -> None:
+    """Proofs made before hex decoding (key = the file's hex text bytes) stay valid."""
+    import hashlib
+    import hmac as hmac_mod
+
+    from executive.proof import SECRET_ENV, SEPARATOR, OverrideProof, _payload
+
+    monkeypatch.delenv(SECRET_ENV, raising=False)
+    secret_path = tmp_path / ".executive_secret"
+    hex_text = OverrideProof.generate_secret_file(secret_path)
+    ts = "2026-03-01T00:00:00+00:00"
+    legacy_sig = hmac_mod.new(
+        hex_text.encode("ascii"), _payload("2026-DEL-003", "legacy", ts), hashlib.sha256
+    ).hexdigest()
+    legacy_proof = f"{ts}{SEPARATOR}{legacy_sig}"
+
+    assert OverrideProof.verify(legacy_proof, "2026-DEL-003", "legacy", secret_path=secret_path) == ts
+    assert OverrideProof.verify(legacy_proof, "2026-DEL-004", "legacy", secret_path=secret_path) is None

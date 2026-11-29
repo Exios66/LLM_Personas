@@ -18,6 +18,22 @@ SECRET_ENV = "EXECUTIVE_PROOF_SECRET"
 DEFAULT_SECRET_PATH = Path(__file__).resolve().parent / ".executive_secret"
 
 
+def _secret_candidates(secret_path=None) -> list:
+    """Keys to try when verifying, current representation first.
+
+    Before 2026-11 a hex secret *file* was used as raw text bytes (while the env
+    var was hex-decoded). New proofs use the decoded key so both sources agree;
+    verification still accepts the legacy text-bytes key so proofs issued
+    earlier stay valid.
+    """
+    current = _get_secret(secret_path)
+    if os.environ.get(SECRET_ENV):
+        return [current]
+    path = Path(secret_path) if secret_path else DEFAULT_SECRET_PATH
+    legacy = path.read_bytes().strip()
+    return [current] if legacy == current else [current, legacy]
+
+
 def _get_secret(secret_path=None):
     """Load secret from env or file. Raises if not found."""
     if os.environ.get(SECRET_ENV):
@@ -110,11 +126,11 @@ class OverrideProof:
             return None
         timestamp, signature = parts
 
-        secret = _get_secret(secret_path)
         payload = _payload(ruling_id, override_reason, timestamp)
-        expected = hmac.new(secret, payload, hashlib.sha256).hexdigest()
-        if hmac.compare_digest(expected, signature):
-            return timestamp
+        for secret in _secret_candidates(secret_path):
+            expected = hmac.new(secret, payload, hashlib.sha256).hexdigest()
+            if hmac.compare_digest(expected, signature):
+                return timestamp
         return None
 
     @staticmethod

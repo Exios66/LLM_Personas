@@ -38,3 +38,14 @@ def test_ambiguous_legacy_case_ids_are_not_linked() -> None:
 
 def test_committed_portfolio_output_is_current() -> None:
     assert bpd.main(["--check"]) == 0
+
+
+def test_unanimous_rejection_counts_as_unanimous(monkeypatch) -> None:
+    rows = [
+        {"case_id": "X-1", "date": "2026-01-01", "status": "BINDING", "tally": {"yes": 0, "no": 5, "abstain": 0}, "votes": []},
+        {"case_id": "X-2", "date": "2026-01-02", "status": "BINDING", "tally": {"yes": 4, "no": 0, "abstain": 0}, "votes": []},
+        {"case_id": "X-3", "date": "2026-01-03", "status": "BINDING", "tally": {"yes": 1, "no": 4, "abstain": 0}, "votes": []},
+    ]
+    monkeypatch.setattr(bpd, "rulings", lambda: rows)
+    stats = bpd.build()["stats"]
+    assert (stats["unanimous"], stats["split"]) == (2, 1)

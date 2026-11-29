@@ -71,3 +71,21 @@ def test_md_to_html_does_not_italicise_snake_case_prose():
     mod = _load_export_module()
     html = mod.md_to_html("see state_schema_file and other_name here\n")
     assert "<em>" not in html
+
+
+def test_resolve_transcript_path_normalizes_dot_and_double_slash():
+    mod = _load_export_module()
+    expected = REPO_ROOT / "courtroom" / "transcripts" / "a.md"
+    assert mod.resolve_transcript_path("./courtroom/transcripts/a.md") == expected
+    assert mod.resolve_transcript_path("courtroom//transcripts/a.md") == expected
+    assert mod.resolve_transcript_path("transcripts/a.md") == expected
+
+
+def test_personality_styling_skips_tags_and_code():
+    mod = _load_export_module()
+    html = '<p>The ARCHITECT voted NO.</p><pre><code class="language-NO">NO = 1</code></pre><code>YES</code>'
+    out = mod.apply_personality_styling(html)
+    assert '<span class="p-architect">ARCHITECT</span>' in out
+    assert '<span class="vote-no">NO</span>.' in out
+    assert '<pre><code class="language-NO">NO = 1</code></pre>' in out
+    assert "<code>YES</code>" in out

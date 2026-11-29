@@ -80,11 +80,12 @@ the court voted 1-4-0 against a contempt finding, distinguishing an evasive
 *style* from obstructive *conduct*. The Debugger's lone dissent ("evasion and
 reframing constitute contempt by conduct") is preserved in the record.
 
-**Hard, current topics.** The July 2026 docket took on four F4–F5 matters with
-specialists seated: default-deny controls for agents mutating production
-(APMS, 7-0-0), staged governance for open-weight frontier model releases
-(SCG, 6-0-1), authentication of agent-authored legal filings (AFAP, 7-0-0), and
-a special inquiry into agentic cyber-attribution.
+**Hard, current topics.** The July 2026 docket took on four F4–F5 matters. Three
+voted matters seated specialists: default-deny controls for agents mutating
+production (APMS, 7-0-0), staged governance for open-weight frontier model
+releases (SCG, 6-0-1), and authentication of agent-authored legal filings (AFAP,
+7-0-0). The fourth, a non-voting special inquiry into agentic cyber-attribution,
+heard expert witnesses only.
 
 ## Engineering
 

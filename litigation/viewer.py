@@ -96,16 +96,28 @@ def _matches_transcript_query(name: str, path: Path) -> bool:
 
 
 def _resolve_transcript(name: str, rows: List[Tuple[Path, str, str]]) -> Optional[Path]:
-    """Pick the best transcript path for a query name."""
+    """Pick the best transcript path for a query name.
+
+    Precedence: exact file name/stem, then exact topic (the stem without its
+    date or timestamp prefix, so ``bar`` picks ``…-bar`` over ``…-foo-bar``),
+    then the newest remaining match (``rows`` is newest-first), so
+    ``show 2026-06`` opens the latest June transcript.
+    """
     matches = [r for r in rows if _matches_transcript_query(name, r[0])]
     if not matches:
         return None
     exact = [m for m in matches if m[0].stem == name or m[0].name == name]
     if exact:
         return exact[0][0]
-    if len(matches) > 1:
-        matches.sort(key=lambda r: len(r[0].stem))
+    topic = [m for m in matches if _topic_of(m[0].stem) == name]
+    if topic:
+        return topic[0][0]
     return matches[0][0]
+
+
+def _topic_of(stem: str) -> str:
+    """Strip a ``YYYY-MM-DD-`` or ``YYYYMMDD_HHMMSS_`` prefix from a stem."""
+    return re.sub(r"^(?:\d{4}-\d{2}-\d{2}-|\d{8}_\d{6}_)", "", stem)
 
 
 def cmd_list(plain: bool) -> None:

@@ -359,15 +359,34 @@ def dissents(rs: List[dict]) -> List[dict]:
     return out
 
 
+def _tracked_files(pattern: str) -> List[Path]:
+    """Repository files tracked by git (ignores local venvs and build output).
+
+    Falls back to a filesystem scan that skips hidden, venv and build dirs when
+    git is unavailable (e.g. an exported tarball).
+    """
+    import subprocess
+
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "-z", "--", pattern],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout
+        return sorted(ROOT / f for f in out.split("\0") if f and (ROOT / f).is_file())
+    except (OSError, subprocess.CalledProcessError):
+        skip = {"build", "dist", "venv", "env", "node_modules", "site-packages"}
+        return sorted(
+            p for p in ROOT.rglob(pattern)
+            if not any(part in skip or part.startswith(".") for part in p.relative_to(ROOT).parts)
+        )
+
+
 def engineering() -> dict:
     test_count = sum(
         len(re.findall(r"^def test_", p.read_text(encoding="utf-8"), re.MULTILINE))
         for p in TESTS.glob("test_*.py")
     )
-    py_files = [
-        p for p in ROOT.rglob("*.py")
-        if not any(part in {".git", "tests", "posit", "build"} or part.startswith(".") for part in p.relative_to(ROOT).parts)
-    ]
+    py_files = [p for p in _tracked_files("*.py") if p.relative_to(ROOT).parts[0] not in {"tests", "posit"}]
     loc = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in py_files)
     return {
         "test_functions": test_count,
@@ -381,7 +400,11 @@ def engineering() -> dict:
 def build() -> dict:
     rs = rulings()
     decided = [r for r in rs if r.get("tally")]
-    unanimous = [r for r in decided if r["tally"]["no"] == 0 and r["tally"]["abstain"] == 0]
+    # Unanimous = every vote on one side (4-0-0 adopted or 0-5-0 rejected), no abstentions.
+    unanimous = [
+        r for r in decided
+        if r["tally"]["abstain"] == 0 and min(r["tally"]["yes"], r["tally"]["no"]) == 0
+    ]
     rejected = [r for r in decided if r["tally"]["no"] > r["tally"]["yes"]]
     phases = next((r["phases"] for r in reversed(rs) if len(r.get("phases", [])) >= 8), [])
     return {
