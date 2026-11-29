@@ -14,8 +14,12 @@ from pathlib import Path
 
 try:
     import fcntl
-except ImportError:  # Windows — no cross-process locking
+except ImportError:  # Windows
     fcntl = None  # type: ignore[assignment,misc]
+try:
+    import msvcrt
+except ImportError:  # POSIX
+    msvcrt = None  # type: ignore[assignment,misc]
 
 # Add project root for imports
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -68,13 +72,27 @@ REGISTRY_PATH = REPO_ROOT / "courtroom" / "case-registry.yaml"
 
 
 def _lock_registry_file(file_obj) -> None:
+    """Take an exclusive cross-process lock on the registry (blocks until held)."""
     if fcntl is not None:
         fcntl.flock(file_obj.fileno(), fcntl.LOCK_EX)
+    elif msvcrt is not None:
+        # Windows: lock byte 0 (locking past EOF is allowed, so an empty new
+        # registry works). LK_LOCK retries for ~10s then raises; keep waiting.
+        file_obj.seek(0)
+        while True:
+            try:
+                msvcrt.locking(file_obj.fileno(), msvcrt.LK_LOCK, 1)
+                return
+            except OSError:
+                continue
 
 
 def _unlock_registry_file(file_obj) -> None:
     if fcntl is not None:
         fcntl.flock(file_obj.fileno(), fcntl.LOCK_UN)
+    elif msvcrt is not None:
+        file_obj.seek(0)
+        msvcrt.locking(file_obj.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:

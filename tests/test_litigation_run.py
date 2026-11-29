@@ -223,3 +223,25 @@ def test_allocate_case_no_concurrent_first_use_of_missing_registry(
 def _allocate_in_child(registry_path: str) -> str:
     litigation_run.REGISTRY_PATH = Path(registry_path)
     return litigation_run.allocate_case_no("DEL")
+
+
+def test_registry_lock_uses_msvcrt_when_fcntl_unavailable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """On Windows the allocator must still take (and release) a real lock."""
+    calls = []
+
+    class FakeMsvcrt:
+        LK_LOCK, LK_UNLCK = 1, 0
+
+        @staticmethod
+        def locking(fd, mode, nbytes):
+            calls.append((mode, nbytes))
+
+    registry = tmp_path / "case-registry.yaml"
+    monkeypatch.setattr(litigation_run, "REGISTRY_PATH", registry)
+    monkeypatch.setattr(litigation_run, "fcntl", None)
+    monkeypatch.setattr(litigation_run, "msvcrt", FakeMsvcrt)
+
+    assert litigation_run.allocate_case_no("DEL") == "2026-DEL-001-001"
+    assert calls == [(FakeMsvcrt.LK_LOCK, 1), (FakeMsvcrt.LK_UNLCK, 1)]

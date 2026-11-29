@@ -21,7 +21,7 @@ Format: `[YYYY-MM-DD] Category: Description (Vote if applicable)`
 
 ### Fixed
 
-- **Case registry** (`litigation/run.py`): exclusive file lock, registry created and initialised under the lock, year sampled under the lock, rollover, and a hard stop past NNN 999. No duplicate Case Nos under concurrent saves on POSIX systems; on Windows, where `fcntl` is unavailable, allocation is not locked and concurrent saves should be avoided (consolidates draft PRs #78–#125).
+- **Case registry** (`litigation/run.py`): exclusive file lock, registry created and initialised under the lock, year sampled under the lock, rollover, and a hard stop past NNN 999. No duplicate Case Nos under concurrent saves (`fcntl.flock` on POSIX, `msvcrt.locking` on Windows; consolidates draft PRs #78–#125).
 - **Watchdog** (`executive/watchdog.py`): override actions are now verified with `OverrideProof.verify()` instead of skipped; ruling-ID matching no longer hardcoded to `2026-`; `record_action(override_reason=...)`.
 - **Override proofs** (`executive/proof.py`): hex secret files decode to the same HMAC key as `EXECUTIVE_PROOF_SECRET`.
 - **OpenRouter models** (`litigation/models.py`): six missing commas merged 11 model IDs into 6 (#128).
