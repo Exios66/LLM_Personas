@@ -198,7 +198,7 @@ def test_do_renames_non_interactive_success(tmp_path: Path) -> None:
     assert (tmp_path / suggestion).exists()
 
 
-def test_do_renames_skips_when_target_exists(tmp_path: Path, capsys) -> None:
+def test_do_renames_skip_reports_target_exists(tmp_path: Path, capsys) -> None:
     src = tmp_path / "20260216_120000_topic.md"
     src.write_text("**Date**: 2026-02-16\n", encoding="utf-8")
     suggestion = _suggest_canonical_name(src, src.read_text(encoding="utf-8"))

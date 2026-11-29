@@ -42,14 +42,23 @@ include-package-data = true
 where = ["."]
 include = [
   "agents",
+  "agents.*",
   "litigation",
+  "litigation.*",
   "courtroom",
+  "courtroom.*",
   "executive",
+  "executive.*",
 ]
 exclude = [
   "tests",
   "tests.*",
 ]
+
+[tool.setuptools.package-data]
+litigation = ["*.md", "*.yaml", "*.sh", "prompts/*.md", "prompts/user/*.md", "procedures/*.md"]
+"courtroom.portal" = ["*.html", "*.css", "*.json", "*.sh", "*.md"]
+agents = ["workflows/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

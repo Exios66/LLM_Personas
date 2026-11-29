@@ -860,7 +860,7 @@ For filenames: `YYYYMMDD_HHMMSS`
 - [ ] Maintain voice consistency
 - [ ] Record dissents
 - [ ] Track Prophet vindications
-- [ ] Log F0 proposals to registry
+- [ ] Log FX (infrastructural) proposals to the FX Registry (`core/MFAF.md`)
 
 ---
 

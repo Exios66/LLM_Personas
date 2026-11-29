@@ -27,7 +27,7 @@ The assembler uses these files when building prompts; if a file is missing, it f
 | **Procedures** | `core/procedures.md` | Deliberation flow, tie-breaking, SME, contempt, session lifecycle |
 | **Personalities** | `core/personalities.md` | Judge, Edward Cullen, Architect, Engineer, Debugger, Prophet, Counsel, Scribe |
 | **Rules** | `courtroom/RULES.md` | Jurisdiction, voting, transcripts, precedent |
-| **MFAF** | `core/mfaf.md` | Feasibility Assessment Framework (F0–F5, risk vectors) |
+| **MFAF** | `core/MFAF.md` | Feasibility Assessment Framework (F0–F5, risk vectors) |
 | **Domain Experts** | `courtroom/domains/experts.yaml` | 24 full (Witness+Specialist) + 2 advisory; see courtroom/domains/README.md for full list |
 | **Checklist (Judge)** | `checklists/judge-morningstar.md` | Presiding, session flow |
 | **Checklist (Scribe)** | `checklists/courtroom-scribe.md` | Transcript verification, certification |

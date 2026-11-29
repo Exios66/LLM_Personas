@@ -490,7 +490,7 @@
             const searchable = ((t.title || '') + ' ' + (t.case_number || '')).trim().replace(/"/g, '&quot;');
             return `
             <div class="transcript-item ${currentTranscript === t.path ? 'active' : ''}" 
-                 onclick="selectTranscript('${t.path}')" data-searchable="${searchable}">
+                 data-path="${escapeAttr(t.path)}" onclick="selectTranscript(this.dataset.path)" data-searchable="${searchable}">
                 <div class="transcript-item-title">${escapeHtml(t.title)}</div>
                 <div class="transcript-item-meta">
                     ${t.case_number ? `<span class="transcript-item-case">${escapeHtml(t.case_number)}</span> · ` : ''}${t.date ? t.date : 'Unknown date'}
@@ -792,6 +792,10 @@ ${transcript.content}
 `;
     }
     
+    function escapeAttr(text) {
+        return String(text == null ? '' : text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
     function escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
