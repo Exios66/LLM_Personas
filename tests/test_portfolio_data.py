@@ -49,3 +49,12 @@ def test_unanimous_rejection_counts_as_unanimous(monkeypatch) -> None:
     monkeypatch.setattr(bpd, "rulings", lambda: rows)
     stats = bpd.build()["stats"]
     assert (stats["unanimous"], stats["split"]) == (2, 1)
+
+
+def test_render_html_neutralises_script_breakouts() -> None:
+    template = '<script id="morningstar-data" type="application/json">{}</script>'
+    out = bpd.render_html({"t": "</SCRIPT><script>alert(1)</script><!--"}, template)
+    body = out[len('<script id="morningstar-data" type="application/json">'):-len("</script>")]
+    assert "<" not in body
+    import json
+    assert json.loads(body)["t"] == "</SCRIPT><script>alert(1)</script><!--"

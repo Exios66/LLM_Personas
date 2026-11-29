@@ -22,7 +22,6 @@ def test_validate_output_path_refuses_transcript_directory(tmp_path: Path) -> No
             "--output",
             str(transcripts),
             "--force",
-            "--skip-gitmal",
         ],
         cwd=str(REPO_ROOT),
         capture_output=True,
@@ -46,3 +45,28 @@ def test_validate_output_path_requires_force_for_non_default(tmp_path: Path) -> 
     assert result.returncode != 0
     assert "--force" in result.stderr
     assert (target / "keep.txt").exists()
+
+
+def test_validate_output_path_refuses_real_transcripts_dir() -> None:
+    """Exercise the source-path guard on the actual courtroom/transcripts dir."""
+    import importlib.util
+
+    import pytest
+
+    spec = importlib.util.spec_from_file_location("portal_generate", GENERATE)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    with pytest.raises(SystemExit):
+        mod._validate_output_path(mod.BASE_DIR / "transcripts", force=True)
+    assert any((mod.BASE_DIR / "transcripts").glob("*.md"))
+
+
+def test_skip_gitmal_does_not_require_force(tmp_path: Path) -> None:
+    out = tmp_path / "custom"
+    out.mkdir()
+    result = subprocess.run(
+        [sys.executable, str(GENERATE), "--output", str(out), "--skip-gitmal"],
+        cwd=str(REPO_ROOT), capture_output=True, text=True,
+    )
+    assert "Refusing to clean" not in result.stderr

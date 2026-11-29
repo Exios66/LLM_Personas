@@ -211,3 +211,46 @@ def test_run_checks_verifies_proof_on_non_override_label(
     ok, alerts = watchdog.run_checks()
     assert ok is False
     assert any("Invalid override proof" in a for a in alerts)
+
+
+def _override_setup(tmp_path, monkeypatch, *, approve: bool, secret_hex: str = "22" * 32):
+    log_path = tmp_path / "judicial_decisions.log"
+    actions_path = tmp_path / "executive_actions.log"
+    log = JudicialLog(log_path=log_path)
+    if approve:
+        log.append("2026-EXEC-009: override authorized", compute_ruling_hash("o"), "src.md")
+    monkeypatch.setenv("EXECUTIVE_PROOF_SECRET", "22" * 32)
+    proof = OverrideProof.generate("2026-EXEC-009", "emergency rollback")
+    monkeypatch.setenv("EXECUTIVE_PROOF_SECRET", secret_hex)
+    _write_action(
+        actions_path,
+        action_type="override",
+        ruling_id="2026-EXEC-009",
+        description="rollback",
+        override_proof=proof,
+        override_reason="emergency rollback",
+    )
+    monkeypatch.setattr(watchdog, "JudicialLog", lambda: JudicialLog(log_path=log_path))
+    monkeypatch.setattr(watchdog, "_actions_log_path", lambda: actions_path)
+
+
+def test_valid_proof_without_authorizing_ruling_alerts(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _override_setup(tmp_path, monkeypatch, approve=False)
+    ok, alerts = watchdog.run_checks()
+    assert ok is False
+    assert any("not authorized by an approved ruling" in a for a in alerts)
+    assert not any("Invalid override proof" in a for a in alerts)
+
+
+def test_authorized_override_with_valid_proof_passes(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _override_setup(tmp_path, monkeypatch, approve=True)
+    ok, alerts = watchdog.run_checks()
+    assert alerts == []
+    assert ok is True
+
+
+def test_malformed_secret_alerts_instead_of_crashing(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _override_setup(tmp_path, monkeypatch, approve=True, secret_hex="not-hex")
+    ok, alerts = watchdog.run_checks()
+    assert ok is False
+    assert any("not valid hex" in a for a in alerts)

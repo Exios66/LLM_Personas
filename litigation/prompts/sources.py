@@ -1,11 +1,30 @@
 """Source paths for MORNINGSTAR framework content."""
 
+import os
 from pathlib import Path
 
 
 def repo_root() -> Path:
-    """Project root (parent of litigation/)."""
-    return Path(__file__).resolve().parent.parent.parent
+    """Framework root holding core/, courtroom/, checklists/ and templates/.
+
+    Resolution order: ``MORNINGSTAR_ROOT`` env var; the source checkout this
+    package lives in; the current directory. An installed wheel ships only the
+    Python packages, so without a checkout or ``MORNINGSTAR_ROOT`` the framework
+    documents cannot be found and the loader raises instead of silently
+    building an incomplete prompt.
+    """
+    env = os.environ.get("MORNINGSTAR_ROOT")
+    if env:
+        return Path(env).expanduser().resolve()
+    checkout = Path(__file__).resolve().parent.parent.parent
+    for candidate in (checkout, Path.cwd()):
+        if (candidate / "core" / "MFAF.md").is_file():
+            return candidate
+    raise FileNotFoundError(
+        "MORNINGSTAR framework files not found (looked for core/MFAF.md next to the "
+        "package and in the current directory). Run from a repository checkout or "
+        "set MORNINGSTAR_ROOT to it."
+    )
 
 
 def agents_path(name: str) -> Path:

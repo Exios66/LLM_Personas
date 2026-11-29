@@ -43,8 +43,8 @@ radical alternative on the record before anyone votes.
 **Dynamic expertise.** A registry of 27 domain experts (security, data privacy,
 AI/ML, compliance, ethics, incident response, …) can be summoned as witnesses
 who testify and leave, or seated as voting specialists. Under the court's own
-F4+ Specialist Pilot, matters touching data, locale or regulation seat at least
-one specialist.
+F4+ Specialist Pilot, the Judge must consider seating at least one specialist
+on F4+ matters touching data, locale or regulation.
 
 **Case law.** Each ruling gets a case number (`YYYY-CATC-NNN-DDD`, e.g.
 `2026-FEAT-001-001`) allocated from a locked registry, and enters a precedent

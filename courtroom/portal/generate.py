@@ -509,7 +509,8 @@ def main():
     print()
     
     output_path = Path(args.output)
-    _validate_output_path(output_path, force=args.force)
+    if not args.skip_gitmal:  # only the gitmal path cleans the output dir
+        _validate_output_path(output_path, force=args.force)
     
     if not args.skip_gitmal:
         # Clean output dir before fresh generation to avoid accumulation

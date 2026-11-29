@@ -139,6 +139,14 @@ def run_checks() -> tuple[bool, list[str]]:
                 alerts.append(
                     f"Cannot verify override proof (secret missing): ruling_id={rid}"
                 )
+            except ValueError:
+                alerts.append(
+                    f"Cannot verify override proof (secret is not valid hex): ruling_id={rid}"
+                )
+            # protocol.md §1: an override needs explicit court approval (a ruling
+            # authorizing it) in addition to the proof.
+            if rid not in approved:
+                alerts.append(f"Override not authorized by an approved ruling: ruling_id={rid}")
         elif rid and rid not in approved:
             alerts.append(
                 f"Action without judicial approval and no override proof: ruling_id={rid}"

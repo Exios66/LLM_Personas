@@ -439,7 +439,9 @@ def build() -> dict:
 
 
 def render_html(data: dict, template: str) -> str:
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # Escape every "<" so no casing of </script> or <!-- in transcript text can
+    # end the JSON block early; \u003c is the same character to JSON.parse.
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     start = template.index(DATA_BEGIN) + len(DATA_BEGIN)
     end = template.index(DATA_END, start)
     return template[:start] + payload + template[end:]

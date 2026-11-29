@@ -134,14 +134,20 @@ def md_to_html(md: str) -> str:
     html = re.sub(r"^## (.+)$", r"<h2>\1</h2>", html, flags=re.MULTILINE)
     html = re.sub(r"^# (.+)$", r"<h1>\1</h1>", html, flags=re.MULTILINE)
 
+    # Links: convert now and protect the URL so emphasis passes can't rewrite it
+    # (e.g. https://host/_foo_). Link text is still formatted below.
+    html = re.sub(
+        r"\[([^\]]+)\]\(([^)]+)\)",
+        lambda m: '<a href="' + _protect(m.group(2)) + '">' + m.group(1) + "</a>",
+        html,
+    )
+
     # Bold and italic
     html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html)
     html = re.sub(r"\*(.+?)\*", r"<em>\1</em>", html)
     # Underscore emphasis only at word boundaries (leave snake_case alone)
     html = re.sub(r"(?<![\w])_(?!\s)(.+?)(?<!\s)_(?![\w])", r"<em>\1</em>", html)
 
-    # Links
-    html = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', html)
 
     # Horizontal rules
     html = re.sub(r"^---\s*$", "<hr>", html, flags=re.MULTILINE)

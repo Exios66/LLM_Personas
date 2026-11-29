@@ -89,3 +89,10 @@ def test_personality_styling_skips_tags_and_code():
     assert '<span class="vote-no">NO</span>.' in out
     assert '<pre><code class="language-NO">NO = 1</code></pre>' in out
     assert "<code>YES</code>" in out
+
+
+def test_link_urls_survive_emphasis_passes():
+    mod = _load_export_module()
+    html = mod.md_to_html("See [the docs](https://host/_foo_/**bar**) and _this_.\n")
+    assert '<a href="https://host/_foo_/**bar**">the docs</a>' in html
+    assert "<em>this</em>" in html
