@@ -10,6 +10,7 @@ Outputs alerts to stderr on anomalies. Exit 0 = ok, exit 1 = anomaly.
 """
 
 import json
+import re
 import os
 import sys
 from pathlib import Path
@@ -60,12 +61,14 @@ def record_action(
     ruling_id: str,
     description: str,
     proof: Optional[str] = None,
+    override_reason: Optional[str] = None,
 ) -> None:
     """
     Append an executive action record.
 
     Call after executing a ruling. If the action overrides a judicial decision,
-    proof MUST be provided (from proof.OverrideProof.generate).
+    proof MUST be provided (from proof.OverrideProof.generate). The proof is
+    verified against ``override_reason`` when given, else ``description``.
     """
     import datetime
 
@@ -77,24 +80,23 @@ def record_action(
     }
     if proof:
         entry["override_proof"] = proof
+    if override_reason is not None:
+        entry["override_reason"] = override_reason
     p = _ensure_actions_log()
     with open(p, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
+_RULING_ID_RE = re.compile(r"\b\d{4}-[A-Z]+-\d+(?:-\d+)?")
+
+
 def _judicial_ruling_ids(log: JudicialLog) -> set[str]:
-    """Extract ruling IDs from judicial log (from source or matter)."""
+    """Extract ruling IDs (YYYY-CAT-NNN[-DDD]) from judicial log source/matter fields."""
     ids = set()
     for e in log.entries():
-        src = e.get("source", "")
-        matter = e.get("matter", "")
         # Source often has case ID in path; matter may start with "2026-DEL-001:"
-        for part in (src, matter):
-            if "2026-" in part:
-                # Heuristic: extract 2026-XXX-NNN pattern
-                import re
-                for m in re.finditer(r"2026-[A-Z]+-\d+(-\d+)?", part):
-                    ids.add(m.group(0))
+        for part in (e.get("source", ""), e.get("matter", "")):
+            ids.update(m.group(0) for m in _RULING_ID_RE.finditer(part))
     return ids
 
 
@@ -129,7 +131,7 @@ def run_checks() -> tuple[bool, list[str]]:
             try:
                 from executive.proof import OverrideProof
 
-                reason = a.get("description", "")
+                reason = a.get("override_reason", a.get("description", ""))
                 if OverrideProof.verify(proof, rid, reason) is None:
                     alerts.append(f"Invalid override proof: ruling_id={rid}")
             except FileNotFoundError:

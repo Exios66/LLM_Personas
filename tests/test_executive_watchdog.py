@@ -171,3 +171,15 @@ def test_run_checks_override_frequency_threshold(
     ok, alerts = watchdog.run_checks()
     assert ok is False
     assert any("Override frequency exceeds threshold" in a for a in alerts)
+
+
+def test_judicial_ruling_ids_not_tied_to_2026() -> None:
+    class FakeLog:
+        def entries(self):
+            return [
+                {"source": "courtroom/transcripts/x.md", "matter": "2027-DEL-004-001: next year"},
+                {"source": "2030-ARCH-012", "matter": ""},
+            ]
+
+    ids = watchdog._judicial_ruling_ids(FakeLog())
+    assert {"2027-DEL-004-001", "2030-ARCH-012"} <= ids

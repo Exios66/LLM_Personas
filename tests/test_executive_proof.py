@@ -80,3 +80,16 @@ def test_get_secret_from_env_hex_with_prefix(
         == "2026-01-01T00:00:00+00:00"
     )
     monkeypatch.delenv(SECRET_ENV, raising=False)
+
+
+def test_secret_file_and_env_produce_same_key(tmp_path, monkeypatch) -> None:
+    """A hex secret written by generate_secret_file must verify when supplied via env."""
+    from executive.proof import SECRET_ENV, OverrideProof
+
+    secret_path = tmp_path / ".executive_secret"
+    hex_secret = OverrideProof.generate_secret_file(secret_path)
+    monkeypatch.delenv(SECRET_ENV, raising=False)
+    proof = OverrideProof.generate("2027-DEL-001", "emergency", secret_path=secret_path)
+
+    monkeypatch.setenv(SECRET_ENV, hex_secret)
+    assert OverrideProof.verify(proof, "2027-DEL-001", "emergency") is not None

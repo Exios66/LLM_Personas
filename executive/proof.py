@@ -28,7 +28,16 @@ def _get_secret(secret_path=None):
     path = Path(secret_path) if secret_path else DEFAULT_SECRET_PATH
     if path.exists():
         with open(path, "rb") as f:
-            return f.read().strip()
+            data = f.read().strip()
+        # generate_secret_file() writes hex text; decode it so a secret yields the
+        # same HMAC key whether supplied via the env var or the file.
+        try:
+            text = data.decode("ascii")
+            if text.startswith("0x"):
+                text = text[2:]
+            return bytes.fromhex(text)
+        except (UnicodeDecodeError, ValueError):
+            return data  # legacy raw-bytes secret file
     raise FileNotFoundError(
         f"Executive proof secret not found. Set {SECRET_ENV} or create {path}."
     )

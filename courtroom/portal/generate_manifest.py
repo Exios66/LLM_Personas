@@ -2,22 +2,22 @@
 """
 Generate a manifest of transcript .md files for the portal viewer.
 
-Writes portal/transcripts_manifest.json so the viewer can discover
-transcripts without hardcoding KNOWN_TRANSCRIPTS. Run from project root
-or before serving the portal.
+Writes courtroom/portal/transcripts_manifest.json so the viewer can discover
+transcripts without hardcoding KNOWN_TRANSCRIPTS. Run before serving the portal.
 
-Usage:
-    python3 portal/generate_manifest.py
-    # or from project root:
-    python3 portal/generate_manifest.py
+Usage (from project root):
+    python3 courtroom/portal/generate_manifest.py
+    python3 courtroom/portal/generate_manifest.py --output /tmp/manifest.json
 
-Output: portal/transcripts_manifest.json
+Output: courtroom/portal/transcripts_manifest.json (default)
 """
 
+import argparse
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 BASE_DIR = SCRIPT_DIR.parent  # courtroom/
@@ -56,38 +56,47 @@ def extract_case_number(content: str) -> Optional[str]:
     return m.group(1) if m else None
 
 
-def main() -> None:
-    if not TRANSCRIPTS_DIR.exists():
-        manifest = {"transcripts": [], "generated": ""}
-        OUTPUT_FILE.write_text(json.dumps(manifest, indent=2))
-        return
-
+def build_manifest(transcripts_dir: Path = TRANSCRIPTS_DIR) -> dict:
+    """Build the manifest dict for every transcript in ``transcripts_dir``."""
     transcripts = []
-    for path in sorted(TRANSCRIPTS_DIR.glob("*.md")):
-        if path.name.startswith(".") or path.name == "README.md" or path.name.startswith("HANDOFF"):
-            continue
-        basename = path.stem
-        date_display, title = parse_basename(basename)
-        content = path.read_text(encoding="utf-8")
-        case_number = extract_case_number(content)
-        entry = {
-            "filename": path.name,
-            "basename": basename,
-            "date": date_display,
-            "title": title,
-        }
-        if case_number:
-            entry["case_number"] = case_number
-        transcripts.append(entry)
-
-    from datetime import datetime
-    manifest = {
+    if transcripts_dir.exists():
+        for path in sorted(transcripts_dir.glob("*.md")):
+            if (
+                path.name.startswith(".")
+                or path.name == "README.md"
+                or path.name.upper().startswith("HANDOFF")
+            ):
+                continue
+            basename = path.stem
+            date_display, title = parse_basename(basename)
+            case_number = extract_case_number(path.read_text(encoding="utf-8"))
+            entry = {
+                "filename": path.name,
+                "basename": basename,
+                "date": date_display,
+                "title": title,
+            }
+            if case_number:
+                entry["case_number"] = case_number
+            transcripts.append(entry)
+    return {
         "transcripts": transcripts,
-        "generated": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    OUTPUT_FILE.write_text(json.dumps(manifest, indent=2))
-    print(f"Wrote {len(transcripts)} transcript(s) to {OUTPUT_FILE}")
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    parser.add_argument("--transcripts-dir", type=Path, default=TRANSCRIPTS_DIR)
+    parser.add_argument("--output", type=Path, default=OUTPUT_FILE)
+    args = parser.parse_args(argv)
+
+    manifest = build_manifest(args.transcripts_dir)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(manifest['transcripts'])} transcript(s) to {args.output}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
