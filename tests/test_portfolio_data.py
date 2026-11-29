@@ -1,0 +1,40 @@
+"""Portfolio export must faithfully reflect the court record."""
+
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location(
+    "build_portfolio_data", REPO_ROOT / "scripts" / "build_portfolio_data.py"
+)
+assert _spec and _spec.loader
+bpd = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bpd)
+
+
+def test_every_voted_ruling_has_votes_matching_its_recorded_tally() -> None:
+    data = bpd.build()
+    for ruling in data["rulings"]:
+        if ruling["tally"]:
+            assert ruling.get("transcript"), f"{ruling['case_id']} has no linked transcript"
+            assert ruling["votes_match_tally"] is True, ruling["case_id"]
+
+
+def test_stats_are_internally_consistent() -> None:
+    data = bpd.build()
+    stats = data["stats"]
+    assert stats["rulings"] == len(data["rulings"])
+    assert stats["unanimous"] + stats["split"] == stats["voted_rulings"]
+    assert stats["domains"] == len(data["domains"]) >= 27
+    assert [r["level"] for r in data["framework"]["feasibility_scale"]] == [f"F{i}" for i in range(6)]
+
+
+def test_ambiguous_legacy_case_ids_are_not_linked() -> None:
+    # Five legacy records reuse 2026-DEL-001; none may be attributed to a ruling.
+    assert "2026-DEL-001-001" not in bpd.transcript_index()
+
+
+def test_committed_portfolio_output_is_current() -> None:
+    assert bpd.main(["--check"]) == 0

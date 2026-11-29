@@ -32,6 +32,7 @@ A deliberative AI persona framework that transforms complex decisions into struc
 [![Python](https://img.shields.io/badge/Python-3.x-3776ab?style=flat-square)](https://www.python.org/)
 [![Posit Connect Cloud](https://img.shields.io/badge/Posit%20Connect%20Cloud-Live-C5050C?style=flat-square)](https://019f9a59-7b27-9a28-b0e8-d4576d860993.share.connect.posit.cloud/)
 
+[![Tests](https://github.com/Exios66/LLM_Personas/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Exios66/LLM_Personas/actions/workflows/tests.yml)
 [![pages-build-deployment](https://github.com/Exios66/LLM_Personas/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/Exios66/LLM_Personas/actions/workflows/pages/pages-build-deployment)
 
 [![Repository Views](https://dynamic-repo-badges.vercel.app/svg/count/2/Repository%20Views/Exios66.LLM_Personas)](https://github.com/Exios66/LLM_Personas)
@@ -41,6 +42,7 @@ A deliberative AI persona framework that transforms complex decisions into struc
 ## Table of Contents
 
 - [Overview](#overview)
+- [Portfolio & Court Record](#portfolio--court-record)
 - [Quick Start](#quick-start)
 - [Posit Connect Cloud](#posit-connect-cloud-website)
 - [Navigation Index](#navigation-index)
@@ -74,6 +76,20 @@ When faced with decisions that have meaningful tradeoffs, MORNINGSTAR convenes a
 - Fast answers to trivial questions
 - Consensus without conflict
 - Decisions without accountability
+
+---
+
+## Portfolio & Court Record
+
+Display-ready artifacts generated from the certified court record live in [`portfolio/`](portfolio/README.md):
+
+| Artifact | Contents |
+|----------|----------|
+| [`portfolio/index.html`](portfolio/index.html) | Self-contained showcase: procedure, the bench, all 13 rulings with per-member votes, dissents, alignment, expert registry |
+| [`portfolio/data/morningstar.json`](portfolio/data/morningstar.json) | The same data as JSON for any site |
+| [`portfolio/case-study.md`](portfolio/case-study.md) | Written case study: problem, approach, what the record shows, engineering |
+
+Regenerate with `python3 scripts/build_portfolio_data.py`; CI runs it with `--check` so the export never drifts from the transcripts.
 
 ---
 
