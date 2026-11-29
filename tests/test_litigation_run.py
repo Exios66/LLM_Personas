@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import datetime as dt_module
+import os
 import re
 from pathlib import Path
 
@@ -180,3 +181,39 @@ def test_allocate_case_no_concurrent_assignments_are_unique(
 
     assert len(set(case_numbers)) == len(case_numbers)
     assert yaml.safe_load(registry.read_text(encoding="utf-8"))["categories"]["DEL"] == 48
+
+
+def test_allocate_case_no_refuses_to_overflow_three_digit_sequence(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    registry = tmp_path / "case-registry.yaml"
+    registry.write_text(yaml.dump({"year": 2026, "categories": {"DEL": 1000}}), encoding="utf-8")
+    monkeypatch.setattr(litigation_run, "REGISTRY_PATH", registry)
+    _patch_calendar_year(monkeypatch, 2026)
+
+    with pytest.raises(ValueError, match="001-999"):
+        litigation_run.allocate_case_no("DEL")
+    # The registry is left untouched on refusal.
+    assert yaml.safe_load(registry.read_text(encoding="utf-8"))["categories"]["DEL"] == 1000
+
+
+def test_allocate_case_no_concurrent_first_use_of_missing_registry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Many processes racing to create a missing registry must not reuse a number."""
+    import multiprocessing
+
+    registry = tmp_path / "case-registry.yaml"
+    ctx = multiprocessing.get_context("fork") if hasattr(os, "fork") else None
+    if ctx is None:
+        pytest.skip("fork start method unavailable")
+    monkeypatch.setattr(litigation_run, "REGISTRY_PATH", registry)
+    with ctx.Pool(8) as pool:
+        numbers = pool.map(_allocate_in_child, [str(registry)] * 24)
+    assert len(set(numbers)) == 24
+    assert yaml.safe_load(registry.read_text(encoding="utf-8"))["categories"]["DEL"] == 25
+
+
+def _allocate_in_child(registry_path: str) -> str:
+    litigation_run.REGISTRY_PATH = Path(registry_path)
+    return litigation_run.allocate_case_no("DEL")

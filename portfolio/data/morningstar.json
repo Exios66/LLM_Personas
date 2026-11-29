@@ -1285,10 +1285,10 @@
     }
   },
   "engineering": {
-    "test_functions": 85,
+    "test_functions": 87,
     "test_modules": 17,
     "python_modules": 33,
-    "python_loc": 5427,
+    "python_loc": 5424,
     "providers": [
       "Ollama",
       "LM Studio",

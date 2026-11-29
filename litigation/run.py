@@ -90,26 +90,18 @@ def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:
 
     calendar_year = datetime.now().strftime("%Y")
     REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if not REGISTRY_PATH.exists():
-        REGISTRY_PATH.write_text(
-            yaml.dump(
-                {
-                    "year": int(calendar_year),
-                    "categories": {},
-                    "last_updated": datetime.now().strftime("%Y-%m-%d"),
-                },
-                default_flow_style=False,
-                sort_keys=False,
-            ),
-            encoding="utf-8",
-        )
 
-    with open(REGISTRY_PATH, "r+", encoding="utf-8") as registry_file:
+    # O_CREAT without O_TRUNC creates a missing registry atomically and never
+    # clobbers an existing one, so first-time initialisation happens under the
+    # lock below instead of racing another process's allocation.
+    fd = os.open(REGISTRY_PATH, os.O_RDWR | os.O_CREAT, 0o644)
+    with os.fdopen(fd, "r+", encoding="utf-8") as registry_file:
         _lock_registry_file(registry_file)
         try:
             registry_file.seek(0)
             raw = registry_file.read()
             data = yaml.safe_load(raw) or {}
+            data.setdefault("year", int(calendar_year))
             year = str(data.get("year", calendar_year))
             if year != calendar_year:
                 data["year"] = int(calendar_year)
@@ -118,6 +110,11 @@ def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:
             categories = data.setdefault("categories", {})
             # Registry may seed unused categories at 0; NNN must be 001-999 per case-format.md
             nnn = max(int(categories.get(category, 1)), 1)
+            if nnn > 999:
+                raise ValueError(
+                    f"Case registry exhausted for {category} in {year}: "
+                    "NNN is limited to 001-999 by core/case-format.md"
+                )
             case_no = f"{year}-{category}-{nnn:03d}-{deliberation:03d}"
             categories[category] = nnn + 1
             data["categories"] = categories
