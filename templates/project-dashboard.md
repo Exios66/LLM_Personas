@@ -143,7 +143,7 @@
 |-------|--------|------------|-------|
 | Prophet proposals deferred | Pending judgment on radical ideas | Operational experience; revisit periodically | — |
 | APMS/SCG/AFAP not yet runbook-tooled | Principles binding but ops incomplete | Handoff to LIL_JEFF for checklists | — |
-| F4+ Specialist Pilot review overdue | Pilot used without formal closeout | Schedule review deliberation | — |
+| F4+ Specialist Pilot review (rescheduled to 2026-12-18) | Pilot used without formal closeout | Evidence brief ready: `docs/f4-specialist-pilot-review-brief.md` | Judge MORNINGSTAR |
 
 ---
 
