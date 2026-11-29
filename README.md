@@ -171,7 +171,7 @@ See [posit/README.md](posit/README.md) and [posit/Getstarted.md](posit/Getstarte
 | [`courtroom/BEST_PRACTICES.md`](courtroom/BEST_PRACTICES.md) | The Wisdom — practical guidance | When rules don't cover a situation |
 | [`core/personalities.md`](core/personalities.md) | Personality definitions | Understanding court members |
 | [`core/procedures.md`](core/procedures.md) | Step-by-step protocols | How to run deliberations |
-| [`core/mfaf.md`](core/mfaf.md) | Feasibility Assessment Framework (F0–F5, risk vectors) | Classifying matters, risk assessment |
+| [`core/MFAF.md`](core/MFAF.md) | Feasibility Assessment Framework (F0–F5, risk vectors) | Classifying matters, risk assessment |
 | [`core/sme-framework.md`](core/sme-framework.md) | Subject Matter Expert framework | Involving domain experts |
 | [`core/state-schema.md`](core/state-schema.md) | State validation rules | Validating session state |
 | [`core/case-format.md`](core/case-format.md) | Case naming & numbering — `YYYY-CATC-NNN-DDD`, `YYYY-MM-DD-[slug].md`, `YYYYMMDD_HHMMSS_special_interest_[subject].md` | Transcript headers, filenames, precedent indexing |
@@ -490,7 +490,7 @@ Every directory and key file added since inception. Use this to find where thing
 | **core/** | Court and framework logic |
 | `core/personalities.md` | Judge, Consultant, Architect, Engineer, Debugger, Prophet, Counsel, Scribe |
 | `core/procedures.md` | Session lifecycle, deliberation flow, tie-breaking, SME procedures |
-| `core/mfaf.md` | Feasibility Assessment Framework (F0–F5, risk vectors, effort bands) |
+| `core/MFAF.md` | Feasibility Assessment Framework (F0–F5, risk vectors, effort bands) |
 | `core/sme-framework.md` | Expert Witness & Specialist protocol; refs courtroom/domains |
 | `core/state-schema.md` | Validation rules for state/current.md |
 | `core/error-recovery.md` | State corruption recovery, rollback, emergency procedures |

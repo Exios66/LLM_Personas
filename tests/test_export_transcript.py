@@ -55,3 +55,19 @@ def test_resolve_transcript_path_accepts_courtroom_relative_prefix():
     expected = REPO_ROOT / "courtroom" / "transcripts" / sample
     assert resolved == expected
     assert resolved.exists()
+
+
+def test_md_to_html_leaves_code_blocks_intact():
+    mod = _load_export_module()
+    md = "Intro\n\n```python\ndef f(**kwargs):\n    my_var_name = 1\n- not a list\n```\n\nafter `snake_case_id` and _emph_\n"
+    html = mod.md_to_html(md)
+    assert '<pre><code class="language-python">def f(**kwargs):\n    my_var_name = 1\n- not a list</code></pre>' in html
+    assert "<code>snake_case_id</code>" in html
+    assert "<em>emph</em>" in html
+    assert "<strong>" not in html and "<li>" not in html
+
+
+def test_md_to_html_does_not_italicise_snake_case_prose():
+    mod = _load_export_module()
+    html = mod.md_to_html("see state_schema_file and other_name here\n")
+    assert "<em>" not in html

@@ -130,7 +130,7 @@ This skill targets **in-Cursor** MORNINGSTAR sessions. Direct users to the litig
 | Court rules | `courtroom/RULES.md` |
 | Judge checklist | `checklists/judge-morningstar.md` |
 | Scribe checklist | `checklists/courtroom-scribe.md` |
-| MFAF | `core/mfaf.md` |
+| MFAF | `core/MFAF.md` |
 | Personalities | `core/personalities.md` |
 | Scribe skill | `.cursor/skills/morningstar-scribe/SKILL.md` |
 | Phase details | [reference.md](reference.md) |

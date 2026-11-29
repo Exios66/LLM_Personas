@@ -6,9 +6,6 @@ import json
 import subprocess
 import sys
 
-from courtroom.portal.generate_manifest import extract_case_number, parse_basename
-
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_SCRIPT = REPO_ROOT / "courtroom" / "portal" / "generate_manifest.py"
 TRANSCRIPTS_DIR = REPO_ROOT / "courtroom" / "transcripts"
@@ -93,7 +90,7 @@ def test_parse_basename_legacy_timestamp_topic():
     assert "Security" in title
 
 
-def test_extract_case_number_prefers_case_no_over_matter_id():
+def test_extract_case_number_prefers_case_no_when_matter_id_first():
     content = (
         "**Matter ID**: 2026-OLD-001\n"
         "**Case No.**: 2026-SECU-042-001\n"

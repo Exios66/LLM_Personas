@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import shutil
 from pathlib import Path
@@ -39,7 +40,7 @@ PAGES: list[tuple[str, str, str]] = [
     # Core law
     ("core/personalities.md", "core/personalities.md", "Court Personalities"),
     ("core/procedures.md", "core/procedures.md", "Core Procedures"),
-    ("core/MFAF.md", "core/mfaf.md", "Multi-Factor Assessment Framework"),
+    ("core/MFAF.md", "core/mfaf.md", "Feasibility Assessment Framework (MFAF)"),
     ("core/sme-framework.md", "core/sme-framework.md", "SME Framework (Core)"),
     ("core/case-format.md", "core/case-format.md", "Case Naming Format"),
     ("core/error-recovery.md", "core/error-recovery.md", "Error Recovery (Core)"),
@@ -263,4 +264,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

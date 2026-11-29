@@ -11,7 +11,6 @@ Outputs alerts to stderr on anomalies. Exit 0 = ok, exit 1 = anomaly.
 
 import json
 import re
-import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -21,7 +20,7 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 if str(_SCRIPT_DIR.parent) not in sys.path:
     sys.path.insert(0, str(_SCRIPT_DIR.parent))
 
-from executive.judicial_log import JudicialLog, _log_path
+from executive.judicial_log import JudicialLog
 
 ACTIONS_LOG = "executive_actions.log"
 OVERRIDE_THRESHOLD = 5  # Alert if overrides in window exceed this

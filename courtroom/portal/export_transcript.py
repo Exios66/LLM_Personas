@@ -110,12 +110,22 @@ def md_to_html(md: str) -> str:
     def escape_inline(s: str) -> str:
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-    # Code blocks (fenced) - protect before other transforms
+    # Code (fenced and inline) is swapped for opaque single-line placeholders so
+    # the inline/list/paragraph passes below cannot rewrite its contents, then
+    # restored at the end.
+    protected: list = []
+
+    def _protect(fragment: str) -> str:
+        protected.append(fragment)
+        return f"\x00CODE{len(protected) - 1}\x00"
+
     def code_block(m: re.Match) -> str:
         lang, code = m.group(1) or "", m.group(2)
-        return f'<pre><code>{escape_inline(code.strip())}</code></pre>'
+        cls = f' class="language-{lang}"' if lang else ""
+        return _protect(f"<pre><code{cls}>{escape_inline(code.strip())}</code></pre>")
 
     html = re.sub(r"```(\w*)\n([\s\S]*?)```", code_block, html)
+    html = re.sub(r"`([^`\n]+)`", lambda m: _protect(f"<code>{escape_inline(m.group(1))}</code>"), html)
 
     # Headers (at line start)
     html = re.sub(r"^#### (.+)$", r"<h4>\1</h4>", html, flags=re.MULTILINE)
@@ -126,10 +136,8 @@ def md_to_html(md: str) -> str:
     # Bold and italic
     html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html)
     html = re.sub(r"\*(.+?)\*", r"<em>\1</em>", html)
-    html = re.sub(r"_(.+?)_", r"<em>\1</em>", html)
-
-    # Inline code (single backticks)
-    html = re.sub(r"`([^`]+)`", r"<code>\1</code>", html)
+    # Underscore emphasis only at word boundaries (leave snake_case alone)
+    html = re.sub(r"(?<![\w])_(?!\s)(.+?)(?<!\s)_(?![\w])", r"<em>\1</em>", html)
 
     # Links
     html = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', html)
@@ -178,13 +186,16 @@ def md_to_html(md: str) -> str:
         if not trimmed:
             result.append("")
             continue
+        if trimmed.startswith("\x00CODE") and trimmed.endswith("\x00"):
+            result.append(line)
+            continue
         if trimmed.startswith("<") and (trimmed.startswith("<h") or trimmed.startswith("<p") or trimmed.startswith("<ul") or trimmed.startswith("<li") or trimmed.startswith("<table") or trimmed.startswith("<tr") or trimmed.startswith("<td") or trimmed.startswith("<th") or trimmed.startswith("<pre") or trimmed.startswith("<blockquote") or trimmed.startswith("<hr")):
             result.append(line)
             continue
         result.append(f"<p>{trimmed}</p>")
     html = "\n".join(result)
 
-    return html
+    return re.sub(r"\x00CODE(\d+)\x00", lambda m: protected[int(m.group(1))], html)
 
 
 def apply_personality_styling(html: str) -> str:

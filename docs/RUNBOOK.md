@@ -8,10 +8,10 @@
 
 | Symptom | Action | Doc |
 |---------|--------|-----|
-| Portal won’t launch or "permission denied" | `chmod +x portal/launch.sh`; run from project root | [portal/README.md](../portal/README.md) |
+| Portal won’t launch or "permission denied" | `chmod +x portal/launch.sh`; run from project root | [portal/README.md](../courtroom/portal/README.md) |
 | No transcripts found | Ensure `.md` files exist in `courtroom/transcripts/` with naming per [core/case-format.md](../core/case-format.md): `YYYY-MM-DD-[matter-slug].md` or `YYYYMMDD_HHMMSS_special_interest_[subject].md` | [courtroom/portal/README.md](../courtroom/portal/README.md) |
-| Viewer doesn’t list my transcript | Add the filename to `KNOWN_TRANSCRIPTS` in `portal/viewer.html`, or use `./portal/launch.sh` (discovers from directory) | [portal/README.md](../portal/README.md) |
-| Export to HTML fails | Run manually: `python3 portal/export_transcript.py courtroom/transcripts/<file>.md -o portal/exports/<file>.html` | [portal/README.md](../portal/README.md) |
+| Viewer doesn’t list my transcript | Add the filename to `KNOWN_TRANSCRIPTS` in `portal/viewer.html`, or use `./portal/launch.sh` (discovers from directory) | [portal/README.md](../courtroom/portal/README.md) |
+| Export to HTML fails | Run manually: `python3 portal/export_transcript.py courtroom/transcripts/<file>.md -o portal/exports/<file>.html` | [portal/README.md](../courtroom/portal/README.md) |
 
 ---
 

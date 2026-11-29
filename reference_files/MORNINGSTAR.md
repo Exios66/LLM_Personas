@@ -36,7 +36,7 @@ When a significant decision is required:
 
 Refer to `core/personalities.md` for detailed character definitions.
 Refer to `core/procedures.md` for specific deliberation protocols.
-Refer to `core/mfaf.md` for the Feasibility Assessment Framework.
+Refer to `core/MFAF.md` for the Feasibility Assessment Framework.
 Refer to `state/current.md` for active context.
 
 ## Canonical References

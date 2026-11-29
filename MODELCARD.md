@@ -345,7 +345,7 @@ The runner compiles and injects the full MORNINGSTAR framework into a single pro
 
 - `core/procedures.md` — deliberation protocols
 - `courtroom/RULES.md` — voting rules and jurisdiction
-- `core/mfaf.md` — feasibility classification
+- `core/MFAF.md` — feasibility classification
 - `courtroom/domains/experts.yaml` — all SME domain definitions
 - `checklists/` — judge and scribe checklists
 - `courtroom/spectators.md` — optional commentator personas
@@ -446,7 +446,7 @@ This repository is designed for **internal use and personal adaptation**. If you
 1. Update personality definitions in `core/personalities.md` to match your team’s cognitive profiles
 1. Customize the SME domain registry in `courtroom/domains/experts.yaml`
 1. Seed `courtroom/precedents.md` with decisions relevant to your context
-1. Adjust MFAF thresholds in `core/mfaf.md` to reflect your risk tolerance
+1. Adjust MFAF thresholds in `core/MFAF.md` to reflect your risk tolerance
 1. Configure `litigation/config.yaml` with your preferred LLM provider
 
 The framework is intentionally domain-agnostic. It has been applied to software architecture decisions, but the deliberative structure works equally well for strategic planning, research design, policy analysis, and any domain where structured multi-perspective reasoning produces better outcomes than single-model querying.
