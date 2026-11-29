@@ -55,7 +55,7 @@ Isolated change, well-understood patterns, low blast radius. Can be implemented 
 Cross-cutting but bounded in scope. Requires design review but not full court deliberation. Examples: new API endpoint, component refactor, dependency update.
 
 **F3 — Complex**
-Has architectural implications. Requires peer review and design documentation. May trigger full deliberation if contentious. Examples: new data model, caching strategy, authentication changes.
+Has architectural implications or significant tradeoffs. Requires mandatory court deliberation, peer review and design documentation. Examples: new data model, caching strategy, authentication changes.
 
 **F4 — Critical**
 System-wide impact with high risk. Requires full court deliberation, comprehensive design document, and failure scenario analysis. Examples: database migration, API breaking changes, core architecture changes.
