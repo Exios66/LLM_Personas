@@ -1,41 +1,36 @@
-# The MORNINGSTAR Operational Agent Swarm
+# LLM_Personas: the MORNINGSTAR deliberation framework
 
-> *"The court convenes. The deliberation begins. The outcome is inevitable."*  
-> — The Honorable Lucius J. Morningstar
+MORNINGSTAR runs an engineering decision as a courtroom proceeding. A matter about architecture, implementation or debugging is rated for feasibility (F0 to F5). From F3 up it must be deliberated: five voting personas (Architect, Engineer, Debugger, Prophet and Counsel) argue in turn, vote under fixed rules, and the court writes a ruling with five parts (Decision, Vote, Rationale, Risk and Dissent) and saves the transcript.
 
-A deliberative AI persona framework that transforms complex decisions into structured courtroom proceedings. MORNINGSTAR operates as an internal courtroom of distinct personalities who argue, vote, and reach binding rulings on architectural, implementation, and debugging matters.
-
----
-
-<!-- Project Identity -->
-[![Version](https://img.shields.io/badge/version-0.0.4-pink?style=flat-square)](https://github.com/Exios66/LLM_Personas)
-[![MORNINGSTAR](https://img.shields.io/badge/MORNINGSTAR-Deliberative%20AI-8b5cf6?style=flat-square)](https://github.com/Exios66/LLM_Personas)
-[![Framework](https://img.shields.io/badge/Framework-Courtroom-1e40af?style=flat-square)](https://github.com/Exios66/LLM_Personas)
-<!-- Repository Activity -->
-[![Stars](https://img.shields.io/github/stars/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/stargazers)
-[![Forks](https://img.shields.io/github/forks/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/network)
-[![Watchers](https://img.shields.io/github/watchers/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/watchers)
-[![Last Commit](https://img.shields.io/github/last-commit/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/commits/main)
-<!-- Development Status -->
-[![Open Issues](https://img.shields.io/github/issues/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/issues)
-[![Open PRs](https://img.shields.io/github/issues-pr/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/pulls)
-[![Contributors](https://img.shields.io/github/contributors/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/graphs/contributors)
-[![Commit Activity](https://img.shields.io/github/commit-activity/m/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas/pulse)
-
-<!-- Code & Stack -->
-[![Top Language](https://img.shields.io/github/languages/top/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas)
-[![Languages](https://img.shields.io/github/languages/count/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas)
-[![Repo Size](https://img.shields.io/github/repo-size/Exios66/LLM_Personas?style=flat-square)](https://github.com/Exios66/LLM_Personas)
-
-<!-- Platform -->
-[![Cursor](https://img.shields.io/badge/Cursor-Ready-14b8a6?style=flat-square)](https://cursor.com)
-[![Python](https://img.shields.io/badge/Python-3.x-3776ab?style=flat-square)](https://www.python.org/)
-[![Posit Connect Cloud](https://img.shields.io/badge/Posit%20Connect%20Cloud-Live-C5050C?style=flat-square)](https://019f9a59-7b27-9a28-b0e8-d4576d860993.share.connect.posit.cloud/)
+I built it because asking a model to choose between two designs usually gets a smooth answer that agrees with whatever I leaned toward. I wanted it to argue first, and I wanted the decision to leave a record.
 
 [![Tests](https://github.com/Exios66/LLM_Personas/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Exios66/LLM_Personas/actions/workflows/tests.yml)
-[![pages-build-deployment](https://github.com/Exios66/LLM_Personas/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/Exios66/LLM_Personas/actions/workflows/pages/pages-build-deployment)
+[![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab)](pyproject.toml)
 
-[![Repository Views](https://dynamic-repo-badges.vercel.app/svg/count/2/Repository%20Views/Exios66.LLM_Personas)](https://github.com/Exios66/LLM_Personas)
+**Case study:** [exios66.github.io/resume/projects/llm-personas.html](https://exios66.github.io/resume/projects/llm-personas.html), with a technical report and appendix.
+
+## At a glance
+
+- **What it is:** a design exploration in prompt architecture, not an evaluated system. I have not compared it with a single plain prompt, so I make no claim that it gives better decisions.
+- **How it runs:** in the command-line runner, one model plays the whole court in one completion call. The judge, the voters and the scribe are the same model in the same pass, not a swarm of separate models. That keeps it cheap and simple, but it limits what a vote can tell you.
+- **What it produced:** 13 binding rulings in the court record (12 by vote, 1 set of findings), exported to [`portfolio/data/morningstar.json`](portfolio/data/morningstar.json) and rebuilt from the transcripts in CI. Of the 12 votes, 8 were unanimous. All of this is self-reported by the same system.
+- **What is in the repository:** personas, rules, checklists and templates as markdown; a Python runner that works with Ollama, LM Studio or OpenRouter; a tamper-evident (hash-chained) log library with tests, which the runner does not call yet; a browser UI with an Express proxy that keeps the API key on the server.
+
+## Quick start
+
+```bash
+pip install -r litigation/requirements.txt
+cp litigation/config.example.yaml litigation/config.yaml    # pick ollama, lm_studio or openrouter
+python litigation/run.py "Should we split the ingest service in two?"
+./litigation/launch.sh                                       # or the interactive menu
+
+pip install pytest PyYAML && python -m pytest -q             # the Python test suite, as CI runs it
+```
+
+Provider set-up and API keys are in [`litigation/README.md`](litigation/README.md). In Cursor, the same court is driven by `/morningstar`, `/summon <domain>-expert` and `/seat <domain>-specialist` (see [Command Reference](#command-reference)).
+
+> *"The court convenes. The deliberation begins. The outcome is inevitable."* (the court's motto)
 
 ---
 
