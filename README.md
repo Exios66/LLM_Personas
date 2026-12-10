@@ -674,7 +674,7 @@ The Aegis Protocol is the Central Authority mechanism (Authority Level 10) for s
 
 ## License
 
-Internal use. Adapt as needed for your projects.
+The code is under the [MIT License](LICENSE).
 
 ---
 
