@@ -15,17 +15,18 @@ I built it because asking a model to choose between two designs usually gets a s
 - **What it is:** a design exploration in prompt architecture, not an evaluated system. I have not compared it with a single plain prompt, so I make no claim that it gives better decisions.
 - **How it runs:** in the command-line runner, one model plays the whole court in one completion call. The judge, the voters and the scribe are the same model in the same pass, not a swarm of separate models. That keeps it cheap and simple, but it limits what a vote can tell you.
 - **What it produced:** 13 binding rulings in the court record (12 by vote, 1 set of findings), exported to [`portfolio/data/morningstar.json`](portfolio/data/morningstar.json) and rebuilt from the transcripts in CI. Of the 12 votes, 8 were unanimous. All of this is self-reported by the same system.
-- **What is in the repository:** personas, rules, checklists and templates as markdown; a Python runner that works with Ollama, LM Studio or OpenRouter; a tamper-evident (hash-chained) log library with tests, which the runner does not call yet; a browser UI with an Express proxy that keeps the API key on the server.
+- **What is in the repository:** personas, rules, checklists and templates as markdown; a Python runner that works with Ollama, LM Studio or OpenRouter; a tamper-evident (hash-chained) log library with tests, which the runner does not call yet; a browser UI that calls OpenRouter in one of two modes: direct (the default), which keeps the API key in the browser's `localStorage` and sends it from the browser, or backend, which goes through an Express proxy that keeps the key on the server.
 
 ## Quick start
 
 ```bash
 pip install -r litigation/requirements.txt
-cp litigation/config.example.yaml litigation/config.yaml    # pick ollama, lm_studio or openrouter
+# copy the example config unless you already have one, then pick ollama, lm_studio or openrouter
+[ -e litigation/config.yaml ] || cp litigation/config.example.yaml litigation/config.yaml
 python litigation/run.py "Should we split the ingest service in two?"
-./litigation/launch.sh                                       # or the interactive menu
+./litigation/launch.sh                                # or the interactive menu
 
-pip install pytest PyYAML && python -m pytest -q             # the Python test suite, as CI runs it
+pip install pytest PyYAML && python -m pytest -q      # the Python test suite, as CI runs it
 ```
 
 Provider set-up and API keys are in [`litigation/README.md`](litigation/README.md). In Cursor, the same court is driven by `/morningstar`, `/summon <domain>-expert` and `/seat <domain>-specialist` (see [Command Reference](#command-reference)).
