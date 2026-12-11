@@ -20,3 +20,12 @@ from litigation.prompts.assembler import _parse_feasibility
 )
 def test_parse_feasibility(raw: str, expected: int) -> None:
     assert _parse_feasibility(raw) == expected
+
+
+def test_repo_root_honours_env_and_errors_when_missing(tmp_path, monkeypatch) -> None:
+    from litigation.prompts import sources
+
+    monkeypatch.setenv("MORNINGSTAR_ROOT", str(tmp_path))
+    assert sources.repo_root() == tmp_path.resolve()
+    monkeypatch.delenv("MORNINGSTAR_ROOT")
+    assert (sources.repo_root() / "core" / "MFAF.md").is_file()

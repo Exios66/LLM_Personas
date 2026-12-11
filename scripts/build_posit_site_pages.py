@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import shutil
 from pathlib import Path
@@ -39,7 +40,7 @@ PAGES: list[tuple[str, str, str]] = [
     # Core law
     ("core/personalities.md", "core/personalities.md", "Court Personalities"),
     ("core/procedures.md", "core/procedures.md", "Core Procedures"),
-    ("core/MFAF.md", "core/mfaf.md", "Multi-Factor Assessment Framework"),
+    ("core/MFAF.md", "core/mfaf.md", "Feasibility Assessment Framework (MFAF)"),
     ("core/sme-framework.md", "core/sme-framework.md", "SME Framework (Core)"),
     ("core/case-format.md", "core/case-format.md", "Case Naming Format"),
     ("core/error-recovery.md", "core/error-recovery.md", "Error Recovery (Core)"),
@@ -135,6 +136,8 @@ def write_page(src: Path, dest: Path, title: str) -> None:
     # Drop leading H1 if it duplicates the Quarto title
     body = re.sub(r"^#\s+.+\n+", "", raw, count=1)
     body = rewrite_wiki_links(body)
+    # The portal README is published as courtroom/portal.md, not a directory.
+    body = body.replace("../courtroom/portal/README.md", "../courtroom/portal.md")
     body = neutralize_yaml_breaks(body)
     body = strip_emoji_heading_noise(body)
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -263,4 +266,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

@@ -6,9 +6,6 @@ import json
 import subprocess
 import sys
 
-from courtroom.portal.generate_manifest import extract_case_number, parse_basename
-
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_SCRIPT = REPO_ROOT / "courtroom" / "portal" / "generate_manifest.py"
 TRANSCRIPTS_DIR = REPO_ROOT / "courtroom" / "transcripts"
@@ -56,16 +53,18 @@ def test_transcripts_dir_resolves_to_courtroom_transcripts():
     assert transcripts_dir.exists()
 
 
-def test_generate_manifest_includes_transcripts():
+def test_generate_manifest_includes_transcripts(tmp_path: Path):
+    """Run the real script but write to a temp file so tests never dirty the repo."""
+    out = tmp_path / "transcripts_manifest.json"
     result = subprocess.run(
-        [sys.executable, str(MANIFEST_SCRIPT)],
+        [sys.executable, str(MANIFEST_SCRIPT), "--output", str(out)],
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
         check=True,
     )
     assert result.returncode == 0
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest = json.loads(out.read_text(encoding="utf-8"))
     md_count = len(
         [
             p
@@ -91,7 +90,7 @@ def test_parse_basename_legacy_timestamp_topic():
     assert "Security" in title
 
 
-def test_extract_case_number_prefers_case_no_over_matter_id():
+def test_extract_case_number_prefers_case_no_when_matter_id_first():
     content = (
         "**Matter ID**: 2026-OLD-001\n"
         "**Case No.**: 2026-SECU-042-001\n"
@@ -102,3 +101,10 @@ def test_extract_case_number_prefers_case_no_over_matter_id():
 def test_extract_case_number_matter_id_fallback():
     content = "**Matter ID**: 2026-LEGAL-001\n"
     assert extract_case_number(content) == "2026-LEGAL-001"
+
+
+def test_committed_manifest_matches_transcripts_on_disk():
+    """The committed manifest must list exactly the transcripts on disk (no drift)."""
+    committed = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    fresh = _gm.build_manifest(TRANSCRIPTS_DIR)
+    assert committed["transcripts"] == fresh["transcripts"]

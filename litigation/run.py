@@ -12,6 +12,15 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None  # type: ignore[assignment,misc]
+try:
+    import msvcrt
+except ImportError:  # POSIX
+    msvcrt = None  # type: ignore[assignment,misc]
+
 # Add project root for imports
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
@@ -62,30 +71,84 @@ def slugify(text: str) -> str:
 REGISTRY_PATH = REPO_ROOT / "courtroom" / "case-registry.yaml"
 
 
+def _lock_registry_file(file_obj) -> None:
+    """Take an exclusive cross-process lock on the registry (blocks until held)."""
+    if fcntl is not None:
+        fcntl.flock(file_obj.fileno(), fcntl.LOCK_EX)
+    elif msvcrt is not None:
+        # Windows: lock byte 0 (locking past EOF is allowed, so an empty new
+        # registry works). LK_LOCK retries for ~10s then raises; keep waiting.
+        file_obj.seek(0)
+        while True:
+            try:
+                msvcrt.locking(file_obj.fileno(), msvcrt.LK_LOCK, 1)
+                return
+            except OSError:
+                continue
+
+
+def _unlock_registry_file(file_obj) -> None:
+    if fcntl is not None:
+        fcntl.flock(file_obj.fileno(), fcntl.LOCK_UN)
+    elif msvcrt is not None:
+        file_obj.seek(0)
+        msvcrt.locking(file_obj.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:
     """
     Allocate the next Case No. from courtroom/case-registry.yaml.
 
     Per core/case-format.md: registry holds next available NNN per category.
+    Uses an exclusive file lock so concurrent saves cannot corrupt the registry
+    or assign duplicate Case Nos. Creates the registry when missing and resets
+    per-category counters when the calendar year advances past the registry year.
     """
     import yaml
 
-    year = datetime.now().strftime("%Y")
-    if not REGISTRY_PATH.exists():
-        return f"{year}-{category}-001-{deliberation:03d}"
+    REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    data = yaml.safe_load(REGISTRY_PATH.read_text(encoding="utf-8")) or {}
-    year = str(data.get("year", year))
-    categories = data.setdefault("categories", {})
-    nnn = int(categories.get(category, 1))
-    case_no = f"{year}-{category}-{nnn:03d}-{deliberation:03d}"
-    categories[category] = nnn + 1
-    data["categories"] = categories
-    data["last_updated"] = datetime.now().strftime("%Y-%m-%d")
-    REGISTRY_PATH.write_text(
-        yaml.dump(data, default_flow_style=False, sort_keys=False),
-        encoding="utf-8",
-    )
+    # O_CREAT without O_TRUNC creates a missing registry atomically and never
+    # clobbers an existing one, so first-time initialisation happens under the
+    # lock below instead of racing another process's allocation.
+    fd = os.open(REGISTRY_PATH, os.O_RDWR | os.O_CREAT, 0o644)
+    with os.fdopen(fd, "r+", encoding="utf-8") as registry_file:
+        _lock_registry_file(registry_file)
+        try:
+            # Sample the year under the lock: a year read before waiting on the
+            # lock could look like a rollover *backwards* and reset counters.
+            calendar_year = datetime.now().strftime("%Y")
+            registry_file.seek(0)
+            raw = registry_file.read()
+            data = yaml.safe_load(raw) or {}
+            data.setdefault("year", int(calendar_year))
+            year = str(data.get("year", calendar_year))
+            if year != calendar_year:
+                data["year"] = int(calendar_year)
+                data["categories"] = {cat: 1 for cat in (data.get("categories") or {})}
+                year = calendar_year
+            categories = data.setdefault("categories", {})
+            # Registry may seed unused categories at 0; NNN must be 001-999 per case-format.md
+            nnn = max(int(categories.get(category, 1)), 1)
+            if nnn > 999:
+                raise ValueError(
+                    f"Case registry exhausted for {category} in {year}: "
+                    "NNN is limited to 001-999 by core/case-format.md"
+                )
+            case_no = f"{year}-{category}-{nnn:03d}-{deliberation:03d}"
+            categories[category] = nnn + 1
+            data["categories"] = categories
+            data["year"] = int(data.get("year", calendar_year))
+            data["last_updated"] = datetime.now().strftime("%Y-%m-%d")
+            serialized = yaml.dump(data, default_flow_style=False, sort_keys=False)
+            registry_file.seek(0)
+            registry_file.write(serialized)
+            registry_file.truncate()
+            registry_file.flush()
+            os.fsync(registry_file.fileno())
+        finally:
+            _unlock_registry_file(registry_file)
+
     return case_no
 
 

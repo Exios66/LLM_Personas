@@ -12,6 +12,7 @@ Output defaults to portal/exports/<basename>.html
 """
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -110,12 +111,22 @@ def md_to_html(md: str) -> str:
     def escape_inline(s: str) -> str:
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-    # Code blocks (fenced) - protect before other transforms
+    # Code (fenced and inline) is swapped for opaque single-line placeholders so
+    # the inline/list/paragraph passes below cannot rewrite its contents, then
+    # restored at the end.
+    protected: list = []
+
+    def _protect(fragment: str) -> str:
+        protected.append(fragment)
+        return f"\x00CODE{len(protected) - 1}\x00"
+
     def code_block(m: re.Match) -> str:
         lang, code = m.group(1) or "", m.group(2)
-        return f'<pre><code>{escape_inline(code.strip())}</code></pre>'
+        cls = f' class="language-{lang}"' if lang else ""
+        return _protect(f"<pre><code{cls}>{escape_inline(code.strip())}</code></pre>")
 
     html = re.sub(r"```(\w*)\n([\s\S]*?)```", code_block, html)
+    html = re.sub(r"`([^`\n]+)`", lambda m: _protect(f"<code>{escape_inline(m.group(1))}</code>"), html)
 
     # Headers (at line start)
     html = re.sub(r"^#### (.+)$", r"<h4>\1</h4>", html, flags=re.MULTILINE)
@@ -123,16 +134,20 @@ def md_to_html(md: str) -> str:
     html = re.sub(r"^## (.+)$", r"<h2>\1</h2>", html, flags=re.MULTILINE)
     html = re.sub(r"^# (.+)$", r"<h1>\1</h1>", html, flags=re.MULTILINE)
 
+    # Links: convert now and protect the URL so emphasis passes can't rewrite it
+    # (e.g. https://host/_foo_). Link text is still formatted below.
+    html = re.sub(
+        r"\[([^\]]+)\]\(([^)]+)\)",
+        lambda m: '<a href="' + _protect(m.group(2)) + '">' + m.group(1) + "</a>",
+        html,
+    )
+
     # Bold and italic
     html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html)
     html = re.sub(r"\*(.+?)\*", r"<em>\1</em>", html)
-    html = re.sub(r"_(.+?)_", r"<em>\1</em>", html)
+    # Underscore emphasis only at word boundaries (leave snake_case alone)
+    html = re.sub(r"(?<![\w])_(?!\s)(.+?)(?<!\s)_(?![\w])", r"<em>\1</em>", html)
 
-    # Inline code (single backticks)
-    html = re.sub(r"`([^`]+)`", r"<code>\1</code>", html)
-
-    # Links
-    html = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', html)
 
     # Horizontal rules
     html = re.sub(r"^---\s*$", "<hr>", html, flags=re.MULTILINE)
@@ -178,13 +193,16 @@ def md_to_html(md: str) -> str:
         if not trimmed:
             result.append("")
             continue
+        if trimmed.startswith("\x00CODE") and trimmed.endswith("\x00"):
+            result.append(line)
+            continue
         if trimmed.startswith("<") and (trimmed.startswith("<h") or trimmed.startswith("<p") or trimmed.startswith("<ul") or trimmed.startswith("<li") or trimmed.startswith("<table") or trimmed.startswith("<tr") or trimmed.startswith("<td") or trimmed.startswith("<th") or trimmed.startswith("<pre") or trimmed.startswith("<blockquote") or trimmed.startswith("<hr")):
             result.append(line)
             continue
         result.append(f"<p>{trimmed}</p>")
     html = "\n".join(result)
 
-    return html
+    return re.sub(r"\x00CODE(\d+)\x00", lambda m: protected[int(m.group(1))], html)
 
 
 def apply_personality_styling(html: str) -> str:
@@ -201,9 +219,27 @@ def apply_personality_styling(html: str) -> str:
         (r"\b(NO)\b", "vote-no"),
         (r"\b(ABSTAIN|RECUSED)\b", "vote-abstain"),
     ]
-    for pattern, cls in patterns:
-        html = re.sub(pattern, rf'<span class="{cls}">\1</span>', html)
-    return html
+    # Style prose only: leave tags/attributes and <pre>/<code> content untouched.
+    segments = re.split(r"(<pre[\s\S]*?</pre>|<code[\s\S]*?</code>|<[^>]+>)", html)
+    for i in range(0, len(segments), 2):  # even indexes are text between tags
+        for pattern, cls in patterns:
+            segments[i] = re.sub(pattern, rf'<span class="{cls}">\1</span>', segments[i])
+    return "".join(segments)
+
+
+def resolve_transcript_path(raw: str) -> Path:
+    """Resolve transcript path relative to courtroom/ (BASE_DIR).
+
+    Accepts paths relative to repo root (courtroom/transcripts/foo.md),
+    courtroom/ (transcripts/foo.md), or absolute paths.
+    """
+    src = Path(raw)
+    if src.is_absolute():
+        return src
+    parts = Path(os.path.normpath(raw)).parts  # folds "./" and "//"
+    if parts and parts[0] == "courtroom":
+        parts = parts[1:]
+    return BASE_DIR.joinpath(*parts)
 
 
 def extract_title(md_path: Path, content: str) -> str:
@@ -229,9 +265,7 @@ def main() -> int:
     parser.add_argument("-o", "--output", help="Output HTML path (default: portal/exports/<basename>.html)")
     args = parser.parse_args()
 
-    src = Path(args.transcript)
-    if not src.is_absolute():
-        src = BASE_DIR / args.transcript.lstrip("/")
+    src = resolve_transcript_path(args.transcript)
     if not src.exists():
         print(f"Error: File not found: {src}", file=sys.stderr)
         return 1

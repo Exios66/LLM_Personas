@@ -29,7 +29,7 @@ Agents should reference these by path when citing framework content:
 
 - `core/procedures.md` — Deliberation procedures
 - `core/personalities.md` — Court personalities
-- `core/mfaf.md` — Feasibility Assessment Framework
+- `core/MFAF.md` — Feasibility Assessment Framework
 - `courtroom/RULES.md` — Courtroom rules
 - `courtroom/domains/experts.yaml` — Domain expert registry
 - `state/current.md` — Current session state

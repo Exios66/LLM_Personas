@@ -32,6 +32,7 @@ A deliberative AI persona framework that transforms complex decisions into struc
 [![Python](https://img.shields.io/badge/Python-3.x-3776ab?style=flat-square)](https://www.python.org/)
 [![Posit Connect Cloud](https://img.shields.io/badge/Posit%20Connect%20Cloud-Live-C5050C?style=flat-square)](https://019f9a59-7b27-9a28-b0e8-d4576d860993.share.connect.posit.cloud/)
 
+[![Tests](https://github.com/Exios66/LLM_Personas/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Exios66/LLM_Personas/actions/workflows/tests.yml)
 [![pages-build-deployment](https://github.com/Exios66/LLM_Personas/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/Exios66/LLM_Personas/actions/workflows/pages/pages-build-deployment)
 
 [![Repository Views](https://dynamic-repo-badges.vercel.app/svg/count/2/Repository%20Views/Exios66.LLM_Personas)](https://github.com/Exios66/LLM_Personas)
@@ -41,6 +42,7 @@ A deliberative AI persona framework that transforms complex decisions into struc
 ## Table of Contents
 
 - [Overview](#overview)
+- [Portfolio & Court Record](#portfolio--court-record)
 - [Quick Start](#quick-start)
 - [Posit Connect Cloud](#posit-connect-cloud-website)
 - [Navigation Index](#navigation-index)
@@ -74,6 +76,20 @@ When faced with decisions that have meaningful tradeoffs, MORNINGSTAR convenes a
 - Fast answers to trivial questions
 - Consensus without conflict
 - Decisions without accountability
+
+---
+
+## Portfolio & Court Record
+
+Display-ready artifacts generated from the certified court record live in [`portfolio/`](portfolio/README.md):
+
+| Artifact | Contents |
+|----------|----------|
+| [`portfolio/index.html`](portfolio/index.html) | Self-contained showcase: procedure, the bench, all 13 rulings with per-member votes, dissents, alignment, expert registry |
+| [`portfolio/data/morningstar.json`](portfolio/data/morningstar.json) | The same data as JSON for any site |
+| [`portfolio/case-study.md`](portfolio/case-study.md) | Written case study: problem, approach, what the record shows, engineering |
+
+Regenerate with `python3 scripts/build_portfolio_data.py`; CI runs it with `--check` so the export never drifts from the transcripts.
 
 ---
 
@@ -171,7 +187,7 @@ See [posit/README.md](posit/README.md) and [posit/Getstarted.md](posit/Getstarte
 | [`courtroom/BEST_PRACTICES.md`](courtroom/BEST_PRACTICES.md) | The Wisdom — practical guidance | When rules don't cover a situation |
 | [`core/personalities.md`](core/personalities.md) | Personality definitions | Understanding court members |
 | [`core/procedures.md`](core/procedures.md) | Step-by-step protocols | How to run deliberations |
-| [`core/mfaf.md`](core/mfaf.md) | Feasibility Assessment Framework (F0–F5, risk vectors) | Classifying matters, risk assessment |
+| [`core/MFAF.md`](core/MFAF.md) | Feasibility Assessment Framework (F0–F5, risk vectors) | Classifying matters, risk assessment |
 | [`core/sme-framework.md`](core/sme-framework.md) | Subject Matter Expert framework | Involving domain experts |
 | [`core/state-schema.md`](core/state-schema.md) | State validation rules | Validating session state |
 | [`core/case-format.md`](core/case-format.md) | Case naming & numbering — `YYYY-CATC-NNN-DDD`, `YYYY-MM-DD-[slug].md`, `YYYYMMDD_HHMMSS_special_interest_[subject].md` | Transcript headers, filenames, precedent indexing |
@@ -490,7 +506,7 @@ Every directory and key file added since inception. Use this to find where thing
 | **core/** | Court and framework logic |
 | `core/personalities.md` | Judge, Consultant, Architect, Engineer, Debugger, Prophet, Counsel, Scribe |
 | `core/procedures.md` | Session lifecycle, deliberation flow, tie-breaking, SME procedures |
-| `core/mfaf.md` | Feasibility Assessment Framework (F0–F5, risk vectors, effort bands) |
+| `core/MFAF.md` | Feasibility Assessment Framework (F0–F5, risk vectors, effort bands) |
 | `core/sme-framework.md` | Expert Witness & Specialist protocol; refs courtroom/domains |
 | `core/state-schema.md` | Validation rules for state/current.md |
 | `core/error-recovery.md` | State corruption recovery, rollback, emergency procedures |

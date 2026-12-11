@@ -2,7 +2,7 @@
 title: "Current Session State"
 ---
 
-> *Last updated: 2026-07-25*
+> *Last updated: 2026-11-29*
 > *Session: 2026-HOTBUTTON-001*
 
 ***
@@ -10,7 +10,7 @@ title: "Current Session State"
 
 ### F4+ Specialist Pilot (in effect)
 
-Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching data, locale, or regulatory scope, the Judge shall consider seating at least one relevant specialist. **Pilot review due: 2026-05-18** (overdue — schedule review). See `docs/morningstar-inventory-phase2-4.md` and `core/procedures.md` (§ Matter Triage, § F4+ Specialist Pilot).
+Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching data, locale, or regulatory scope, the Judge shall consider seating at least one relevant specialist. **Pilot review:** originally due 2026-05-18; verified *not yet held* on 2026-11-29 and **rescheduled to 2026-12-18**. Evidence brief: `docs/f4-specialist-pilot-review-brief.md` (issue #128). See `docs/morningstar-inventory-phase2-4.md` and `core/procedures.md` (§ Matter Triage, § F4+ Specialist Pilot).
 
 **Jul 25 application:** Pilot actively used — AI_ML, Security, Compliance, Ethics, Documentation specialists seated across the hot-button docket.
 
