@@ -11,11 +11,11 @@ requires-python = ">=3.9"
 authors = [
   { name = "Exios", email = "noreply@example.com" },
 ]
-license = { text = "Internal use. Adapt as needed for your projects." }
+license = { text = "MIT" }
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "License :: Other/Proprietary License",
+  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
 ]
 dependencies = [

@@ -13,7 +13,7 @@ title: "Repository Card"
 |**Author / Maintainer**|[@Exios66](https://github.com/Exios66)                                       |
 |**Repository URL**     |https://github.com/Exios66/LLM_Personas                                      |
 |**Primary Branch**     |`main`                                                                       |
-|**License**            |Internal use — adapt freely for personal/organizational projects             |
+|**License**            |[MIT](https://github.com/Exios66/LLM_Personas/blob/main/LICENSE)             |
 |**Languages**          |HTML (53.6%) · Python (34.6%) · CSS (6.7%) · Shell (3.2%) · JavaScript (1.9%)|
 
 -----
