@@ -48,7 +48,7 @@
 
 ## O–P
 
-**OCTAVIUS** — R/Quarto data-science subagent. Triumvirate: Apollo (code), Kronos (QA/time), Morningstar (verification, Executive Summary). Use for R, Quarto, tidyverse, tidymodels. Canonical refs: [octavius_core/THE_RULES.md](../octavius_core/THE_RULES.md), [octavius_core/state.md](../octavius_core/state.md).
+**OCTAVIUS** — R/Quarto data-science subagent. Triumvirate: Apollo (code), Kronos (QA/time), Morningstar (verification, Executive Summary). Use for R, Quarto, tidyverse, tidymodels. Canonical refs: [octavius_core/THE_RULES.md](../archive/companions/octavius_core/THE_RULES.md), [octavius_core/state.md](../archive/companions/octavius_core/state.md).
 
 **Precedent** — A prior ruling that can be cited in later deliberations. Stored in [courtroom/precedents.md](../courtroom/precedents.md). Status: BINDING, PERSUASIVE, DISTINGUISHED, OVERRULED.
 

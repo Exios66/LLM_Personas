@@ -1,1 +1,0 @@
-../../agents/aegis-protocol.md

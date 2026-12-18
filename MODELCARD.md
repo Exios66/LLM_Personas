@@ -383,9 +383,9 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 |-----------------------------------------------------------|--------|---------------------------------------------|
 |[`judge-morningstar.md`](./checklists/judge-morningstar.md)|Judge   |Deliberation flow · Session lifecycle        |
 |[`courtroom-scribe.md`](./checklists/courtroom-scribe.md)  |SCRIBE  |Transcript certification · State management  |
-|[`octavius.md`](./checklists/octavius.md)                  |OCTAVIUS|R/Quarto workflow · Triumvirate coordination |
+|[`octavius.md`](./archive/companions/checklists/octavius.md)                  |OCTAVIUS|R/Quarto workflow · Triumvirate coordination |
 |[`aegis-protocol.md`](./checklists/aegis-protocol.md)      |Aegis   |Security invocation · Containment protocols  |
-|[`critibot-review.md`](./checklists/critibot-review.md)    |CritiBot|Code review standards · Coverage requirements|
+|[`critibot-review.md`](./archive/companions/checklists/critibot-review.md)    |CritiBot|Code review standards · Coverage requirements|
 
 -----
 

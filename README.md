@@ -206,9 +206,9 @@ See [posit/README.md](posit/README.md) and [posit/Getstarted.md](posit/Getstarte
 
 | File | Purpose | When to Reference |
 |------|---------|-------------------|
-| [`octavius_core/THE_RULES.md`](octavius_core/THE_RULES.md) | Triumvirate binding protocols | Every OCTAVIUS session start |
-| [`octavius_core/state.md`](octavius_core/state.md) | Session state and continuity | Session start and end |
-| [`octavius_summaries/`](octavius_summaries/) | Executive summaries | Post-session review |
+| [`octavius_core/THE_RULES.md`](archive/companions/octavius_core/THE_RULES.md) | Triumvirate binding protocols | Every OCTAVIUS session start |
+| [`octavius_core/state.md`](archive/companions/octavius_core/state.md) | Session state and continuity | Session start and end |
+| [`octavius_summaries/`](archive/) | Executive summaries | Post-session review |
 
 ### Portal (Transcript Viewer)
 
@@ -257,9 +257,9 @@ All other `wiki/*.md` files are one-topic-per-page equivalents of this documenta
 | File | Purpose |
 |------|---------|
 | [`.cursor/agents/morningstar.md`](.cursor/agents/morningstar.md) | MORNINGSTAR agent definition |
-| [`.cursor/agents/lil-jeff.md`](.cursor/agents/lil-jeff.md) | LIL_JEFF (CodeFarm) agent definition |
-| [`.cursor/agents/octavius.md`](.cursor/agents/octavius.md) | OCTAVIUS (Triumvirate) agent definition — R/Quarto data science |
-| [`.cursor/agents/aegis-protocol.md`](.cursor/agents/aegis-protocol.md) | Aegis Protocol — Central Authority (Sage, Watcher, Chronicler; security, containment, rogue agent scenarios) |
+| [`.cursor/agents/lil-jeff.md`](archive/companions/agents/lil-jeff.md) | LIL_JEFF (CodeFarm) agent definition |
+| [`.cursor/agents/octavius.md`](archive/companions/agents/octavius.md) | OCTAVIUS (Triumvirate) agent definition — R/Quarto data science |
+| [`.cursor/agents/aegis-protocol.md`](archive/companions/agents/aegis-protocol.md) | Aegis Protocol — Central Authority (Sage, Watcher, Chronicler; security, containment, rogue agent scenarios) |
 
 ---
 
@@ -648,7 +648,7 @@ When work is R, Quarto, tidyverse, or tidymodels, invoke OCTAVIUS—a triad of a
 - KRONOS CRITICAL issues must be resolved before proceeding
 - Every session ends with an Executive Summary in `octavius_summaries/`
 
-**Invocation:** Use the **octavius** subagent for R code, Quarto documents, or statistical computing. Canonical refs: [`octavius_core/THE_RULES.md`](octavius_core/THE_RULES.md), [`octavius_core/state.md`](octavius_core/state.md), [`checklists/octavius.md`](checklists/octavius.md).
+**Invocation:** Use the **octavius** subagent for R code, Quarto documents, or statistical computing. Canonical refs: [`octavius_core/THE_RULES.md`](archive/companions/octavius_core/THE_RULES.md), [`octavius_core/state.md`](archive/companions/octavius_core/state.md), [`checklists/octavius.md`](archive/companions/checklists/octavius.md).
 
 ### Aegis Protocol (Central Authority)
 
@@ -664,7 +664,7 @@ The Aegis Protocol is the Central Authority mechanism (Authority Level 10) for s
 
 **Scenario Library:** Security breaches, ethical dilemmas, system failures, strategic decision-making, unexpected variables (Black Swan), rogue agent containment (Cyber Psychosis), meta-deliberation (transcript review)
 
-**Invocation:** Use the **aegis-protocol** subagent (`/aegis`) for security analysis, containment protocols, ethical dilemmas, crisis management, or meta-deliberation. Canonical refs: [`aegis_core/README.md`](aegis_core/README.md), [`core/inter-agent-protocol.md`](core/inter-agent-protocol.md), [`checklists/aegis-protocol.md`](checklists/aegis-protocol.md).
+**Invocation:** Use the **aegis-protocol** subagent (`/aegis`) for security analysis, containment protocols, ethical dilemmas, crisis management, or meta-deliberation. Canonical refs: [`aegis_core/README.md`](archive/companions/aegis_core/README.md), [`core/inter-agent-protocol.md`](core/inter-agent-protocol.md), [`checklists/aegis-protocol.md`](checklists/aegis-protocol.md).
 
 ---
 

@@ -21,9 +21,7 @@ Root folder for agent definitions and agent-related assets used by the LLM Perso
 Agent definition files live at the root of `agents/`:
 
 - **`morningstar.md`** — MORNINGSTAR deliberative court (Judge, Architect, Engineer, Debugger, Prophet, Counsel, Scribe).
-- **`octavius.md`** — Octavius verification/spec-compliance agent.
-- **`aegis-protocol.md`** — Aegis Protocol authority-assessment agent.
-- **`lil-jeff.md`** — Lil Jeff code-review and improvement agent.
+- Companion personas (LIL_JEFF, OCTAVIUS, Aegis) are archived in [`archive/companions/`](../archive/companions/).
 
 Consumers (e.g. litigation runner) resolve agent content via `agents/{name}.md` with fallback to `.cursor/agents/{name}.md` when applicable.
 

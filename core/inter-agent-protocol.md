@@ -122,7 +122,7 @@ Hand off to the **octavius** subagent when the task is **primarily or exclusivel
 
 **What to pass to OCTAVIUS:** Task description, paths to data or scripts if relevant, desired output (e.g. Quarto report, figure, model object). OCTAVIUS will confirm specs at session start (Morningstar) and deliver an Executive Summary at session end.
 
-**Canonical refs for OCTAVIUS:** [`octavius_core/THE_RULES.md`](../octavius_core/THE_RULES.md), [`octavius_core/state.md`](../octavius_core/state.md), [`checklists/octavius.md`](../checklists/octavius.md) (routine checklist).
+**Canonical refs for OCTAVIUS:** [`octavius_core/THE_RULES.md`](../archive/companions/octavius_core/THE_RULES.md), [`octavius_core/state.md`](../archive/companions/octavius_core/state.md), [`checklists/octavius.md`](../archive/companions/checklists/octavius.md) (routine checklist).
 
 ---
 

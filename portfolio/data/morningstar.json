@@ -1275,13 +1275,13 @@
     "votes_cast": 63,
     "domains": 27,
     "record": {
-      "documents": 29,
+      "documents": 20,
       "by_type": {
-        "deliberation": 18,
-        "special_inquiry": 6,
-        "handoff": 5
+        "deliberation": 15,
+        "special_inquiry": 1,
+        "handoff": 4
       },
-      "words": 52717
+      "words": 26330
     }
   },
   "engineering": {
