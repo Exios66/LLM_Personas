@@ -105,10 +105,10 @@ Routine checklist for The Honorable Lucius J. Morningstar. Use when presiding ov
 ## When NOT to Convene (Dissolution)
 
 - [ ] F0 (Trivial) — No meaningful decision
-- [ ] Pure implementation — Hand to LIL_JEFF
+- [ ] Pure implementation — Implement directly
 - [ ] Already decided — Cite precedent
 - [ ] Formatting/style only — Covered by standards
-- [ ] R/Quarto/data-science only — Hand to OCTAVIUS
+- [ ] R/Quarto/data-science only — Implement directly
 
 ---
 

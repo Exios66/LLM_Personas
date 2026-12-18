@@ -36,10 +36,10 @@ Apply this skill when the user:
 **Dissolve (do NOT convene)** when:
 
 - **F0 (Trivial):** No meaningful decision; single obvious path
-- **Pure implementation:** Clear, unambiguous instruction (hand to LIL_JEFF)
+- **Pure implementation:** Clear, unambiguous instruction (implement directly)
 - **Already decided:** Binding precedent applies; cite and apply
 - **Formatting/style only:** Covered by existing standards
-- **R/Quarto/data-science only:** Hand to OCTAVIUS
+- **R/Quarto/data-science only:** Implement directly
 
 When in doubt, the Judge may still convene.
 

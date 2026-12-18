@@ -7,8 +7,8 @@ Root folder for agent definitions and agent-related assets used by the LLM Perso
 | Directory | Purpose |
 |-----------|---------|
 | **`skills/`** | Individual SKILL.md documents per agent capability (state read/write, transcript certification, handoff, etc.). Index: `docs/agent-skills.md`. |
-| **`protocols/`** | Interaction and task protocols: inter-agent handoff, invocation and delegation, Aegis escalation, task deliberation. |
-| **`templates/`** | Reusable output templates: session state init, transcript certification, handoff blocks, escalation blocks, Octavius executive summary. |
+| **`protocols/`** | Interaction and task protocols: invocation and delegation, task deliberation. |
+| **`templates/`** | Reusable output templates: session state init, transcript certification. |
 | **`tasks/`** | Task definitions and task specs that agents can invoke or follow (e.g. standard deliberation). |
 | **`tools/`** | Tool specifications and references for agent-invokable tools (APIs, scripts, MCP tools). |
 | **`workflows/`** | Executable multi-agent workflows (e.g. Research Report: research → fact-check → write → format → Gmail). |

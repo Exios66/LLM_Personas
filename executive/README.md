@@ -39,7 +39,7 @@ The Executive Branch executes approved judicial rulings. It does not initiate de
                               │ Action record (with proof if override)
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                     LIL_JEFF / Aegis / User                      │
+│                     Implementer / User                           │
 │                     Implementation / consumption                 │
 └─────────────────────────────────────────────────────────────────┘
 ```

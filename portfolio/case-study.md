@@ -58,7 +58,7 @@ index that later deliberations must consult and may cite or distinguish.
 | Individual votes on record | 63 |
 | Unanimous / split | 8 / 4 |
 | Proposals rejected | 1 (the Xenon contempt hearing, 1-4-0) |
-| Court records | 29 (18 deliberations, 6 special inquiries, 5 handoffs), ~52,700 words |
+| Court records | 20 (15 deliberations, 1 special inquiry, 4 handoffs), ~26,300 words; 9 off-topic records were moved to `archive/` in December 2026 |
 
 **The Prophet dissents the most, and that is the point.** The Prophet sided
 with the outcome on 9 of 11 votes cast and abstained once, against 12 of 12 for

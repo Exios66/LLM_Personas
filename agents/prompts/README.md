@@ -11,7 +11,7 @@ Agent-specific prompt fragments, system-prompt building blocks, and reusable pro
 ## Naming
 
 - Use kebab-case: `morningstar-session-init.md`, `citation-rule.md`.
-- Prefix by agent when fragment is agent-specific: `morningstar-*.md`, `octavius-*.md`.
+- Prefix by agent when fragment is agent-specific: `morningstar-*.md`, `court-reporter-*.md`.
 
 ## Relation to Repo
 

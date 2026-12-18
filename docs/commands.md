@@ -15,13 +15,13 @@ The court runs in two places: as a Cursor agent driven by slash commands, and as
 
    ```text
    Decision:  REST API with versioned endpoints
-   Vote:      3-1-0
+   Vote:      4-1-0
    Rationale: Existing team expertise, client requirements
    Risk:      May limit future flexibility for complex queries
    Dissent:   Prophet advocated for tRPC (noted)
    ```
 
-5. **`/update`** checkpoints the session; **`/end`** closes it and finalises the records. F4 and F5 matters also
+5. **`/update`** checkpoints the session; **`/end`** closes it and finalises the records. Matters rated F3 and above
    leave a transcript in [`courtroom/transcripts/`](../courtroom/transcripts/).
 
 ## Session

@@ -42,7 +42,7 @@ def parse_basename(basename: str):
 
 
 def extract_case_number(content: str) -> Optional[str]:
-    """Extract case number from transcript content. Per core/case-format.md: Case No.: YYYY-CATC-NNN-DDD.
+    """Extract case number from transcript content. Per framework/core/case-format.md: Case No.: YYYY-CATC-NNN-DDD.
     Prefer Case No.; Matter ID supported for legacy transcripts (deprecated)."""
     # Accept **Case No.:** (canonical) and **Case No.**: (legacy) forms.
     m = re.search(

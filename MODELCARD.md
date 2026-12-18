@@ -393,7 +393,7 @@ This repository is designed for **internal use and personal adaptation**. If you
 1. Adjust MFAF thresholds in `framework/core/MFAF.md` to reflect your risk tolerance
 1. Configure `litigation/config.yaml` with your preferred LLM provider
 
-The framework is intentionally domain-agnostic. It has been applied to software architecture decisions, but the deliberative structure works equally well for strategic planning, research design, policy analysis, and any domain where structured multi-perspective reasoning produces better outcomes than single-model querying.
+The framework is intentionally domain-agnostic. It has been applied to software architecture decisions, but the deliberative structure works equally well for strategic planning, research design, policy analysis, and any domain where structured multi-perspective reasoning might help. Whether it beats a single plain prompt has not been tested.
 
 -----
 

@@ -6,7 +6,7 @@ Shared voice, tone, and formatting conventions for agents in this repository. In
 
 - **Prefer clarity over cleverness.** Agents should be understandable and actionable.
 - **Cite sources when applicable.** Reference repo paths (`framework/core/procedures.md`), checklists, or domain experts by name.
-- **Respect agent-specific voice.** MORNINGSTAR is dry and sardonic; Octavius is verification-focused; do not mix voices unless the agent definition permits.
+- **Respect agent-specific voice.** MORNINGSTAR is dry and sardonic; the court reporter is procedural; do not mix voices unless the agent definition permits.
 
 ## Formatting
 

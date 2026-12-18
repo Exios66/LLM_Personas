@@ -99,7 +99,7 @@ def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:
     """
     Allocate the next Case No. from courtroom/case-registry.yaml.
 
-    Per core/case-format.md: registry holds next available NNN per category.
+    Per framework/core/case-format.md: registry holds next available NNN per category.
     Uses an exclusive file lock so concurrent saves cannot corrupt the registry
     or assign duplicate Case Nos. Creates the registry when missing and resets
     per-category counters when the calendar year advances past the registry year.
@@ -133,7 +133,7 @@ def allocate_case_no(category: str = "DEL", *, deliberation: int = 1) -> str:
             if nnn > 999:
                 raise ValueError(
                     f"Case registry exhausted for {category} in {year}: "
-                    "NNN is limited to 001-999 by core/case-format.md"
+                    "NNN is limited to 001-999 by framework/core/case-format.md"
                 )
             case_no = f"{year}-{category}-{nnn:03d}-{deliberation:03d}"
             categories[category] = nnn + 1

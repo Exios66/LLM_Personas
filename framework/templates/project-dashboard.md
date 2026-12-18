@@ -22,12 +22,11 @@
 | `litigation/` | ✅ Complete | — | core, courtroom | Runner (Ollama, LM Studio, OpenRouter) |
 | `agents/` | ✅ Complete | — | core, litigation | Definitions, skills, protocols, workflows, tools |
 | `state/` | ✅ Complete | — | core | current.md, metrics.md, backups |
-| `octavius_core/` | ✅ Complete | — | core | R/Quarto Triumvirate (Apollo, Kronos, Morningstar) |
-| `aegis_core/` | ✅ Complete | — | core | Central Authority (Sage, Watcher, Chronicler) |
-| `framework/checklists/` | ✅ Complete | — | core | judge-morningstar, courtroom-scribe, octavius, aegis-protocol, critibot-review |
+| `web/` | ✅ Complete | — | — | Browser UI and optional Express proxy |
+| `archive/` | 🗄️ Archived | — | — | Companion personas (LIL_JEFF, OCTAVIUS, Aegis) and off-topic transcripts |
+| `framework/checklists/` | ✅ Complete | — | core | judge-morningstar, courtroom-scribe, aegis-protocol |
 | `framework/templates/` | ✅ Complete | — | core | session-start, hearings, module-template, project-dashboard |
-| `docs/` | ✅ Complete | — | — | ONBOARDING, glossary, RUNBOOK, agent-schema, edge-cases |
-| `wiki/` | ✅ Complete | — | docs | GitHub Wiki–ready equivalents |
+| `docs/` | ✅ Complete | — | — | The manual: onboarding, the court, commands, glossary, runbook, edge cases |
 
 ### Status Legend
 - ✅ Complete
@@ -49,8 +48,7 @@
    │         │
    ├──▶ [agents] ◀── skills, protocols, workflows, tools
    │
-   ├──▶ [octavius_core]
-   ├──▶ [aegis_core]
+   ├──▶ [web]
    └──▶ [state]
 ```
 
@@ -60,14 +58,14 @@
 
 | Category | Count | Details |
 |----------|-------|---------|
-| **Agent Definitions** | 4 | morningstar, lil-jeff, octavius, aegis-protocol |
-| **Skills** | 13 | morningstar (5), lil-jeff (3), octavius (3), aegis (2) |
-| **Protocols** | 4 | task-deliberation, aegis-escalation, invocation-and-delegation, inter-agent-handoff |
-| **Agent Templates** | 8 | session-state-init, handoff-*, escalation-*, transcript-certification, completion-report |
+| **Agent Definitions** | 2 | morningstar, court-reporter (companions archived) |
+| **Skills** | 5 | morningstar (companion skills archived) |
+| **Protocols** | 2 | task-deliberation, invocation-and-delegation |
+| **Agent Templates** | 2 | session-state-init, transcript-certification |
 | **Tools** | 2 | litigation-runner, research-report-workflow |
 | **Workflows** | 1 | Research Report (Researcher → Fact-Checker → Report Writer → Formatter → Gmail) |
 | **SME Domains** | 27 | security, database, compliance, infrastructure, performance, ai_ml, etc. |
-| **Checklists** | 5 | judge-morningstar, courtroom-scribe, octavius, aegis-protocol, critibot-review |
+| **Checklists** | 3 | judge-morningstar, courtroom-scribe, aegis-protocol |
 
 ---
 
@@ -80,7 +78,7 @@
 | Decisions Made | 12 |
 | Unanimous Decisions | 8 |
 | Total Precedents | 13 |
-| Handoffs to LIL_JEFF | 3+ |
+| Handoffs to the archived LIL_JEFF agent | 3+ |
 | Prophet Proposals | 9 hail-marys tracked (4 deferred, aspirations recorded) |
 | Prophet Vindications | 0 |
 | SME Participations (Jul 25) | 12+ witnesses; 6 specialist seatings |
@@ -108,7 +106,7 @@
 | Operationalize APMS / SCG / AFAP runbooks | courtroom, docs | High | ⏳ |
 | F4+ Specialist Pilot formal review | core, procedures | Medium | 🔍 |
 | Prophet vindication tracking | core, templates | Medium | 🔄 |
-| LIL_JEFF handoff completion | agents | High | 🔍 |
+| Implementation of rulings (was LIL_JEFF handoff, now archived) | agents | High | 🔍 |
 
 ### Completed This Sprint
 
@@ -142,7 +140,7 @@
 | Issue | Impact | Mitigation | Owner |
 |-------|--------|------------|-------|
 | Prophet proposals deferred | Pending judgment on radical ideas | Operational experience; revisit periodically | — |
-| APMS/SCG/AFAP not yet runbook-tooled | Principles binding but ops incomplete | Handoff to LIL_JEFF for checklists | — |
+| APMS/SCG/AFAP not yet runbook-tooled | Principles binding but ops incomplete | Write the checklists (the LIL_JEFF agent that would have taken this handoff is archived) | — |
 | F4+ Specialist Pilot review (rescheduled to 2026-12-18) | Pilot used without formal closeout | Evidence brief ready: `docs/notes/f4-specialist-pilot-review-brief.md` | Judge MORNINGSTAR |
 
 ---

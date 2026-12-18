@@ -32,7 +32,6 @@
 |---------|--------|-----|
 | When should I convene vs not? | Use Dissolution Protocol: F0, pure implementation, already decided → don’t convene | [framework/core/procedures.md](../framework/core/procedures.md#when-not-to-convene-dissolution-protocol) |
 | How do I summon an expert? | `/summon <domain>-expert` (Witness) or `/seat <domain>-specialist` (Judge only, F3+) | [courtroom/domains/README.md](../courtroom/domains/README.md), [framework/core/sme-framework.md](../framework/core/sme-framework.md) |
-| Which agent for R/Quarto? | Use **octavius** subagent. For general code, use **lil-jeff**. For decisions, use **morningstar**. | [framework/core/inter-agent-protocol.md](../framework/core/inter-agent-protocol.md) |
 | How to cite a prior ruling? | Use Case ID per [framework/core/case-format.md](../framework/core/case-format.md): `Per 2026-DEL-004-001` or `See Case 2026-DEL-004-001` | [courtroom/precedents.md](../courtroom/precedents.md#citation-format) |
 
 ---
@@ -42,10 +41,10 @@
 | Need | Doc |
 |------|-----|
 | Glossary (F0–F5, SME, Witness, etc.) | [docs/glossary.md](glossary.md) |
-| Full file/dir map | [README — Repository Map](../README.md#repository-map-complete) |
-| How to use this repo (daily) | [README — How to Use This Repository](../README.md#how-to-use-this-repository) |
+| Full file/dir map | [README — Repository layout](../README.md#repository-layout) |
+| How to use this repo (daily) | [Getting started](onboarding.md) |
 | Known edge cases and limitations | [docs/edge-cases.md](edge-cases.md) |
 
 ---
 
-*When in doubt, start at [README.md](../README.md) and the [Navigation Index](../README.md#navigation-index).*
+*When in doubt, start at [README.md](../README.md) and the [documentation index](README.md).*

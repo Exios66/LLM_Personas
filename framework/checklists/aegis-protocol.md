@@ -2,7 +2,7 @@
 
 Routine checklist for invoking and executing the Aegis Protocol (Central Authority, Authority Level 10). Use when security, containment, ethical dilemmas, crisis management, or meta-deliberation is required.
 
-**Canonical refs:** `.cursor/agents/aegis-protocol.md`, `aegis_core/README.md`, `wiki/Aegis-Protocol.md`
+**Canonical refs:** this checklist is what the runner adds to F4 and F5 prompts. The Aegis persona's agent definition and state are archived in `archive/companions/agents/aegis-protocol.md` and `archive/companions/aegis_core/`.
 
 ---
 
@@ -10,7 +10,7 @@ Routine checklist for invoking and executing the Aegis Protocol (Central Authori
 
 - [ ] **Scenario identified** — Security breach, ethical dilemma, system failure, strategic decision, unexpected variable, rogue agent, or meta-deliberation
 - [ ] **Invocation warranted** — Matter exceeds routine implementation; requires Sage/Watcher/Chronicler coordination
-- [ ] **Command:** `/aegis` or "Invoke aegis-protocol for [scenario type]"
+- [ ] **Invocation:** the Judge calls an Aegis Authority Assessment within the hearing (the standalone `/aegis` Cursor agent is archived)
 
 ---
 

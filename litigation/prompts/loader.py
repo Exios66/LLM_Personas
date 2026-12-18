@@ -19,7 +19,7 @@ def _read(path: Path, default: str = "") -> str:
 class FrameworkLoader:
     """
     Loads all MORNINGSTAR framework content for the litigation runner.
-    Content is loaded from repository paths (agents/, core/, courtroom/, checklists/, templates/).
+    Content is loaded from repository paths (agents/, framework/, courtroom/, state/).
     """
 
     def __init__(self, root: Optional[Path] = None):

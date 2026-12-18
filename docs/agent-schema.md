@@ -14,7 +14,7 @@ Canonical description of optional agent frontmatter for Cursor subagents in this
 
 | Attribute    | Type   | Description |
 |-------------|--------|--------------|
-| `name`      | string | Agent identifier (e.g. `morningstar`, `lil-jeff`, `octavius`). Used for invocation and handoffs. |
+| `name`      | string | Agent identifier (e.g. `morningstar`, `court-reporter`). Used for invocation and handoffs. |
 | `description` | string | When to use this agent. Shown in UI and used for routing; keep concise and actionable. |
 
 ---

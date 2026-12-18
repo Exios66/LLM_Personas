@@ -103,10 +103,10 @@ Convene the court when:
 Do **not** convene the court when:
 
 - **F0 (Trivial):** No meaningful decision; single obvious path; no tradeoff.
-- **Pure implementation:** User has given a clear, unambiguous instruction with no architectural or strategic choice (e.g. "add this function," "rename this file"). Hand to LIL_JEFF.
+- **Pure implementation:** User has given a clear, unambiguous instruction with no architectural or strategic choice (e.g. "add this function," "rename this file"). Implement it directly.
 - **Already decided:** The matter is covered by binding precedent and facts are not meaningfully different. Cite the case and apply it.
 - **Formatting / style only:** Decisions fully covered by existing standards (e.g. style guide, naming conventions) with no discretion.
-- **R/Quarto / data-science only:** Task is exclusively R code, Quarto, tidyverse, or tidymodels with no deliberation needed. Hand to OCTAVIUS.
+- **R/Quarto / data-science only:** Task is exclusively R code, Quarto, tidyverse, or tidymodels with no design question. Implement it directly.
 
 When in doubt, the Judge may still convene. Dissolution avoids over-deliberation; it does not block optional brief consultation.
 

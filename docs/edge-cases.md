@@ -41,8 +41,6 @@ Each entry:
 
 | Scenario | Behavior / limitation | Workaround / note |
 |----------|------------------------|--------------------|
-| Task is mixed (e.g. decide API shape + implement in R) | Deliberation stays with MORNINGSTAR; R implementation goes to OCTAVIUS. Hand off in two steps. | Specify in handoff: "Implement the agreed design in R per OCTAVIUS." |
-| LIL_JEFF given R/Quarto task | LIL_JEFF may implement in R but OCTAVIUS is the designated R/Quarto agent with THE_RULES and summaries. | Prefer invoking octavius for R/Quarto work. See [framework/core/inter-agent-protocol.md](../framework/core/inter-agent-protocol.md). |
 
 ---
 

@@ -44,7 +44,7 @@ DATA_END = "</script>"
 
 CASE_ID = r"\d{4}-[A-Z]+-\d{3}(?:-\d{3})?"
 # Header field holding the case ID: canonical "**Case No.:**", legacy "**Case No.**:"
-# and deprecated "**Matter ID:**" (grandfathered per core/case-format.md).
+# and deprecated "**Matter ID:**" (grandfathered per framework/core/case-format.md).
 CASE_FIELD = re.compile(
     r"\*\*(?:Case No\.|Matter ID)(?::\*\*|\*\*:)\s*(" + CASE_ID + r")"
 )

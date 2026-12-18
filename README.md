@@ -24,17 +24,17 @@ is called LLM_Personas; MORNINGSTAR is the court inside it.
 |---|---|
 | **What it is** | A design exploration in prompt architecture. It has not been compared with a single plain prompt, so it makes no claim to better decisions. |
 | **How it runs** | In the command-line runner, one model plays the whole court in one completion call: judge, voters and scribe are the same model in the same pass. Cheap and simple, but it limits what a vote can tell you. |
-| **Court record** | 13 binding rulings (12 by vote, 1 set of findings), 8 of the 12 votes unanimous, exported to [`portfolio/data/morningstar.json`](portfolio/data/morningstar.json) and rebuilt from the transcripts in CI. All self-reported by the same system. |
+| **Court record** | 13 binding rulings (12 by vote, 1 set of findings), 8 of the 12 votes unanimous, exported to [`portfolio/data/morningstar.json`](portfolio/data/morningstar.json) and checked against the transcripts in CI. All self-reported by the same system. |
 | **The bench** | A judge who breaks ties, 5 voting personas, a scribe, and 27 expert domains the court can call as witnesses or seat as voting specialists. |
 | **Providers** | Ollama, LM Studio, OpenRouter, or any OpenAI-compatible endpoint. |
-| **Engineering** | About 5,500 lines of Python in 33 modules; 108 pytest tests on Python 3.9, 3.12 and 3.13; a CI check that the exported record matches the transcripts. |
+| **Engineering** | About 5,500 lines of Python in 33 modules; over 100 pytest tests on Python 3.9, 3.12 and 3.13; a CI check that the exported record matches the transcripts. |
 
 ## How a matter is heard
 
 ```mermaid
 flowchart LR
     M[Matter] --> R{Judge rates<br/>F0 to F5}
-    R -- F0 to F2 --> A[Answer directly<br/>or optional hearing]
+    R -- F0 to F2 --> A[No hearing required:<br/>optional at F1, advised at F2]
     R -- F3 to F5 --> D[Five personas<br/>argue in turn]
     D --> X[Experts testify,<br/>specialists seated]
     X --> V[Vote in fixed order<br/>yes +1, no -1]
