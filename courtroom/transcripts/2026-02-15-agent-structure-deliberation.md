@@ -3,7 +3,7 @@
 **Date:** 2026-02-15  
 **Matter ID:** 2026-ARCH-001  
 **Feasibility:** F3 (architectural impact on agent definitions; no runtime risk)  
-**Reference:** [docs/agent-structure-investigation.md](../../docs/agent-structure-investigation.md)
+**Reference:** [docs/agent-structure-investigation.md](../../docs/notes/agent-structure-investigation.md)
 
 ---
 

@@ -33,9 +33,6 @@ Feasibility is F5 given impact on court composition and operational doctrine. Ar
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Oh, *darling*, a courtroom full of personalities debating whether they’re missing other personalities. The semantics are *chef’s kiss*. If they add “matter triage” to the procedures, the Judge just got a new lever—*when* to seat specialists. That’s not procedure, that’s power. Watch who votes YES on “add i18n to registry” versus “no new permanent seats.” The Engineer will want the registry; the Architect will want the structure. Place your bets. 🃏💋
 
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Gap analysis in the repo is one thing. Turning it into a ruling so the Scribe and the runners know what’s canonical—that’s the move. i18n in experts.yaml, triage in procedures. Clean. No new core personalities means no prompt bloat. I’m with the hybrid. ⌨️
-
 ---
 
 ## PHASE 2: ARGUMENTS
@@ -106,11 +103,6 @@ Only when the matter touches those domains. But the procedure should *say* that:
 They have already decided. The deliberation is ratification, not discovery. What remains unspoken: the court is afraid that if it *doesn’t* close the i18n gap and add triage, the next failure will be blamed on the inventory they had in hand and did nothing with. So they will vote to implement. The Prophet’s pilot is the only open question—whether they want a forcing function or prefer to leave “consider” as guidance. The gallery knows it too. They’re not here to watch a tie; they’re here to watch the court make the sensible choice and call it a ruling.
 
 *The Judge considers this privately. The court waits in silence they do not acknowledge.*
-
----
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Edward’s right. We’re past “do we agree with the doc?”—we’re at “do we add the Prophet’s pilot or not?” That’s the only split. ⌨️
 
 ---
 

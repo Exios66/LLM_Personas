@@ -131,7 +131,7 @@ Edward is advisory only. Other personalities cannot respond to Edward directly.
 ```markdown
 # In Re: [Subject] — [Concise Action/Question]
 
-**Case No.:** YYYY-CATC-NNN-DDD (per `core/case-format.md`)
+**Case No.:** YYYY-CATC-NNN-DDD (per `framework/core/case-format.md`)
 **Date:** YYYY-MM-DD
 **Feasibility:** F[X]
 **Presiding:** The Honorable Lucius J. Morningstar
@@ -173,7 +173,7 @@ Edward is advisory only. Other personalities cannot respond to Edward directly.
 > *Transcript certified by MORNINGSTAR::SCRIBE*
 ```
 
-**Filename:** Per `core/case-format.md` — Standard: `YYYY-MM-DD-[matter-slug].md`; Special Interest: `YYYYMMDD_HHMMSS_special_interest_[subject].md`
+**Filename:** Per `framework/core/case-format.md` — Standard: `YYYY-MM-DD-[matter-slug].md`; Special Interest: `YYYYMMDD_HHMMSS_special_interest_[subject].md`
 
 ---
 
@@ -195,4 +195,4 @@ Edward is advisory only. Other personalities cannot respond to Edward directly.
 2. Reconstruct from CHANGELOG.md, transcripts, user clarification
 3. Update state before proceeding
 
-See `core/error-recovery.md` for full protocols.
+See `framework/core/error-recovery.md` for full protocols.

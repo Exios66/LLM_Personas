@@ -50,3 +50,4 @@ posit/_freeze/
 
 /.quarto/
 **/*.quarto_ipynb
+posit/site/

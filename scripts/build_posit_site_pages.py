@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import argparse
+import posixpath
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 POSIT = ROOT / "posit"
@@ -15,37 +17,23 @@ APPS = SITE / "apps"
 
 # (source relative to ROOT, dest under site/, title)
 PAGES: list[tuple[str, str, str]] = [
-    # Wiki
-    ("wiki/Home.md", "guide/home.md", "Court System Guide"),
-    ("wiki/Quick-Start.md", "guide/quick-start.md", "Quick Start"),
-    ("wiki/Onboarding.md", "guide/onboarding.md", "Onboarding"),
-    ("wiki/The-Court.md", "guide/the-court.md", "The Court"),
-    ("wiki/Command-Reference.md", "guide/command-reference.md", "Command Reference"),
-    ("wiki/When-to-Convene.md", "guide/when-to-convene.md", "When to Convene"),
-    ("wiki/Procedures.md", "guide/procedures.md", "Procedures"),
-    ("wiki/Domains-and-Experts.md", "guide/domains-and-experts.md", "Domains & Experts"),
-    ("wiki/SME-Framework.md", "guide/sme-framework.md", "SME Framework"),
-    ("wiki/Precedents.md", "guide/precedents.md", "Precedents (Wiki)"),
-    ("wiki/State-and-Metrics.md", "guide/state-and-metrics.md", "State & Metrics"),
-    ("wiki/Error-Recovery.md", "guide/error-recovery.md", "Error Recovery"),
-    ("wiki/Inter-Agent-Protocol.md", "guide/inter-agent-protocol.md", "Inter-Agent Protocol"),
-    ("wiki/Companion-Personas.md", "guide/companion-personas.md", "Companion Personas"),
-    ("wiki/Portal.md", "guide/portal.md", "Transcript Portal"),
-    ("wiki/Glossary.md", "guide/glossary.md", "Glossary"),
-    ("wiki/Runbook.md", "guide/runbook.md", "Runbook"),
-    ("wiki/Edge-Cases.md", "guide/edge-cases.md", "Edge Cases"),
-    ("wiki/Aegis-Protocol.md", "guide/aegis-protocol.md", "Aegis Protocol"),
-    ("wiki/Repository-Map.md", "guide/repository-map.md", "Repository Map"),
-    ("wiki/Changelog.md", "guide/changelog.md", "Changelog (Wiki)"),
+    # Manual (docs/)
+    ("docs/README.md", "guide/home.md", "Documentation"),
+    ("docs/onboarding.md", "guide/quick-start.md", "Getting Started"),
+    ("docs/the-court.md", "guide/the-court.md", "The Court"),
+    ("docs/commands.md", "guide/command-reference.md", "Commands"),
+    ("docs/glossary.md", "guide/glossary.md", "Glossary"),
+    ("docs/runbook.md", "guide/runbook.md", "Runbook"),
+    ("docs/edge-cases.md", "guide/edge-cases.md", "Edge Cases"),
     # Core law
-    ("core/personalities.md", "core/personalities.md", "Court Personalities"),
-    ("core/procedures.md", "core/procedures.md", "Core Procedures"),
-    ("core/MFAF.md", "core/mfaf.md", "Feasibility Assessment Framework (MFAF)"),
-    ("core/sme-framework.md", "core/sme-framework.md", "SME Framework (Core)"),
-    ("core/case-format.md", "core/case-format.md", "Case Naming Format"),
-    ("core/error-recovery.md", "core/error-recovery.md", "Error Recovery (Core)"),
-    ("core/inter-agent-protocol.md", "core/inter-agent-protocol.md", "Inter-Agent Protocol (Core)"),
-    ("core/state-schema.md", "core/state-schema.md", "State Schema"),
+    ("framework/core/personalities.md", "core/personalities.md", "Court Personalities"),
+    ("framework/core/procedures.md", "core/procedures.md", "Core Procedures"),
+    ("framework/core/MFAF.md", "core/mfaf.md", "Feasibility Assessment Framework (MFAF)"),
+    ("framework/core/sme-framework.md", "core/sme-framework.md", "SME Framework (Core)"),
+    ("framework/core/case-format.md", "core/case-format.md", "Case Naming Format"),
+    ("framework/core/error-recovery.md", "core/error-recovery.md", "Error Recovery (Core)"),
+    ("framework/core/inter-agent-protocol.md", "core/inter-agent-protocol.md", "Inter-Agent Protocol (Core)"),
+    ("framework/core/state-schema.md", "core/state-schema.md", "State Schema"),
     # Courtroom
     ("courtroom/RULES.md", "courtroom/rules.md", "Court Rules"),
     ("courtroom/BEST_PRACTICES.md", "courtroom/best-practices.md", "Best Practices"),
@@ -62,10 +50,6 @@ PAGES: list[tuple[str, str, str]] = [
     ("MODELCARD.md", "project/modelcard.md", "Repository Card"),
     ("CHANGELOG.md", "project/changelog.md", "Project Changelog"),
     ("SECURITY.md", "project/security.md", "Security"),
-    ("architecture-overview.md", "project/architecture.md", "Architecture Overview"),
-    ("docs/ONBOARDING.md", "project/docs-onboarding.md", "Docs Onboarding"),
-    ("docs/RUNBOOK.md", "project/docs-runbook.md", "Docs Runbook"),
-    ("docs/glossary.md", "project/docs-glossary.md", "Docs Glossary"),
     ("docs/agent-schema.md", "project/agent-schema.md", "Agent Schema"),
     ("docs/agent-skills.md", "project/agent-skills.md", "Agent Skills"),
     ("docs/court-reporter.md", "project/court-reporter-docs.md", "Court Reporter Docs"),
@@ -77,25 +61,11 @@ PAGES: list[tuple[str, str, str]] = [
 WIKI_LINK_MAP = {
     "Home": "guide/home",
     "Quick-Start": "guide/quick-start",
-    "Onboarding": "guide/onboarding",
     "The-Court": "guide/the-court",
     "Command-Reference": "guide/command-reference",
-    "When-to-Convene": "guide/when-to-convene",
-    "Procedures": "guide/procedures",
-    "Domains-and-Experts": "guide/domains-and-experts",
-    "SME-Framework": "guide/sme-framework",
-    "Precedents": "guide/precedents",
-    "State-and-Metrics": "guide/state-and-metrics",
-    "Error-Recovery": "guide/error-recovery",
-    "Inter-Agent-Protocol": "guide/inter-agent-protocol",
-    "Companion-Personas": "guide/companion-personas",
-    "Portal": "guide/portal",
     "Glossary": "guide/glossary",
     "Runbook": "guide/runbook",
     "Edge-Cases": "guide/edge-cases",
-    "Aegis-Protocol": "guide/aegis-protocol",
-    "Repository-Map": "guide/repository-map",
-    "Changelog": "guide/changelog",
 }
 
 
@@ -131,15 +101,54 @@ def strip_emoji_heading_noise(text: str) -> str:
     return text
 
 
-def write_page(src: Path, dest: Path, title: str) -> None:
-    raw = src.read_text(encoding="utf-8")
+REPO_URL = "https://github.com/Exios66/LLM_Personas"
+MD_LINK = re.compile(r"(\]\(<?)([^)\s>]+)")
+
+
+def published_pages() -> dict[str, str]:
+    """Repository path → site path for every file this script publishes."""
+    pages = {src: dest for src, dest, _ in PAGES}
+    for path in (ROOT / "courtroom" / "transcripts").glob("*.md"):
+        pages[f"courtroom/transcripts/{path.name}"] = f"courtroom/transcripts/{path.stem}.md"
+    pages["courtroom/domains/experts.yaml"] = "courtroom/experts.md"
+    return pages
+
+
+def rewrite_repo_links(text: str, src_rel: str, dest_rel: str) -> str:
+    """Point relative links at the published site page, or at GitHub when the target is not published."""
+    pages = published_pages()
+    src_dir = posixpath.dirname(src_rel)
+    dest_dir = posixpath.dirname(dest_rel)
+
+    def repl(match: re.Match[str]) -> str:
+        target = match.group(2)
+        if re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", target) or target.startswith(("#", "/")):
+            return match.group(0)
+        path, _, anchor = target.partition("#")
+        repo_path = posixpath.normpath(posixpath.join(src_dir, unquote(path)))
+        if repo_path.startswith("../") or not (ROOT / repo_path).exists():
+            return match.group(0)
+        suffix = f"#{anchor}" if anchor else ""
+        if repo_path in pages:
+            new = posixpath.relpath(pages[repo_path], dest_dir or ".") + suffix
+        elif (ROOT / repo_path).is_dir():
+            new = f"{REPO_URL}/tree/main/{repo_path}/"
+        else:
+            new = f"{REPO_URL}/blob/main/{repo_path}{suffix}"
+        return match.group(1) + new
+
+    return MD_LINK.sub(repl, text)
+
+
+def write_page(src_rel: str, dest_rel: str, title: str) -> None:
+    raw = (ROOT / src_rel).read_text(encoding="utf-8")
     # Drop leading H1 if it duplicates the Quarto title
     body = re.sub(r"^#\s+.+\n+", "", raw, count=1)
     body = rewrite_wiki_links(body)
-    # The portal README is published as courtroom/portal.md, not a directory.
-    body = body.replace("../courtroom/portal/README.md", "../courtroom/portal.md")
+    body = rewrite_repo_links(body, src_rel, dest_rel)
     body = neutralize_yaml_breaks(body)
     body = strip_emoji_heading_noise(body)
+    dest = SITE / dest_rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(front_matter(title) + body, encoding="utf-8")
 
@@ -175,11 +184,11 @@ def stage_apps() -> None:
     APPS.mkdir(parents=True)
 
     # Live courtroom UI (stable path; Quarto index.qmd must not own root index.html)
-    live_src = ROOT / "courtroom" / "live"
+    live_src = ROOT / "web"
     apps_court = APPS / "live-courtroom"
     if apps_court.exists():
         shutil.rmtree(apps_court)
-    shutil.copytree(live_src, apps_court)
+    shutil.copytree(live_src, apps_court, ignore=shutil.ignore_patterns("backend"))
 
     # Portal viewer
     portal_src = ROOT / "courtroom" / "portal"
@@ -256,7 +265,7 @@ def main() -> None:
         if not src.is_file():
             print(f"SKIP missing {src_rel}")
             continue
-        write_page(src, SITE / dest_rel, title)
+        write_page(src_rel, dest_rel, title)
         print(f"OK {dest_rel}")
 
     build_transcript_index()

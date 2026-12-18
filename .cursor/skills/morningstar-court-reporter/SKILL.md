@@ -1,15 +1,15 @@
 ---
 name: morningstar-court-reporter
-description: Integrates and updates all MORNINGSTAR courtroom documentation sources—transcripts, precedents, metrics, dashboard, manifest, state, CHANGELOG. Authenticates and renames transcripts per core/case-format.md. Verifies winddown checklist completion. Use when syncing courtroom docs, running periodic documentation integration, invoking the Court Reporter, or ensuring transcript/precedent/metric consistency.
+description: Integrates and updates all MORNINGSTAR courtroom documentation sources—transcripts, precedents, metrics, dashboard, manifest, state, CHANGELOG. Authenticates and renames transcripts per framework/core/case-format.md. Verifies winddown checklist completion. Use when syncing courtroom docs, running periodic documentation integration, invoking the Court Reporter, or ensuring transcript/precedent/metric consistency.
 ---
 
 # MORNINGSTAR Court Reporter
 
-Ensures all courtroom documentation sources are properly integrated and updated. **Authenticates all transcripts** per `core/case-format.md`. **Renames non-conforming uncertified transcripts** to canonical format. **Verifies winddown checklist** (per `checklists/courtroom-scribe.md`) is complete before finishing.
+Ensures all courtroom documentation sources are properly integrated and updated. **Authenticates all transcripts** per `framework/core/case-format.md`. **Renames non-conforming uncertified transcripts** to canonical format. **Verifies winddown checklist** (per `framework/checklists/courtroom-scribe.md`) is complete before finishing.
 
 **The Court Reporter MUST act upon the script output.** Producing a report without completing the integration—without updating precedents, metrics, dashboard, state, and CHANGELOG—is grounds for contempt before the Court. Complete the job. All records must be documented and authenticated.
 
-**Canonical refs:** `checklists/courtroom-scribe.md`, `core/case-format.md`, `core/state-schema.md`, `courtroom/precedents.md`, `state/metrics.md`
+**Canonical refs:** `framework/checklists/courtroom-scribe.md`, `framework/core/case-format.md`, `framework/core/state-schema.md`, `courtroom/precedents.md`, `state/metrics.md`
 
 ---
 
@@ -31,7 +31,7 @@ Execute in order:
 - Scan `courtroom/transcripts/` and `litigation/transcripts/`
 - List all `.md` files; exclude `README.md`, `HANDOFF*`, `.gitkeep`
 - Identify **uncertified** transcripts (missing `> *Transcript certified by MORNINGSTAR::SCRIBE*`)
-- **Authenticate filenames** per `core/case-format.md`:
+- **Authenticate filenames** per `framework/core/case-format.md`:
   - Canonical: `YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest)
   - Legacy `YYYYMMDD_HHMMSS_topic.md`: grandfathered for certified; suggest rename for uncertified
 - **Authenticate headers**: Case No. `YYYY-CATC-NNN-DDD`, Date `YYYY-MM-DD`, certification marker
@@ -49,7 +49,7 @@ Ensures `courtroom/portal/transcripts_manifest.json` reflects `courtroom/transcr
 ### 3. Precedents Sync
 
 - Read `courtroom/precedents.md` Master Index
-- For each certified transcript not in index: extract Case No. (`YYYY-CATC-NNN-DDD` per `core/case-format.md`), Date, Matter, Ruling, Vote
+- For each certified transcript not in index: extract Case No. (`YYYY-CATC-NNN-DDD` per `framework/core/case-format.md`), Date, Matter, Ruling, Vote
 - Add new entries to Master Index and category tables
 - Follow precedent entry schema in `courtroom/precedents.md`
 
@@ -63,7 +63,7 @@ Ensures `courtroom/portal/transcripts_manifest.json` reflects `courtroom/transcr
 
 ### 5. Dashboard Sync
 
-- Update `templates/project-dashboard.md`:
+- Update `framework/templates/project-dashboard.md`:
   - Transcript counts (courtroom + litigation)
   - Deliberation metrics from `state/metrics.md`
   - Agent/skill counts from `docs/agent-skills.md` if changed
@@ -71,7 +71,7 @@ Ensures `courtroom/portal/transcripts_manifest.json` reflects `courtroom/transcr
 
 ### 6. State Validation
 
-- Validate `state/current.md` per `core/state-schema.md`
+- Validate `state/current.md` per `framework/core/state-schema.md`
 - If invalid or stale: reconstruct from CHANGELOG, transcripts; or flag for user
 
 ### 7. CHANGELOG Check
@@ -91,16 +91,16 @@ Ensures `courtroom/portal/transcripts_manifest.json` reflects `courtroom/transcr
 
 ### 10. Winddown Checklist Verification (Mandatory)
 
-Before finishing, verify **all** Session Closure items from `checklists/courtroom-scribe.md` are complete:
+Before finishing, verify **all** Session Closure items from `framework/checklists/courtroom-scribe.md` are complete:
 
 | Item | Verification |
 |------|--------------|
 | CHANGELOG updated | Every F3+ decision from recent sessions appears in `CHANGELOG.md` |
 | Transcripts archived | All certified transcripts in `courtroom/transcripts/` or `litigation/transcripts/` |
-| State checkpointed | `state/current.md` reflects session outcomes; valid per `core/state-schema.md` |
+| State checkpointed | `state/current.md` reflects session outcomes; valid per `framework/core/state-schema.md` |
 | Precedent entry | Every certified transcript has an entry in `courtroom/precedents.md` Master Index |
-| Project dashboard | `templates/project-dashboard.md` refreshed from metrics and transcript counts |
-| Transcript directory hygiene | Filenames follow `core/case-format.md`; no uncertified drafts in wrong folders; manifest current |
+| Project dashboard | `framework/templates/project-dashboard.md` refreshed from metrics and transcript counts |
+| Transcript directory hygiene | Filenames follow `framework/core/case-format.md`; no uncertified drafts in wrong folders; manifest current |
 
 **Do not finish until every item is verified complete.** Incomplete winddown = contempt.
 
@@ -125,7 +125,7 @@ python courtroom/reporter.py --rename
 1. **Authenticate/rename** non-conforming uncertified transcripts
 2. **Add** any certified transcripts not in precedents to `courtroom/precedents.md`
 3. **Sync** `state/metrics.md` from transcript data
-4. **Update** `templates/project-dashboard.md` with current counts
+4. **Update** `framework/templates/project-dashboard.md` with current counts
 5. **Validate** `state/current.md`; fix or flag
 6. **Verify** `CHANGELOG.md` has recent decisions
 7. **Verify winddown checklist** — all Session Closure items complete
@@ -136,7 +136,7 @@ Incomplete integration = contempt. Complete the workflow. All records must be do
 
 ## Verification Checklist (All Required)
 
-- [ ] Transcripts audited; filenames authenticated per `core/case-format.md`
+- [ ] Transcripts audited; filenames authenticated per `framework/core/case-format.md`
 - [ ] Non-conforming uncertified transcripts renamed (or flagged for user)
 - [ ] Uncertified transcripts identified; no drafts left in wrong folders
 - [ ] Portal manifest regenerated and current
@@ -169,7 +169,7 @@ Incomplete integration = contempt. Complete the workflow. All records must be do
 | Manifest | `courtroom/portal/transcripts_manifest.json` |
 | Precedents | `courtroom/precedents.md` |
 | Metrics | `state/metrics.md` |
-| Dashboard | `templates/project-dashboard.md` |
+| Dashboard | `framework/templates/project-dashboard.md` |
 | State | `state/current.md` |
 | Reporter script | `courtroom/reporter.py` |
 | Manifest generator | `courtroom/portal/generate_manifest.py` |

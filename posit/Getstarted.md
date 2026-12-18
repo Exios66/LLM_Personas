@@ -12,7 +12,7 @@ cd LLM_Personas
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pip install pandas   # used by index.qmd corpus stats on render
+pip install -r posit/requirements.txt   # pandas and Jupyter, for rendering index.qmd
 ```
 
 ## 2. Use the court (Cursor / agents)
@@ -22,7 +22,7 @@ pip install pandas   # used by index.qmd corpus stats on render
 3. Present a matter with tradeoffs; receive a ruled decision.
 4. Checkpoint with `/update`; close with `/end`.
 
-Details: [Quick Start](site/guide/quick-start.md) · [Onboarding](site/guide/onboarding.md) · [Runbook](site/guide/runbook.md).
+Details: [Getting Started](site/guide/quick-start.md) · [Commands](site/guide/command-reference.md) · [Runbook](site/guide/runbook.md).
 
 ## 3. Browser apps (local)
 

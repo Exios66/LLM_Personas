@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 480" width="850" height="480" role="img" aria-labelledby="t d">
+<title id="t">MORNINGSTAR vote ledger</title>
+<desc id="d">Every vote on record: 12 voted rulings and 63 votes, oldest ruling first. Filled circle is yes, cross is no, dash is an abstention, a small dot means the seat was empty. One model cast every vote.</desc>
+<style>
+svg{--paper:#F5F7FA;--ink:#16233F;--muted:#5B6680;--rule:#D6DCE6;--yes:#2B7A62;--no:#B5392F;--abstain:#8C94A8;--empty:#C9D0DC;--venus:#B8811C}
+@media (prefers-color-scheme:dark){svg{--paper:#0E1830;--ink:#E6EBF3;--muted:#9AA6BF;--rule:#2A3858;--yes:#5CC29F;--no:#EE7B70;--abstain:#8E99B3;--empty:#34446A;--venus:#E2B04A}}
+text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:var(--ink);font-size:13px}
+.bg{fill:var(--paper);stroke:var(--rule)}.rule{stroke:var(--rule)}.h{fill:var(--muted);font-weight:600;font-size:12px}.sub{fill:var(--muted);font-size:11px}.t{font-weight:600}.rej{fill:var(--no);font-weight:600}
+.yes{fill:var(--yes)}.judge{fill:var(--venus)}.no{stroke:var(--no);stroke-width:2.6;stroke-linecap:round;fill:none}
+.abstain{stroke:var(--abstain);stroke-width:2.6;stroke-linecap:round}.empty{fill:var(--empty)}
+.note{fill:var(--muted);font-style:italic;font-size:12px}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="849" height="479" rx="10"/>
+<text class="h" x="16" y="27">Matter</text>
+<text class="h" x="369" y="27" text-anchor="middle">Architect</text>
+<text class="h" x="435" y="27" text-anchor="middle">Engineer</text>
+<text class="h" x="501" y="27" text-anchor="middle">Debugger</text>
+<text class="h" x="567" y="27" text-anchor="middle">Prophet</text>
+<text class="h" x="633" y="27" text-anchor="middle">Counsel</text>
+<text class="h" x="710" y="27" text-anchor="middle">Seated</text>
+<text class="h" x="834" y="27" text-anchor="end">Tally</text>
+<path class="rule" d="M16 43.5H834M666 12V434" stroke-dasharray="0" fill="none"/>
+<text x="16" y="63.5">Agent Structure (CrewAI-Style Attributes)</text>
+<circle class="mark yes" cx="369" cy="59" r="6.5"/>
+<circle class="mark yes" cx="435" cy="59" r="6.5"/>
+<circle class="mark yes" cx="501" cy="59" r="6.5"/>
+<circle class="mark yes" cx="567" cy="59" r="6.5"/>
+<circle class="empty" cx="633" cy="59" r="2"/>
+<text class="t" x="772" y="63.5" text-anchor="end">4–0–0</text>
+<text class="sub" x="834" y="63.5" text-anchor="end">Adopted</text>
+<text x="16" y="93.5">Aegis Protocol Enhancements</text>
+<path class="rule" d="M16 73.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="89" r="6.5"/>
+<circle class="mark yes" cx="435" cy="89" r="6.5"/>
+<circle class="mark yes" cx="501" cy="89" r="6.5"/>
+<circle class="mark yes" cx="567" cy="89" r="6.5"/>
+<circle class="empty" cx="633" cy="89" r="2"/>
+<text class="t" x="772" y="93.5" text-anchor="end">4–0–0</text>
+<text class="sub" x="834" y="93.5" text-anchor="end">Adopted</text>
+<text x="16" y="123.5">Xenon Contempt Hearing</text>
+<path class="rule" d="M16 103.5H834" opacity="0.55"/>
+<path class="mark no" d="M363.5 113.5L374.5 124.5M374.5 113.5L363.5 124.5"/>
+<path class="mark no" d="M429.5 113.5L440.5 124.5M440.5 113.5L429.5 124.5"/>
+<circle class="mark yes" cx="501" cy="119" r="6.5"/>
+<path class="mark no" d="M561.5 113.5L572.5 124.5M572.5 113.5L561.5 124.5"/>
+<path class="mark no" d="M627.5 113.5L638.5 124.5M638.5 113.5L627.5 124.5"/>
+<text class="t" x="772" y="123.5" text-anchor="end">1–4–0</text>
+<text class="rej" x="834" y="123.5" text-anchor="end">Rejected</text>
+<text x="16" y="153.5">Framework Enhancement Analysis</text>
+<path class="rule" d="M16 133.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="149" r="6.5"/>
+<circle class="mark yes" cx="435" cy="149" r="6.5"/>
+<circle class="mark yes" cx="501" cy="149" r="6.5"/>
+<circle class="mark yes" cx="567" cy="149" r="6.5"/>
+<circle class="empty" cx="633" cy="149" r="2"/>
+<text class="t" x="772" y="153.5" text-anchor="end">4–0–0</text>
+<text class="sub" x="834" y="153.5" text-anchor="end">Adopted</text>
+<text x="16" y="183.5">Second Enhancement Deliberation</text>
+<path class="rule" d="M16 163.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="179" r="6.5"/>
+<circle class="mark yes" cx="435" cy="179" r="6.5"/>
+<circle class="mark yes" cx="501" cy="179" r="6.5"/>
+<circle class="mark yes" cx="567" cy="179" r="6.5"/>
+<circle class="empty" cx="633" cy="179" r="2"/>
+<text class="t" x="772" y="183.5" text-anchor="end">4–0–0</text>
+<text class="sub" x="834" y="183.5" text-anchor="end">Adopted</text>
+<text x="16" y="213.5">Gap Analysis (Phase 2–4)</text>
+<path class="rule" d="M16 193.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="209" r="6.5"/>
+<circle class="mark yes" cx="435" cy="209" r="6.5"/>
+<circle class="mark yes" cx="501" cy="209" r="6.5"/>
+<circle class="mark yes" cx="567" cy="209" r="6.5"/>
+<circle class="mark yes" cx="633" cy="209" r="6.5"/>
+<text class="t" x="772" y="213.5" text-anchor="end">5–0–0</text>
+<text class="sub" x="834" y="213.5" text-anchor="end">Adopted</text>
+<text x="16" y="243.5">Bench Trial — 15 Expert Domains</text>
+<path class="rule" d="M16 223.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="239" r="6.5"/>
+<circle class="mark yes" cx="435" cy="239" r="6.5"/>
+<circle class="mark yes" cx="501" cy="239" r="6.5"/>
+<path class="mark no" d="M561.5 233.5L572.5 244.5M572.5 233.5L561.5 244.5"/>
+<circle class="mark yes" cx="633" cy="239" r="6.5"/>
+<circle class="mark yes judge" cx="710" cy="239" r="6.5"/>
+<text class="t" x="772" y="243.5" text-anchor="end">6–1–0</text>
+<text class="sub" x="834" y="243.5" text-anchor="end">Adopted</text>
+<text x="16" y="273.5">Skills to Add to Each Agent</text>
+<path class="rule" d="M16 253.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="269" r="6.5"/>
+<circle class="mark yes" cx="435" cy="269" r="6.5"/>
+<circle class="mark yes" cx="501" cy="269" r="6.5"/>
+<circle class="mark yes" cx="567" cy="269" r="6.5"/>
+<circle class="mark yes" cx="633" cy="269" r="6.5"/>
+<text class="t" x="772" y="273.5" text-anchor="end">5–0–0</text>
+<text class="sub" x="834" y="273.5" text-anchor="end">Adopted</text>
+<text x="16" y="303.5">Case Naming &amp; Numbering Format</text>
+<path class="rule" d="M16 283.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="299" r="6.5"/>
+<circle class="mark yes" cx="435" cy="299" r="6.5"/>
+<circle class="mark yes" cx="501" cy="299" r="6.5"/>
+<path class="mark no" d="M561.5 293.5L572.5 304.5M572.5 293.5L561.5 304.5"/>
+<circle class="mark yes" cx="633" cy="299" r="6.5"/>
+<text class="t" x="772" y="303.5" text-anchor="end">4–1–0</text>
+<text class="sub" x="834" y="303.5" text-anchor="end">Adopted</text>
+<text x="16" y="333.5">Open-Weight Frontier Export Controls</text>
+<path class="rule" d="M16 313.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="329" r="6.5"/>
+<circle class="mark yes" cx="435" cy="329" r="6.5"/>
+<circle class="mark yes" cx="501" cy="329" r="6.5"/>
+<path class="mark abstain" d="M561 329H573"/>
+<circle class="mark yes" cx="633" cy="329" r="6.5"/>
+<circle class="mark yes" cx="701" cy="329" r="6.5"/>
+<circle class="mark yes" cx="719" cy="329" r="6.5"/>
+<text class="t" x="772" y="333.5" text-anchor="end">6–0–1</text>
+<text class="sub" x="834" y="333.5" text-anchor="end">Adopted</text>
+<text x="16" y="363.5">Agent-Authored Legal Filings Authentication</text>
+<path class="rule" d="M16 343.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="359" r="6.5"/>
+<circle class="mark yes" cx="435" cy="359" r="6.5"/>
+<circle class="mark yes" cx="501" cy="359" r="6.5"/>
+<circle class="mark yes" cx="567" cy="359" r="6.5"/>
+<circle class="mark yes" cx="633" cy="359" r="6.5"/>
+<circle class="mark yes" cx="701" cy="359" r="6.5"/>
+<circle class="mark yes" cx="719" cy="359" r="6.5"/>
+<text class="t" x="772" y="363.5" text-anchor="end">7–0–0</text>
+<text class="sub" x="834" y="363.5" text-anchor="end">Adopted</text>
+<text x="16" y="393.5">Agentic Production Mutation Controls</text>
+<path class="rule" d="M16 373.5H834" opacity="0.55"/>
+<circle class="mark yes" cx="369" cy="389" r="6.5"/>
+<circle class="mark yes" cx="435" cy="389" r="6.5"/>
+<circle class="mark yes" cx="501" cy="389" r="6.5"/>
+<circle class="mark yes" cx="567" cy="389" r="6.5"/>
+<circle class="mark yes" cx="633" cy="389" r="6.5"/>
+<circle class="mark yes" cx="701" cy="389" r="6.5"/>
+<circle class="mark yes" cx="719" cy="389" r="6.5"/>
+<text class="t" x="772" y="393.5" text-anchor="end">7–0–0</text>
+<text class="sub" x="834" y="393.5" text-anchor="end">Adopted</text>
+<text x="16" y="423.5">Special Inquiry: Agentic Cyber Attribution</text>
+<path class="rule" d="M16 403.5H834" opacity="0.55"/>
+<text class="note" x="501" y="423" text-anchor="middle">Special inquiry: findings, no vote</text>
+<text class="sub" x="834" y="423" text-anchor="end">Findings</text>
+<path class="rule" d="M16 434.5H834"/>
+<circle class="key yes" cx="22" cy="458" r="6.5"/>
+<text class="sub" x="34" y="462">Yes</text>
+<path class="key no" d="M69.7 452.5L80.7 463.5M80.7 452.5L69.7 463.5"/>
+<text class="sub" x="87.2" y="462">No</text>
+<path class="key abstain" d="M116 458H128"/>
+<text class="sub" x="134.0" y="462">Abstained</text>
+<circle class="judge" cx="213.6" cy="458" r="6.5"/>
+<text class="sub" x="225.6" y="462">Judge, counted twice</text>
+<text class="sub" x="834" y="462" text-anchor="end">One model cast every vote.</text>
+</svg>

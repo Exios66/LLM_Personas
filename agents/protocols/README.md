@@ -6,13 +6,13 @@ Interaction and task protocols for agents in `.cursor/agents/` and `agents/`. Th
 
 | Document | Purpose |
 |----------|---------|
-| **`inter-agent-handoff.md`** | MORNINGSTAR ↔ LIL_JEFF ↔ OCTAVIUS handoff format and response format. Summary; full text in `core/inter-agent-protocol.md`. |
-| **`invocation-and-delegation.md`** | When to invoke morningstar, octavius, aegis-protocol, lil-jeff; when to delegate. |
-| **`aegis-escalation.md`** | Aegis → MORNINGSTAR escalation format and procedure. |
-| **`task-deliberation.md`** | Task protocol for standard deliberation; references `agents/tasks/` and `core/procedures.md`. |
+| **`invocation-and-delegation.md`** | When to convene MORNINGSTAR and when to act without it; delegation to experts and specialists. |
+| **`task-deliberation.md`** | Task protocol for standard deliberation; references `agents/tasks/` and `framework/core/procedures.md`. |
 
 ## Canonical References
 
-- **Full inter-agent protocol:** `core/inter-agent-protocol.md`
+- **Full inter-agent protocol:** `framework/core/inter-agent-protocol.md`
 - **Task definitions:** `agents/tasks/`
-- **Court procedures:** `core/procedures.md`
+- **Court procedures:** `framework/core/procedures.md`
+
+Companion personas (LIL_JEFF, OCTAVIUS, Aegis) and their files were moved to [`archive/companions/`](../../archive/companions/) in December 2026.

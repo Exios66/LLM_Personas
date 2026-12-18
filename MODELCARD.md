@@ -49,15 +49,6 @@ The system is designed to work as a **Cursor AI agent**, a **local LLM workflow*
 │  │  Effort Bands   │   │  Specialist  │   │                   │   │
 │  └─────────────────┘   └──────────────┘   └───────────────────┘   │
 │                                                                     │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │              COMPANION AGENT ECOSYSTEM                      │   │
-│  │                                                             │   │
-│  │  LIL_JEFF (CodeFarm)  │  OCTAVIUS (R/Quarto)  │  AEGIS     │   │
-│  │  CodeFarmer           │  Apollo               │  Protocol  │   │
-│  │  Programmatron        │  Kronos               │  (Central  │   │
-│  │  CritiBot             │  Morningstar          │  Authority)│   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                                                                     │
 │  ┌───────────────────────────────────────────────────────────────┐ │
 │  │  LITIGATION RUNNER — Local/Free LLM Support                   │ │
 │  │  Ollama · LM Studio · OpenRouter                              │ │
@@ -188,62 +179,22 @@ A compressed form for time-sensitive F2 matters. Abbreviated argument period; sa
 
 An **investigative proceeding** with no vote. Used for incident root-cause analysis, conflicting factual accounts, or fact-finding missions where the goal is testimony collection rather than a decision. Produces a findings record.
 
-Template: [`templates/special-interest-hearing.md`](./templates/special-interest-hearing.md)
+Template: [`framework/templates/special-interest-hearing.md`](framework/templates/special-interest-hearing.md)
 
 ### Contempt & Prosecution Hearing
 
 An **adversarial proceeding** where a respondent (agent, position, or decision) is formally charged. May result in sanctions, overturned rulings, or formal admonishment. Produces a ruling with potential sanctions or findings only.
 
-Template: [`templates/contempt-hearing.md`](./templates/contempt-hearing.md)
+Template: [`framework/templates/contempt-hearing.md`](framework/templates/contempt-hearing.md)
 
 -----
 
-## Companion Agent Ecosystem
+## Companion Personas (archived)
 
-### LIL_JEFF — CodeFarm
-
-A three-persona implementation agent ecosystem that activates on MORNINGSTAR handoff. Specializes in complete, production-ready code delivery.
-
-|Persona          |Function                                                   |
-|-----------------|-----------------------------------------------------------|
-|**CodeFarmer**   |Architectural planning · Sprint management · Module scoping|
-|**Programmatron**|Code authorship · Pattern implementation · Refactoring     |
-|**CritiBot**     |Code review · Security scanning · Test coverage analysis   |
-
-**Protocol:** All code is complete on delivery — no placeholders, no stubs, no TODOs in production paths. Handoff governed by [`core/inter-agent-protocol.md`](./core/inter-agent-protocol.md).
-
------
-
-### OCTAVIUS — The Triumvirate (R/Quarto Data Science)
-
-A specialized triad for statistical computing, reproducible research, and data science workflows in R and Quarto.
-
-|Member         |Function                                                            |
-|---------------|--------------------------------------------------------------------|
-|**APOLLO**     |R code authorship · Quarto document creation · tidyverse/tidymodels |
-|**KRONOS**     |QA review · Time tracking · CRITICAL error flagging                 |
-|**MORNINGSTAR**|Final verification · Scientific integrity review · Executive Summary|
-
-**Protocol:** All code delivered in runnable Quarto chunks with proper YAML frontmatter. KRONOS CRITICAL issues block session completion. Every session produces a timestamped Executive Summary in `octavius_summaries/`.
-
------
-
-### Aegis Protocol — Central Authority (Level 10)
-
-The highest-authority intervention mechanism. Reserved for security incidents, rogue agent containment, ethical dilemmas, crisis management, and meta-deliberation (reviewing MORNINGSTAR’s own processes).
-
-**Authority Structure:**
-
-```
-Supreme Overseer: Lucius Morningstar
-  └─ MORNINGSTAR (Judicial Branch — escalation target for Aegis)
-       └─ Aegis Protocol (Authority Level 10)
-            ├─ The Sage — Primary Agent
-            ├─ The Chronicler — Secondary Agent
-            └─ The Watcher — Tertiary Agent
-```
-
-**Scenario Library:** Security breaches · Ethical dilemmas · System failures · Black Swan events · Rogue agent containment (Cyber Psychosis) · Meta-deliberation on transcript integrity
+Three side personas grew up next to the court: LIL_JEFF (implementation handoffs), OCTAVIUS (R and Quarto data
+science) and Aegis Protocol (security and crisis authority). They were moved to
+[`archive/companions/`](archive/companions/) in December 2026 and are not maintained. The Aegis checklist the
+runner adds to F4 and F5 prompts stays in [`framework/checklists/`](framework/checklists/aegis-protocol.md).
 
 -----
 
@@ -296,11 +247,11 @@ SESSION START
 
 ### Session State (`state/current.md`)
 
-The live session state document. Read at every `/morningstar` invocation. Updated at `/update` and `/end`. Validated against the schema in [`core/state-schema.md`](./core/state-schema.md).
+The live session state document. Read at every `/morningstar` invocation. Updated at `/update` and `/end`. Validated against the schema in [`framework/core/state-schema.md`](framework/core/state-schema.md).
 
 ### Transcripts (`courtroom/transcripts/`)
 
-Deliberation records for F3+ matters. Naming and Case No. format per [`core/case-format.md`](./core/case-format.md): `YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Header must include `Case No.: YYYY-CATC-NNN-DDD`. Stored as both `.md` and exported `.html` for browser viewing. Accessible via `./courtroom/portal/launch.sh`.
+Deliberation records for F3+ matters. Naming and Case No. format per [`framework/core/case-format.md`](framework/core/case-format.md): `YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Header must include `Case No.: YYYY-CATC-NNN-DDD`. Stored as both `.md` and exported `.html` for browser viewing. Accessible via `./courtroom/portal/launch.sh`.
 
 ### Metrics (`state/metrics.md`)
 
@@ -343,11 +294,11 @@ python run.py "Should we use PostgreSQL or MongoDB for this use case?"
 
 The runner compiles and injects the full MORNINGSTAR framework into a single prompt:
 
-- `core/procedures.md` — deliberation protocols
+- `framework/core/procedures.md` — deliberation protocols
 - `courtroom/RULES.md` — voting rules and jurisdiction
-- `core/MFAF.md` — feasibility classification
+- `framework/core/MFAF.md` — feasibility classification
 - `courtroom/domains/experts.yaml` — all SME domain definitions
-- `checklists/` — judge and scribe checklists
+- `framework/checklists/` — judge and scribe checklists
 - `courtroom/spectators.md` — optional commentator personas
 
 ### Transcript Viewer
@@ -373,7 +324,6 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 |----------------------------|----------------------------------------------------------|
 |**Dr. Echo Sageseeker**     |Psychohistorical analysis · Long-cycle pattern recognition|
 |**Dr. Harley Scarlet Quinn**|Satirical commentary · Adversarial framing                |
-|**Uncle Ruckus**            |Technical critique · Contrarian perspective               |
 
 -----
 
@@ -381,11 +331,9 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 
 |Checklist                                                  |Owner   |Purpose                                      |
 |-----------------------------------------------------------|--------|---------------------------------------------|
-|[`judge-morningstar.md`](./checklists/judge-morningstar.md)|Judge   |Deliberation flow · Session lifecycle        |
-|[`courtroom-scribe.md`](./checklists/courtroom-scribe.md)  |SCRIBE  |Transcript certification · State management  |
-|[`octavius.md`](./checklists/octavius.md)                  |OCTAVIUS|R/Quarto workflow · Triumvirate coordination |
-|[`aegis-protocol.md`](./checklists/aegis-protocol.md)      |Aegis   |Security invocation · Containment protocols  |
-|[`critibot-review.md`](./checklists/critibot-review.md)    |CritiBot|Code review standards · Coverage requirements|
+|[`judge-morningstar.md`](framework/checklists/judge-morningstar.md)|Judge   |Deliberation flow · Session lifecycle        |
+|[`courtroom-scribe.md`](framework/checklists/courtroom-scribe.md)  |SCRIBE  |Transcript certification · State management  |
+|[`aegis-protocol.md`](framework/checklists/aegis-protocol.md)      |Aegis   |Security invocation · Containment protocols  |
 
 -----
 
@@ -393,16 +341,12 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 
 |Metric                |Value                                     |
 |----------------------|------------------------------------------|
-|Total Commits         |58                                        |
-|Open Issues           |9                                         |
-|Forks                 |1                                         |
-|Stars                 |1                                         |
-|Active Agents         |4 (MORNINGSTAR, LIL_JEFF, OCTAVIUS, AEGIS)|
+|Active Agents         |1 (MORNINGSTAR)                           |
 |SME Domains Registered|27                                        |
 |Feasibility Levels    |6 (F0–F5)                                 |
 |Proceeding Types      |4                                         |
-|Template Files        |5                                         |
-|Checklist Files       |5                                         |
+|Template Files        |6                                         |
+|Checklist Files       |3                                         |
 
 -----
 
@@ -416,7 +360,6 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 │  /morningstar   Initialize session                      │
 │  /update        Checkpoint state                        │
 │  /end           Close session + finalize records        │
-│  /aegis         Invoke Aegis Protocol                   │
 │                                                         │
 │  SME COMMANDS                                           │
 │  /summon X-expert     Expert Witness (0 votes)          │
@@ -433,7 +376,7 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 │                                                         │
 │  PORTAL: ./courtroom/portal/launch.sh                   │
 │  RUNNER: ./litigation/launch.sh                         │
-│  DOCS:   docs/ONBOARDING.md                             │
+│  DOCS:   docs/onboarding.md                             │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -443,13 +386,13 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 
 This repository is designed for **internal use and personal adaptation**. If you fork this framework for your own projects:
 
-1. Update personality definitions in `core/personalities.md` to match your team’s cognitive profiles
+1. Update personality definitions in `framework/core/personalities.md` to match your team’s cognitive profiles
 1. Customize the SME domain registry in `courtroom/domains/experts.yaml`
 1. Seed `courtroom/precedents.md` with decisions relevant to your context
-1. Adjust MFAF thresholds in `core/MFAF.md` to reflect your risk tolerance
+1. Adjust MFAF thresholds in `framework/core/MFAF.md` to reflect your risk tolerance
 1. Configure `litigation/config.yaml` with your preferred LLM provider
 
-The framework is intentionally domain-agnostic. It has been applied to software architecture decisions, but the deliberative structure works equally well for strategic planning, research design, policy analysis, and any domain where structured multi-perspective reasoning produces better outcomes than single-model querying.
+The framework is intentionally domain-agnostic. It has been applied to software architecture decisions, but the deliberative structure works equally well for strategic planning, research design, policy analysis, and any domain where structured multi-perspective reasoning might help. Whether it beats a single plain prompt has not been tested.
 
 -----
 

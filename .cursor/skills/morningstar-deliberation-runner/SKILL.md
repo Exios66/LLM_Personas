@@ -7,7 +7,7 @@ description: Outlines the complete structure of full-length MORNINGSTAR court de
 
 Outlines and initiates full-length court deliberation sessions. References canonical sources rather than duplicating content.
 
-**Canonical refs:** `core/procedures.md`, `courtroom/RULES.md`, `checklists/judge-morningstar.md`, `checklists/courtroom-scribe.md`
+**Canonical refs:** `framework/core/procedures.md`, `courtroom/RULES.md`, `framework/checklists/judge-morningstar.md`, `framework/checklists/courtroom-scribe.md`
 
 ---
 
@@ -36,10 +36,10 @@ Apply this skill when the user:
 **Dissolve (do NOT convene)** when:
 
 - **F0 (Trivial):** No meaningful decision; single obvious path
-- **Pure implementation:** Clear, unambiguous instruction (hand to LIL_JEFF)
+- **Pure implementation:** Clear, unambiguous instruction (implement directly)
 - **Already decided:** Binding precedent applies; cite and apply
 - **Formatting/style only:** Covered by existing standards
-- **R/Quarto/data-science only:** Hand to OCTAVIUS
+- **R/Quarto/data-science only:** Implement directly
 
 When in doubt, the Judge may still convene.
 
@@ -83,7 +83,7 @@ Execute in order. No shortcuts for F3+ matters.
 | **Special Interest** | Investigative; establish facts | Testimony, findings; no vote |
 | **Contempt** | Adversarial; respondent charged | Vote + ruling + sanctions (or findings only) |
 
-For Special Interest and Contempt, see `core/procedures.md` and `templates/special-interest-hearing.md`, `templates/contempt-hearing.md`.
+For Special Interest and Contempt, see `framework/core/procedures.md` and `framework/templates/special-interest-hearing.md`, `framework/templates/contempt-hearing.md`.
 
 ---
 
@@ -91,7 +91,7 @@ For Special Interest and Contempt, see `core/procedures.md` and `templates/speci
 
 - **F3+ transcript** — Save to `courtroom/transcripts/YYYY-MM-DD-[matter-slug].md`
 - **Scribe certification** — Append `> *Transcript certified by MORNINGSTAR::SCRIBE*`
-- **State update** — Scribe updates `state/current.md` per `core/state-schema.md`
+- **State update** — Scribe updates `state/current.md` per `framework/core/state-schema.md`
 - **CHANGELOG** — Record decision, vote, risk, dissent
 - **Precedent** — Add to `courtroom/precedents.md` if binding
 
@@ -126,12 +126,12 @@ This skill targets **in-Cursor** MORNINGSTAR sessions. Direct users to the litig
 
 | Resource | Path |
 |----------|------|
-| Procedures | `core/procedures.md` |
+| Procedures | `framework/core/procedures.md` |
 | Court rules | `courtroom/RULES.md` |
-| Judge checklist | `checklists/judge-morningstar.md` |
-| Scribe checklist | `checklists/courtroom-scribe.md` |
-| MFAF | `core/MFAF.md` |
-| Personalities | `core/personalities.md` |
+| Judge checklist | `framework/checklists/judge-morningstar.md` |
+| Scribe checklist | `framework/checklists/courtroom-scribe.md` |
+| MFAF | `framework/core/MFAF.md` |
+| Personalities | `framework/core/personalities.md` |
 | Scribe skill | `.cursor/skills/morningstar-scribe/SKILL.md` |
 | Phase details | [reference.md](reference.md) |
 
