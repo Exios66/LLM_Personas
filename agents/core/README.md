@@ -1,6 +1,6 @@
 # Agents Core
 
-Shared primitives, conventions, and cross-agent reference material for all agents defined under `agents/`. This directory is **distinct** from the repo root **`core/`**, which holds the MORNINGSTAR framework (procedures, personalities, MFAF).
+Shared primitives, conventions, and cross-agent reference material for all agents defined under `agents/`. This directory is **distinct** from the repo root **`framework/core/`**, which holds the MORNINGSTAR framework (procedures, personalities, MFAF).
 
 ## Purpose
 
@@ -17,5 +17,5 @@ Shared primitives, conventions, and cross-agent reference material for all agent
 
 ## Relation to Repo
 
-- **`core/`** (repo root) — MORNINGSTAR-specific: procedures, personalities, mfaf, state-schema. Do not duplicate here; reference by path.
+- **`framework/core/`** (repo root) — MORNINGSTAR-specific: procedures, personalities, mfaf, state-schema. Do not duplicate here; reference by path.
 - **`agents/core/`** — Agent-agnostic or multi-agent shared content only.

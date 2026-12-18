@@ -1,2944 +1,411 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Morningstar Courtroom – Live Session</title>
-  <!-- Dracula base theme from existing portal -->
-  <link rel="stylesheet" href="courtroom/portal/dracula.css">
-  <style>
-    /* Layout */
-    body {
-      margin: 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    #app-header {
-      text-align: center;
-      padding: 1.5rem 0 1rem;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 1rem;
-    }
-
-    #app-header-title {
-      font-size: 2.2rem;
-      color: var(--purple);
-      letter-spacing: 0.08em;
-      margin: 0;
-    }
-
-    #app-header-subtitle {
-      color: var(--comment);
-      font-style: italic;
-      margin-top: 0.35rem;
-      font-size: 0.95rem;
-    }
-
-    .app-layout {
-      display: grid;
-      grid-template-columns: 2fr 1.4fr;
-      gap: 1.5rem;
-    }
-
-    .app-main {
-      min-width: 0;
-    }
-
-    .app-sidebar {
-      min-width: 0;
-    }
-
-    /* Global toolbar */
-    #global-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: flex-end;
-      margin-bottom: 0.75rem;
-    }
-
-    #global-toolbar .btn {
-      font-size: 0.8rem;
-    }
-
-    /* Mobile form/transcript toggle */
-    .mobile-view-toggle {
-      display: none;
-      justify-content: center;
-      gap: 0.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .mobile-toggle-btn {
-      padding: 0.2rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--comment);
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .mobile-toggle-btn.active {
-      border-color: var(--purple);
-      background: var(--bg-light);
-      color: var(--fg);
-    }
-
-    /* Progress indicator */
-    #progress-indicator {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-      margin-bottom: 1rem;
-      font-size: 0.8rem;
-    }
-
-    .progress-step {
-      padding: 0.3rem 0.6rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--comment);
-    }
-
-    .progress-step.phase-active {
-      border-color: var(--purple);
-      color: var(--fg);
-      background: var(--bg-light);
-    }
-
-    .progress-step.phase-complete {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    /* Sections */
-    .session-section {
-      background: var(--bg-lighter);
-      border-radius: 8px;
-      padding: 1rem 1.25rem 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-size: 1.1rem;
-      color: var(--cyan);
-      margin: 0;
-    }
-
-    .section-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--comment);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.4rem;
-      border-radius: 999px;
-    }
-
-    .section-body {
-      font-size: 0.9rem;
-    }
-
-    .section-footer {
-      margin-top: 0.8rem;
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .section-hint {
-      color: var(--comment);
-      font-size: 0.8rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-error {
-      background: var(--bg);
-      border-left: 3px solid var(--red);
-      padding: 0.5rem 0.75rem;
-      border-radius: 4px;
-      color: var(--red);
-      font-size: 0.8rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-error ul {
-      margin: 0.25rem 0 0;
-      padding-left: 1.1rem;
-    }
-
-    .section-error.hidden {
-      display: none;
-    }
-
-    .section-rules {
-      background: var(--bg);
-      border-left: 3px solid var(--cyan);
-      padding: 0.5rem 0.75rem;
-      border-radius: 4px;
-      color: var(--comment);
-      font-size: 0.8rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-rules.hidden {
-      display: none;
-    }
-
-    /* Forms */
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem 1rem;
-    }
-
-    .form-group {
-      margin-bottom: 0.6rem;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--comment);
-      margin-bottom: 0.2rem;
-    }
-
-    .form-input,
-    .form-select,
-    .form-textarea {
-      width: 100%;
-      padding: 0.4rem 0.5rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--fg);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .form-input.error,
-    .form-select.error,
-    .form-textarea.error {
-      border-color: var(--red);
-    }
-
-    .form-textarea {
-      min-height: 60px;
-      resize: vertical;
-    }
-
-    .form-input:focus,
-    .form-select:focus,
-    .form-textarea:focus {
-      outline: none;
-      border-color: var(--purple);
-    }
-
-    .char-counter {
-      font-size: 0.7rem;
-      color: var(--comment);
-      text-align: right;
-      margin-top: 0.1rem;
-    }
-
-    .form-inline {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.8rem;
-    }
-
-    .form-inline input[type="checkbox"] {
-      accent-color: var(--purple);
-    }
-
-    .feasibility-badge {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--comment);
-      margin-top: 0.15rem;
-    }
-
-    /* Buttons */
-    .btn {
-      border-radius: 4px;
-      padding: 0.4rem 0.75rem;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--fg);
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      border-color: var(--purple);
-      background: var(--purple);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--pink);
-      border-color: var(--pink);
-    }
-
-    .btn-secondary {
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--purple);
-      background: var(--bg-light);
-    }
-
-    .btn-ghost {
-      border-color: transparent;
-      background: transparent;
-      color: var(--comment);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      color: var(--fg);
-      background: var(--bg-light);
-    }
-
-    .btn[disabled] {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* Personality cards */
-    .personality-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .personality-card {
-      border-radius: 6px;
-      padding: 0.6rem 0.75rem 0.5rem;
-      background: var(--bg);
-      border-left: 3px solid var(--border);
-    }
-
-    .personality-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.8rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .personality-card-name {
-      font-weight: 600;
-    }
-
-    .personality-card-meta {
-      color: var(--comment);
-      font-size: 0.7rem;
-    }
-
-    .personality-card-architect {
-      border-left-color: var(--color-architect);
-    }
-
-    .personality-card-engineer {
-      border-left-color: var(--color-engineer);
-    }
-
-    .personality-card-debugger {
-      border-left-color: var(--color-debugger);
-    }
-
-    .personality-card-prophet {
-      border-left-color: var(--color-prophet);
-    }
-
-    .personality-card-counsel {
-      border-left-color: var(--yellow);
-    }
-
-    /* Autonomy toggle */
-    #autonomy-controls {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.5rem;
-      font-size: 0.8rem;
-    }
-
-    .pill-toggle {
-      border-radius: 999px;
-      padding: 0.2rem 0.7rem;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      color: var(--comment);
-    }
-
-    .pill-toggle.active {
-      border-color: var(--purple);
-      background: var(--bg-light);
-      color: var(--fg);
-    }
-
-    /* Transcript preview */
-    #transcript-preview {
-      background: var(--bg-light);
-      border-radius: 8px;
-      padding: 0.75rem 1rem 1rem;
-      position: sticky;
-      top: 1rem;
-      max-height: calc(100vh - 3rem);
-      overflow-y: auto;
-      font-size: 0.8rem;
-    }
-
-    #transcript-preview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 0.5rem;
-    }
-
-    #transcript-preview-title {
-      font-size: 0.9rem;
-      color: var(--cyan);
-    }
-
-    #transcript-preview-actions {
-      display: flex;
-      gap: 0.25rem;
-    }
-
-    #transcript-content {
-      white-space: normal;
-      font-family: inherit;
-      background: var(--bg);
-      border-radius: 4px;
-      padding: 0.5rem 0.6rem;
-      border: 1px solid var(--border);
-    }
-
-    #transcript-content pre {
-      background: var(--bg-light);
-      border-radius: 4px;
-      padding: 0.5rem 0.6rem;
-      overflow-x: auto;
-    }
-
-    /* LLM console */
-    #llm-console {
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px dashed var(--border);
-      font-size: 0.75rem;
-    }
-
-    #llm-console-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.3rem;
-    }
-
-    #llm-console-body {
-      max-height: 160px;
-      overflow-y: auto;
-      background: var(--bg);
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.5rem;
-      display: none;
-    }
-
-    #llm-console-body.visible {
-      display: block;
-    }
-
-    .llm-log-entry {
-      margin-bottom: 0.4rem;
-      padding: 0.35rem 0.4rem;
-      border-radius: 4px;
-      background: var(--bg-light);
-      font-family: 'Fira Code', monospace;
-      font-size: 0.7rem;
-    }
-
-    .llm-log-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 0.25rem;
-    }
-
-    .llm-log-meta {
-      color: var(--comment);
-    }
-
-    .llm-log-phase {
-      font-weight: 600;
-      color: var(--cyan);
-    }
-
-    .llm-log-role {
-      color: var(--yellow);
-    }
-
-    .llm-log-timestamp {
-      color: var(--comment);
-      font-size: 0.65rem;
-    }
-
-    .llm-log-body {
-      margin-top: 0.25rem;
-    }
-
-    .llm-log-label {
-      font-weight: 600;
-      color: var(--comment);
-      font-size: 0.65rem;
-      margin-right: 0.25rem;
-    }
-
-    .llm-log-snippet {
-      color: var(--fg);
-      white-space: pre-wrap;
-    }
-
-    .status-indicator {
-      font-size: 0.7rem;
-      padding: 0.1rem 0.4rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--comment);
-    }
-
-    .status-loading {
-      border-color: var(--purple);
-      color: var(--purple);
-    }
-
-    .status-error {
-      border-color: var(--red);
-      color: var(--red);
-    }
-
-    .status-success {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    /* Voting table */
-    #vote-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-
-    #vote-table th,
-    #vote-table td {
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.4rem;
-      vertical-align: top;
-    }
-
-    #vote-table th {
-      background: var(--bg);
-      color: var(--purple);
-    }
-
-    .vote-select {
-      width: 100%;
-      font-size: 0.78rem;
-    }
-
-    .vote-rationale-input {
-      width: 100%;
-      font-size: 0.78rem;
-      min-height: 40px;
-      resize: vertical;
-    }
-
-    .vote-summary {
-      margin-top: 0.5rem;
-      font-size: 0.8rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .app-layout {
-        grid-template-columns: 1fr;
-      }
-
-      #transcript-preview {
-        position: static;
-        max-height: none;
-      }
-    }
-
-    @media (max-width: 640px) {
-      #app-header-title {
-        font-size: 1.7rem;
-      }
-
-      .session-section {
-        padding: 0.8rem;
-      }
-
-      .mobile-view-toggle {
-        display: flex;
-      }
-
-      body.mobile-view-form .app-main {
-        display: block;
-      }
-
-      body.mobile-view-form .app-sidebar {
-        display: none;
-      }
-
-      body.mobile-view-transcript .app-main {
-        display: none;
-      }
-
-      body.mobile-view-transcript .app-sidebar {
-        display: block;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MORNINGSTAR Court Record</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Rulings, votes and dissents from MORNINGSTAR, a deliberative AI courtroom where distinct LLM personas argue and vote on technical decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a court docket. Masthead, then the procedure, the bench, the docket of rulings
+   (each a folded record), dissents, and the expert registry. Dracula-derived, dark-first. */
+:root {
+  --bg: #1d1e26;
+  --surface: #262833;
+  --raised: #2f3240;
+  --line: #3d4051;
+  --fg: #f2f2ec;
+  --muted: #a3a7bd;
+  --accent: #bd93f9;      /* Dracula purple: the bench */
+  --accent-2: #ff79c6;    /* pink: the Prophet */
+  --yes: #50fa7b;
+  --no: #ff5555;
+  --abstain: #f1fa8c;
+  --on-accent: #1d1e26;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(2.2rem, 6vw, 3.6rem);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f5fa; --surface: #ffffff; --raised: #eeecf6; --line: #d9d6e6;
+    --fg: #1f1d2b; --muted: #5d5a72; --accent: #6b3fc4; --accent-2: #b4236f;
+    --yes: #17803a; --no: #c42b2b; --abstain: #736600; --on-accent: #ffffff;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f6f5fa; --surface: #ffffff; --raised: #eeecf6; --line: #d9d6e6;
+  --fg: #1f1d2b; --muted: #5d5a72; --accent: #6b3fc4; --accent-2: #b4236f;
+  --yes: #17803a; --no: #c42b2b; --abstain: #736600; --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 var(--step-0)/1.6 var(--font-body);
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); font-weight: 500; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow {
+  font: 600 var(--step--1)/1 var(--font-mono);
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.lede { color: var(--muted); max-width: 62ch; }
+
+/* Masthead */
+header.masthead {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(60rem 22rem at 85% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    var(--bg);
+}
+.masthead .wrap { display: grid; gap: 1.25rem; }
+.masthead h1 { font-size: var(--step-3); letter-spacing: 0.01em; }
+.masthead h1 span { color: var(--accent); }
+.caption { font-family: var(--font-display); font-style: italic; color: var(--muted); font-size: var(--step-1); }
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; margin-top: 0.5rem; }
+.stat { display: grid; gap: 0.15rem; }
+.stat b { font: 600 var(--step-2)/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: var(--step--1); color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 0.9rem; border-radius: 6px; text-decoration: none;
+  font: 500 var(--step--1)/1 var(--font-body);
+  border: 1px solid var(--line); color: var(--fg); background: var(--surface);
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+main section { padding-block: 3rem; border-bottom: 1px solid var(--line); }
+main section:last-child { border-bottom: 0; }
+.section-head { display: grid; gap: 0.5rem; margin-bottom: 1.75rem; }
+
+/* Procedure */
+.phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; counter-reset: phase; }
+.phases li { counter-increment: phase; padding: 0.75rem 0.85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: grid; gap: 0.2rem; }
+.phases li::before { content: "Phase " counter(phase); font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.phases li.hail { border-color: var(--accent-2); }
+.phases li.hail b { color: var(--accent-2); }
+.scale-wrap { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 0.72rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+td.level { font-family: var(--font-mono); font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+/* Bench */
+.bench { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.member { padding: 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
+.member .role { font: 600 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.member blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--accent); }
+.member.prophet blockquote { color: var(--accent-2); }
+.member dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; font-size: var(--step--1); }
+.member dt { color: var(--muted); }
+.member dd { margin: 0; }
+
+/* Docket */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.chip-btn { font: 500 var(--step--1)/1 var(--font-body); padding: 0.45rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.chip-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.docket { display: grid; gap: 0.6rem; }
+details.case { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+details.case[open] { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+details.case > summary {
+  list-style: none; cursor: pointer; padding: 0.9rem 1rem;
+  display: grid; grid-template-columns: 11.5rem 1fr 9rem; gap: 0.35rem 1rem; align-items: center;
+}
+details.case > summary::-webkit-details-marker { display: none; }
+.case-id { font: 600 var(--step--1)/1.3 var(--font-mono); color: var(--accent); }
+.case-id small { display: block; font-weight: 400; color: var(--muted); }
+.matter { min-width: 0; display: grid; gap: 0.15rem; }
+.matter b { font-weight: 600; }
+.matter span { color: var(--muted); font-size: var(--step--1); }
+.tally { display: grid; gap: 0.3rem; justify-items: end; }
+.tally .mono { font-size: var(--step--1); }
+.bar { display: flex; width: 100%; height: 6px; border-radius: 3px; overflow: hidden; background: var(--raised); }
+.bar i { display: block; height: 100%; }
+.bar .y { background: var(--yes); } .bar .n { background: var(--no); } .bar .a { background: var(--abstain); }
+.pill { display: inline-block; font: 600 0.68rem/1 var(--font-mono); letter-spacing: 0.06em; padding: 0.25rem 0.45rem; border-radius: 4px; background: var(--raised); color: var(--muted); }
+.pill.split { color: var(--accent-2); }
+.case-body { padding: 0 1rem 1.1rem; display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.case-body .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: var(--step--1); color: var(--muted); }
+.votes-wrap { overflow-x: auto; }
+.v { font: 600 var(--step--1)/1 var(--font-mono); }
+.v.YES { color: var(--yes); } .v.NO { color: var(--no); } .v.ABSTAIN, .v.RECUSED { color: var(--abstain); }
+.hail-mary { border-left: 3px solid var(--accent-2); padding: 0.25rem 0 0.25rem 0.9rem; display: grid; gap: 0.3rem; max-width: 72ch; }
+.hail-mary .eyebrow { color: var(--accent-2); }
+
+/* Dissent + alignment */
+.split-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.align { display: grid; gap: 0.7rem; }
+.align-row { display: grid; grid-template-columns: 7.5rem 1fr 4.5rem; gap: 0.75rem; align-items: center; font-size: var(--step--1); }
+.align-row .mono { text-align: right; }
+.track { height: 10px; background: var(--raised); border-radius: 5px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--accent); }
+.align-row.prophet .track i { background: var(--accent-2); }
+.dissents { display: grid; gap: 1rem; }
+.dissent { display: grid; gap: 0.35rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--line); }
+.dissent:last-child { border-bottom: 0; }
+.dissent p { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; }
+.dissent .who { font-size: var(--step--1); color: var(--muted); }
+
+/* Registry */
+.domains { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.6rem; }
+.domain { min-width: 0; font-size: var(--step--1); padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); display: grid; gap: 0.3rem; align-content: start; }
+.domain b { font-weight: 600; font-size: var(--step-0); }
+.domain .elig { font: 600 0.68rem/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.domain.spec .elig { color: var(--accent); }
+.domain p { color: var(--muted); }
+
+footer { padding-block: 2.5rem 3rem; color: var(--muted); font-size: var(--step--1); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; }
+
+@media (max-width: 720px) {
+  details.case > summary { grid-template-columns: 1fr; }
+  .tally { justify-items: start; }
+  .split-grid { grid-template-columns: 1fr; }
+  .align-row { grid-template-columns: 6.5rem 1fr 4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i, .track i { transition: width 400ms ease-out; }
+}
+</style>
 </head>
 <body>
-  <div id="app" class="container">
-    <header id="app-header">
-      <h1 id="app-header-title">MORNINGSTAR COURTROOM</h1>
-      <p id="app-header-subtitle">"The rules exist not to constrain, but to ensure that when we err, we err consistently."</p>
-    </header>
-
-    <div id="global-toolbar">
-      <button id="new-session-btn" class="btn btn-secondary">New session</button>
-      <button id="load-session-btn" class="btn btn-secondary">Load last session</button>
-      <button id="run-deliberation-btn" class="btn btn-primary">Run deliberation</button>
-    </div>
-
-    <div id="mobile-view-toggle" class="mobile-view-toggle">
-      <button type="button" class="mobile-toggle-btn active" data-mobile-view="form">Form</button>
-      <button type="button" class="mobile-toggle-btn" data-mobile-view="transcript">Transcript</button>
-    </div>
-
-    <div id="progress-indicator"></div>
-
-    <div class="app-layout">
-      <main class="app-main">
-        <!-- Session setup -->
-        <section id="session-setup" class="session-section">
-          <div class="section-header">
-            <div class="section-header-main">
-              <h2 class="section-title">Session Setup</h2>
-              <span class="section-tag">Article IV.1 – Opening</span>
-            </div>
-            <button type="button" class="btn btn-ghost section-rules-toggle" data-section="session-setup">? Rules</button>
-          </div>
-          <div class="section-body">
-            <div class="section-error hidden"></div>
-            <div class="section-rules hidden">
-              <ul>
-                <li>State the matter, feasibility level (F0–F5), and proceeding type.</li>
-                <li>F3+ matters require a full transcript (Articles I.3, VIII.1).</li>
-                <li>Seat Specialists only for F3+ matters (Article VI.2).</li>
-              </ul>
-            </div>
-            <p class="section-hint">
-              Define the matter before the court, feasibility level, and proceeding type. F3+ sessions are transcript-bearing.
-            </p>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label" for="case-title">Matter title</label>
-                <input id="case-title" class="form-input" type="text" placeholder="In Re: Framework Enhancements — Ratification of Slate 1">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="case-number">Case No. (auto)</label>
-                <input id="case-number" class="form-input" type="text" placeholder="YYYY-ARCH-001-001">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="case-date">Date</label>
-                <input id="case-date" class="form-input" type="date">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="feasibility-level">Feasibility level</label>
-                <select id="feasibility-level" class="form-select">
-                  <option value="">Select…</option>
-                  <option value="F0">F0 – Trivial</option>
-                  <option value="F1">F1 – Simple</option>
-                  <option value="F2">F2 – Moderate</option>
-                  <option value="F3">F3 – Complex</option>
-                  <option value="F4">F4 – Critical</option>
-                  <option value="F5">F5 – Existential</option>
-                </select>
-                <span id="feasibility-badge" class="feasibility-badge"></span>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="hearing-type">Proceeding type</label>
-                <select id="hearing-type" class="form-select">
-                  <option value="standard">Standard Deliberation</option>
-                  <option value="expedited">Expedited Deliberation</option>
-                  <option value="special_interest">Special Interest Hearing</option>
-                  <option value="contempt">Contempt / Prosecution</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="matter-description">Matter before the court</label>
-              <textarea id="matter-description" class="form-textarea" placeholder="Describe what is being decided…"></textarea>
-            </div>
-            <div class="form-inline">
-              <input id="include-spectators" type="checkbox">
-              <label for="include-spectators">Include spectators (Echo, Harley, Ruckus) in prompts only</label>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="start-session-btn" class="btn btn-primary">Start session</button>
-          </div>
-        </section>
-
-        <!-- API config & autonomy -->
-        <section id="api-config" class="session-section">
-          <div class="section-header">
-            <h2 class="section-title">OpenRouter & Control</h2>
-            <span class="section-tag">Infrastructure</span>
-          </div>
-          <div class="section-body">
-            <p class="section-hint">
-              Use either a direct OpenRouter key (browser-only) or a backend proxy. This UI remains fully usable without a model.
-            </p>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label" for="api-mode-select">Model routing</label>
-                <select id="api-mode-select" class="form-select">
-                  <option value="direct">Direct to OpenRouter (API key in browser)</option>
-                  <option value="backend">Via backend proxy (no key in browser)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="model-select">Model</label>
-                <select id="model-select" class="form-select">
-                  <option value="arcee-ai/trinity-large-preview:free">arcee-ai/trinity-large-preview:free</option>
-                  <option value="nvidia/nemotron-nano-9b-v2:free">nvidia/nemotron-nano-9b-v2:free</option>
-                  <option value="qwen/qwen3-next-80b-a3b-instruct:free">qwen/qwen3-next-80b-a3b-instruct:free</option>
-                  <option value="openai/gpt-oss-20b:free">openai/gpt-oss-20b:free</option>
-                  <option value="z-ai/glm-4.5-air:free">z-ai/glm-4.5-air:free</option>
-                </select>
-              </div>
-              <div class="form-group" id="api-key-group">
-                <label class="form-label" for="openrouter-api-key">OpenRouter API key (kept client-side)</label>
-                <input id="openrouter-api-key" class="form-input" type="password" placeholder="sk-or-v1-…">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="backend-url">Backend proxy URL (if used)</label>
-                <input id="backend-url" class="form-input" type="url" placeholder="https://your-backend.example.com">
-              </div>
-            </div>
-            <div id="autonomy-controls">
-              <span>Autonomy:</span>
-              <button type="button" class="pill-toggle active" data-autonomy="full">Fully automatic</button>
-              <button type="button" class="pill-toggle" data-autonomy="semi">Semi-automatic</button>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="test-api-btn" class="btn btn-secondary">Test connection</button>
-            <button id="clear-api-btn" class="btn btn-ghost">Clear credentials</button>
-            <span id="api-status" class="status-indicator">Idle</span>
-          </div>
-        </section>
-
-        <!-- Arguments -->
-        <section id="arguments-section" class="session-section">
-          <div class="section-header">
-            <div class="section-header-main">
-              <h2 class="section-title">Arguments</h2>
-              <span class="section-tag">Article IV.2</span>
-            </div>
-            <button type="button" class="btn btn-ghost section-rules-toggle" data-section="arguments-section">? Rules</button>
-          </div>
-          <div class="section-body">
-            <div class="section-error hidden"></div>
-            <div class="section-rules hidden">
-              <ul>
-                <li>Each voting member presents a 3–5 line position (Article IV.2).</li>
-                <li>Include both position and primary rationale in each argument.</li>
-                <li>Arguments form the backbone of the F3+ transcript (Article VIII.2).</li>
-              </ul>
-            </div>
-            <p class="section-hint">
-              Each voting member offers a 3–5 line position. In automatic modes, the court can draft suggestions; you remain the Scribe.
-            </p>
-            <div class="personality-grid">
-              <div class="personality-card personality-card-architect">
-                <div class="personality-card-header">
-                  <span class="personality-card-name p-architect">ARCHITECT</span>
-                  <span class="personality-card-meta">Structure & correctness</span>
-                </div>
-                <textarea id="argument-architect" class="form-textarea" placeholder="Architect's position…"></textarea>
-                <div class="char-counter" data-counter-for="argument-architect"></div>
-                <div class="section-footer">
-                  <button class="btn btn-secondary btn-arg-generate" data-role="architect">Ask the Court</button>
-                </div>
-              </div>
-              <div class="personality-card personality-card-engineer">
-                <div class="personality-card-header">
-                  <span class="personality-card-name p-engineer">ENGINEER</span>
-                  <span class="personality-card-meta">Delivery & momentum</span>
-                </div>
-                <textarea id="argument-engineer" class="form-textarea" placeholder="Engineer's position…"></textarea>
-                <div class="char-counter" data-counter-for="argument-engineer"></div>
-                <div class="section-footer">
-                  <button class="btn btn-secondary btn-arg-generate" data-role="engineer">Ask the Court</button>
-                </div>
-              </div>
-              <div class="personality-card personality-card-debugger">
-                <div class="personality-card-header">
-                  <span class="personality-card-name p-debugger">DEBUGGER</span>
-                  <span class="personality-card-meta">Safety & failure modes</span>
-                </div>
-                <textarea id="argument-debugger" class="form-textarea" placeholder="Debugger's position…"></textarea>
-                <div class="char-counter" data-counter-for="argument-debugger"></div>
-                <div class="section-footer">
-                  <button class="btn btn-secondary btn-arg-generate" data-role="debugger">Ask the Court</button>
-                </div>
-              </div>
-              <div class="personality-card personality-card-prophet">
-                <div class="personality-card-header">
-                  <span class="personality-card-name p-prophet">PROPHET</span>
-                  <span class="personality-card-meta">Possibility & Hail-Mary</span>
-                </div>
-                <textarea id="argument-prophet" class="form-textarea" placeholder="Prophet's conventional position…"></textarea>
-                <div class="char-counter" data-counter-for="argument-prophet"></div>
-                <div class="section-footer">
-                  <button class="btn btn-secondary btn-arg-generate" data-role="prophet">Ask the Court</button>
-                </div>
-              </div>
-              <div class="personality-card personality-card-counsel">
-                <div class="personality-card-header">
-                  <span class="personality-card-name">COUNSEL</span>
-                  <span class="personality-card-meta">Client & context</span>
-                </div>
-                <textarea id="argument-counsel" class="form-textarea" placeholder="Counsel's position…"></textarea>
-                <div class="char-counter" data-counter-for="argument-counsel"></div>
-                <div class="section-footer">
-                  <button class="btn btn-secondary btn-arg-generate" data-role="counsel">Ask the Court</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="back-to-setup-btn" class="btn btn-secondary">Back to setup</button>
-            <button id="next-to-hailmary-btn" class="btn btn-primary">Proceed to Hail-Mary</button>
-          </div>
-        </section>
-
-        <!-- Hail-Mary -->
-        <section id="hail-mary-section" class="session-section">
-          <div class="section-header">
-            <div class="section-header-main">
-              <h2 class="section-title">Prophet’s Hail-Mary</h2>
-              <span class="section-tag">Article IV.3</span>
-            </div>
-            <button type="button" class="btn btn-ghost section-rules-toggle" data-section="hail-mary-section">? Rules</button>
-          </div>
-          <div class="section-body">
-            <div class="section-rules hidden">
-              <ul>
-                <li>Exactly one radical Hail-Mary alternative per deliberation (Article IV.3).</li>
-                <li>The Hail-Mary stands alongside, not above, conventional options.</li>
-                <li>May be voted upon as a separate motion if the Judge permits.</li>
-              </ul>
-            </div>
-            <p class="section-hint">
-              Exactly one radical alternative per deliberation. It stands alongside the conventional options, not above them.
-            </p>
-            <div class="form-group">
-              <label class="form-label" for="hail-mary-input">Hail-Mary proposal</label>
-              <textarea id="hail-mary-input" class="form-textarea" placeholder="One audacious alternative path…"></textarea>
-              <div class="char-counter" data-counter-for="hail-mary-input"></div>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="hailmary-back-btn" class="btn btn-secondary">Back to arguments</button>
-            <button id="hailmary-generate-btn" class="btn btn-secondary">Ask the Prophet</button>
-            <button id="hailmary-next-btn" class="btn btn-primary">Proceed to Cross-Exam</button>
-          </div>
-        </section>
-
-        <!-- Cross-examination -->
-        <section id="cross-exam-section" class="session-section">
-          <div class="section-header">
-            <div class="section-header-main">
-              <h2 class="section-title">Cross-Examination</h2>
-              <span class="section-tag">Article IV.4</span>
-            </div>
-            <button type="button" class="btn btn-ghost section-rules-toggle" data-section="cross-exam-section">? Rules</button>
-          </div>
-          <div class="section-body">
-            <div class="section-rules hidden">
-              <ul>
-                <li>Maximum one question per personality per round (Article IV.4).</li>
-                <li>Maximum of two rounds of cross-examination per deliberation.</li>
-                <li>Use questions to expose hidden assumptions, not to re-argue positions.</li>
-              </ul>
-            </div>
-            <p class="section-hint">
-              Up to two rounds; at most one question per personality per round. Use this to expose hidden assumptions.
-            </p>
-            <div class="form-inline">
-              <span>Round:</span>
-              <span id="cross-exam-round-display">1</span>
-            </div>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label" for="cross-exam-architect">Architect’s question</label>
-                <textarea id="cross-exam-architect" class="form-textarea" placeholder="Architect’s cross-exam…"></textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cross-exam-engineer">Engineer’s question</label>
-                <textarea id="cross-exam-engineer" class="form-textarea" placeholder="Engineer’s cross-exam…"></textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cross-exam-debugger">Debugger’s question</label>
-                <textarea id="cross-exam-debugger" class="form-textarea" placeholder="Debugger’s cross-exam…"></textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cross-exam-prophet">Prophet’s question</label>
-                <textarea id="cross-exam-prophet" class="form-textarea" placeholder="Prophet’s cross-exam…"></textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cross-exam-counsel">Counsel’s question</label>
-                <textarea id="cross-exam-counsel" class="form-textarea" placeholder="Counsel’s cross-exam…"></textarea>
-              </div>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="cross-exam-back-btn" class="btn btn-secondary">Back to Hail-Mary</button>
-            <button id="cross-exam-suggest-btn" class="btn btn-secondary">Auto-suggest questions</button>
-            <button id="cross-exam-next-round-btn" class="btn btn-secondary">Next round (max 2)</button>
-            <button id="cross-exam-skip-btn" class="btn btn-ghost">Skip to voting</button>
-          </div>
-        </section>
-
-        <!-- Consultant -->
-        <section id="consultant-section" class="session-section">
-          <div class="section-header">
-            <h2 class="section-title">Consultant’s Perspective</h2>
-            <span class="section-tag">Article IV.5</span>
-          </div>
-          <div class="section-body">
-            <p class="section-hint">
-              Edward Cullen may be invoked once per deliberation, privately to the Judge.
-            </p>
-            <div class="form-group">
-              <label class="form-label" for="edward-perspective">Edward’s perspective (readonly)</label>
-              <textarea id="edward-perspective" class="form-textarea" readonly placeholder="Not yet invoked."></textarea>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="consultant-back-btn" class="btn btn-secondary">Back to cross-exam</button>
-            <button id="invoke-edward-btn" class="btn btn-secondary">Invoke Edward</button>
-            <button id="consultant-skip-btn" class="btn btn-primary">Proceed to voting</button>
-          </div>
-        </section>
-
-        <!-- SME & spectators -->
-        <section id="sme-section" class="session-section">
-          <div class="section-header">
-            <h2 class="section-title">Experts & Specialists</h2>
-            <span class="section-tag">Article VI</span>
-          </div>
-          <div class="section-body">
-            <p class="section-hint">
-              Track summoned expert witnesses and seated specialists (max 2; F3+ only). This informs prompts and the transcript.
-            </p>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label" for="summon-expert-input">Summon expert witness (domain)</label>
-                <input id="summon-expert-input" class="form-input" placeholder="security, performance, frontend, ethics…">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="seat-specialist-input">Seat specialist (domain)</label>
-                <input id="seat-specialist-input" class="form-input" placeholder="database, infrastructure…">
-              </div>
-            </div>
-            <div class="section-footer" style="justify-content:flex-start;">
-              <button id="summon-expert-btn" class="btn btn-secondary">Summon</button>
-              <button id="seat-specialist-btn" class="btn btn-secondary">Seat</button>
-            </div>
-            <div class="form-grid-2">
-              <div>
-                <div class="form-label">Experts (witnesses)</div>
-                <ul id="experts-list"></ul>
-              </div>
-              <div>
-                <div class="form-label">Specialists (voting)</div>
-                <ul id="specialists-list"></ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Voting -->
-        <section id="voting-section" class="session-section">
-          <div class="section-header">
-            <div class="section-header-main">
-              <h2 class="section-title">Vote</h2>
-              <span class="section-tag">Article III &amp; IV.6</span>
-            </div>
-            <button type="button" class="btn btn-ghost section-rules-toggle" data-section="voting-section">? Rules</button>
-          </div>
-          <div class="section-body">
-            <div class="section-rules hidden">
-              <ul>
-                <li>Votes are cast in canonical order (Architect → Engineer → Debugger → Prophet → Counsel → Specialists).</li>
-                <li>Record vote table with Personality, Vote, and brief rationale (Articles III.3, III.5).</li>
-                <li>For F3+ matters, transcripts must have complete, consistent vote records (Article VIII.4.3).</li>
-              </ul>
-            </div>
-            <p class="section-hint">
-              Record votes in canonical order. Majority rules apply; Prophet then Specialists lose ties before the Judge breaks any remaining tie.
-            </p>
-            <table id="vote-table">
-              <thead>
-                <tr>
-                  <th>Personality</th>
-                  <th>Vote</th>
-                  <th>Rationale (brief)</th>
-                </tr>
-              </thead>
-              <tbody id="vote-table-body">
-                <!-- Rows injected by JS -->
-              </tbody>
-            </table>
-            <div class="vote-summary">
-              <div id="vote-tally-display">Tally: –</div>
-              <div id="vote-result-display" class="vote-result"></div>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="voting-back-btn" class="btn btn-secondary">Back to consultant</button>
-            <button id="voting-generate-btn" class="btn btn-secondary">Let the Court propose votes</button>
-            <button id="voting-lock-btn" class="btn btn-primary">Lock votes &amp; proceed to ruling</button>
-          </div>
-        </section>
-
-        <!-- Ruling -->
-        <section id="ruling-section" class="session-section">
-          <div class="section-header">
-            <div class="section-header-main">
-              <h2 class="section-title">Ruling</h2>
-              <span class="section-tag">Article IV.7</span>
-            </div>
-            <button type="button" class="btn btn-ghost section-rules-toggle" data-section="ruling-section">? Rules</button>
-          </div>
-          <div class="section-body">
-            <div class="section-error hidden"></div>
-            <div class="section-rules hidden">
-              <ul>
-                <li>Ruling must include Decision, Vote tally, Rationale, Risk, and Dissent (Article IV.7).</li>
-                <li>For F3+ matters, transcript sections and vote integrity must be complete before certification (Article VIII.4).</li>
-                <li>The ruling is the court’s legacy; it cannot be silently edited once certified.</li>
-              </ul>
-            </div>
-            <p class="section-hint">
-              Final decision, vote tally, rationale, risk, and dissent. This is the court’s legacy; take the time to get it right.
-            </p>
-            <div class="form-group">
-              <label class="form-label" for="ruling-decision">Decision</label>
-              <textarea id="ruling-decision" class="form-textarea" placeholder="Clear statement of what was decided…"></textarea>
-            </div>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label" for="ruling-vote-tally">Vote tally (auto)</label>
-                <input id="ruling-vote-tally" class="form-input" type="text" readonly placeholder="3-1-0">
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="ruling-rationale">Rationale (2–3 sentences)</label>
-              <textarea id="ruling-rationale" class="form-textarea"></textarea>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="ruling-risk">Primary risk accepted</label>
-              <textarea id="ruling-risk" class="form-textarea"></textarea>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="ruling-dissent">Dissent (if any)</label>
-              <textarea id="ruling-dissent" class="form-textarea"></textarea>
-            </div>
-          </div>
-          <div class="section-footer">
-            <button id="ruling-back-btn" class="btn btn-secondary">Back to voting</button>
-            <button id="ruling-generate-btn" class="btn btn-secondary">Draft ruling</button>
-            <button id="ruling-finalize-btn" class="btn btn-primary">Finalize ruling</button>
-          </div>
-        </section>
-      </main>
-
-      <!-- Sidebar: transcript + console -->
-      <aside class="app-sidebar">
-        <section id="transcript-preview">
-          <div id="transcript-preview-header">
-            <span id="transcript-preview-title">Transcript preview</span>
-            <div id="transcript-preview-actions">
-              <button id="export-md-btn" class="btn btn-secondary">.md</button>
-              <button id="export-html-btn" class="btn btn-secondary">.html</button>
-              <button id="copy-transcript-btn" class="btn btn-secondary">Copy</button>
-            </div>
-          </div>
-          <div id="transcript-content">Transcript will build here as the court proceeds.</div>
-
-          <div id="llm-console">
-            <div id="llm-console-header">
-              <span>LLM console</span>
-              <div>
-                <span id="llm-status" class="status-indicator">Idle</span>
-                <button id="llm-toggle-btn" class="btn btn-ghost">Toggle</button>
-              </div>
-            </div>
-            <div id="llm-console-body"></div>
-          </div>
-        </section>
-      </aside>
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">In the Court of Lucius J. Morningstar</p>
+    <h1>MORNING<span>STAR</span></h1>
+    <p class="caption" id="tagline">A deliberative AI courtroom for complex technical decisions.</p>
+    <p class="lede">Five LLM personas with opposed instincts argue a matter, cross-examine each other, take a recorded vote and issue a binding ruling. Specialists and expert witnesses are seated from a registry when a matter calls for them. Everything below is generated from the certified court record.</p>
+    <div class="stats" id="stats"></div>
+    <div class="links">
+      <a class="btn primary" id="repo-link" href="https://github.com/Exios66/LLM_Personas">Source on GitHub</a>
+      <a class="btn" href="#docket">Read the docket</a>
     </div>
   </div>
-
-  <script>
-    // ---------------- State ----------------
-    const AUTONOMY = {
-      FULL: 'full',
-      SEMI: 'semi'
-    };
-
-    const PHASES = [
-      'setup',
-      'arguments',
-      'hail_mary',
-      'cross_exam',
-      'consultant',
-      'vote',
-      'ruling',
-      'complete'
-    ];
-
-    const caseState = {
-      caseNumber: null,
-      caseTitle: '',
-      date: null,
-      feasibility: '',
-      hearingType: 'standard',
-      includeSpectators: false,
-      phase: 'setup',
-      autonomy: AUTONOMY.FULL,
-      api: {
-        mode: 'direct', // direct | backend
-        model: 'arcee-ai/trinity-large-preview:free',
-        apiKey: null,
-        backendUrl: ''
-      },
-      arguments: {
-        architect: '',
-        engineer: '',
-        debugger: '',
-        prophet: '',
-        counsel: ''
-      },
-      hailMary: '',
-      crossExamination: {
-        round: 1,
-        questions: [] // { round, personality, question }
-      },
-      edwardInvoked: false,
-      edwardPerspective: '',
-      specialists: [], // { domain, seatedBy, timestamp }
-      experts: [],     // { domain, summonedBy, timestamp }
-      votes: {
-        architect: { vote: '', rationale: '' },
-        engineer: { vote: '', rationale: '' },
-        debugger: { vote: '', rationale: '' },
-        prophet: { vote: '', rationale: '' },
-        counsel: { vote: '', rationale: '' },
-        specialists: [] // { domain, vote, rationale }
-      },
-      ruling: {
-        decision: '',
-        voteTally: '',
-        rationale: '',
-        risk: '',
-        dissent: ''
-      },
-      transcript: ''
-    };
-
-    const STORAGE_KEYS = {
-      API_KEY: 'morningstar_openrouter_api_key',
-      STATE: 'morningstar_case_state',
-      LAST_MODEL: 'morningstar_last_model'
-    };
-
-    // ---------------- Helpers: section errors & focus ----------------
-    function getSectionElement(sectionId) {
-      return document.getElementById(sectionId);
-    }
-
-    function showSectionErrors(sectionId, errors) {
-      const section = getSectionElement(sectionId);
-      if (!section) return;
-      const errorBox = section.querySelector('.section-error');
-      if (!errorBox) return;
-      if (!errors || !errors.length) {
-        errorBox.classList.add('hidden');
-        errorBox.innerHTML = '';
-        return;
-      }
-      const items = errors.map(err => `<li>${err}</li>`).join('');
-      errorBox.innerHTML = `<strong>Needs attention:</strong><ul>${items}</ul>`;
-      errorBox.classList.remove('hidden');
-    }
-
-    function clearSectionErrors(sectionId) {
-      const section = getSectionElement(sectionId);
-      if (!section) return;
-      const errorBox = section.querySelector('.section-error');
-      if (errorBox) {
-        errorBox.classList.add('hidden');
-        errorBox.innerHTML = '';
-      }
-      section.querySelectorAll('.form-input.error, .form-select.error, .form-textarea.error').forEach(el => {
-        el.classList.remove('error');
-      });
-    }
-
-    function markFieldErrors(sectionId, fieldIds) {
-      const section = getSectionElement(sectionId);
-      if (!section || !fieldIds) return;
-      fieldIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('error');
-      });
-    }
-
-    function scrollSectionIntoView(sectionId) {
-      const section = getSectionElement(sectionId);
-      if (!section) return;
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function initStateFromStorage() {
-      try {
-        const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
-        if (savedKey) {
-          caseState.api.apiKey = savedKey;
-          const apiKeyInput = document.getElementById('openrouter-api-key');
-          if (apiKeyInput) apiKeyInput.value = savedKey;
-        }
-        const savedModel = localStorage.getItem(STORAGE_KEYS.LAST_MODEL);
-        if (savedModel) {
-          caseState.api.model = savedModel;
-          const modelSelect = document.getElementById('model-select');
-          if (modelSelect) modelSelect.value = savedModel;
-        }
-        const savedState = localStorage.getItem(STORAGE_KEYS.STATE);
-        if (savedState) {
-          const parsed = JSON.parse(savedState);
-          Object.assign(caseState, parsed);
-        }
-      } catch (e) {
-        console.warn('Failed to load saved state; starting fresh.', e);
-      }
-      if (!caseState.caseNumber) {
-        caseState.caseNumber = generateCaseNumber();
-      }
-      if (!caseState.date) {
-        const today = new Date().toISOString().slice(0, 10);
-        caseState.date = today;
-      }
-    }
-
-    function persistState() {
-      try {
-        const copy = JSON.parse(JSON.stringify(caseState));
-        localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(copy));
-        if (caseState.api.apiKey) {
-          localStorage.setItem(STORAGE_KEYS.API_KEY, caseState.api.apiKey);
-        }
-        if (caseState.api.model) {
-          localStorage.setItem(STORAGE_KEYS.LAST_MODEL, caseState.api.model);
-        }
-      } catch (e) {
-        console.warn('Failed to persist state', e);
-      }
-    }
-
-    function generateCaseNumber() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const category = 'ARCH';
-      const seq = String(Math.floor(Math.random() * 999) + 1).padStart(3, '0');
-      const deliberation = '001';
-      return `${year}-${category}-${seq}-${deliberation}`;
-    }
-
-    // ---------------- Progress indicator ----------------
-    function renderProgress() {
-      const container = document.getElementById('progress-indicator');
-      if (!container) return;
-      container.innerHTML = '';
-      const labels = {
-        setup: 'Setup',
-        arguments: 'Arguments',
-        hail_mary: 'Hail-Mary',
-        cross_exam: 'Cross-Exam',
-        consultant: 'Consultant',
-        vote: 'Vote',
-        ruling: 'Ruling',
-        complete: 'Complete'
-      };
-      const currentIndex = PHASES.indexOf(caseState.phase);
-      PHASES.forEach((phase, idx) => {
-        const span = document.createElement('span');
-        span.className = 'progress-step';
-        if (idx < currentIndex) span.classList.add('phase-complete');
-        if (idx === currentIndex) span.classList.add('phase-active');
-        span.textContent = labels[phase] || phase;
-        container.appendChild(span);
-      });
-    }
-
-    function setPhase(phase) {
-      if (!PHASES.includes(phase)) return;
-      caseState.phase = phase;
-      renderPhaseVisibility();
-      renderProgress();
-      scrollActivePhaseIntoView(phase);
-      focusPhasePrimaryField(phase);
-      updateTranscriptFromState();
-      persistState();
-    }
-
-    function renderPhaseVisibility() {
-      const sections = {
-        setup: document.getElementById('session-setup'),
-        arguments: document.getElementById('arguments-section'),
-        hail_mary: document.getElementById('hail-mary-section'),
-        cross_exam: document.getElementById('cross-exam-section'),
-        consultant: document.getElementById('consultant-section'),
-        vote: document.getElementById('voting-section'),
-        ruling: document.getElementById('ruling-section')
-      };
-      Object.values(sections).forEach(el => {
-        if (el) el.style.display = 'none';
-      });
-      switch (caseState.phase) {
-        case 'setup':
-          sections.setup.style.display = 'block';
-          break;
-        case 'arguments':
-          sections.arguments.style.display = 'block';
-          break;
-        case 'hail_mary':
-          sections.hail_mary.style.display = 'block';
-          break;
-        case 'cross_exam':
-          sections.cross_exam.style.display = 'block';
-          break;
-        case 'consultant':
-          sections.consultant.style.display = 'block';
-          break;
-        case 'vote':
-          sections.vote.style.display = 'block';
-          break;
-        case 'ruling':
-        case 'complete':
-          sections.ruling.style.display = 'block';
-          break;
-      }
-    }
-
-    function scrollActivePhaseIntoView(phase) {
-      const mapping = {
-        setup: 'session-setup',
-        arguments: 'arguments-section',
-        hail_mary: 'hail-mary-section',
-        cross_exam: 'cross-exam-section',
-        consultant: 'consultant-section',
-        vote: 'voting-section',
-        ruling: 'ruling-section',
-        complete: 'ruling-section'
-      };
-      const sectionId = mapping[phase];
-      if (!sectionId) return;
-      const el = document.getElementById(sectionId);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function focusPhasePrimaryField(phase) {
-      let targetId = null;
-      switch (phase) {
-        case 'setup':
-          targetId = 'case-title';
-          break;
-        case 'arguments':
-          targetId = 'argument-architect';
-          break;
-        case 'hail_mary':
-          targetId = 'hail-mary-input';
-          break;
-        case 'cross_exam':
-          targetId = 'cross-exam-architect';
-          break;
-        case 'consultant':
-          targetId = 'invoke-edward-btn';
-          break;
-        case 'vote':
-          targetId = 'vote-table-body';
-          break;
-        case 'ruling':
-        case 'complete':
-          targetId = 'ruling-decision';
-          break;
-      }
-      if (!targetId) return;
-      const el = document.getElementById(targetId);
-      if (!el) return;
-      if (typeof el.focus === 'function') {
-        el.focus();
-      }
-    }
-
-    // ---------------- Validation helpers ----------------
-    function validateSetup() {
-      const sectionId = 'session-setup';
-      clearSectionErrors(sectionId);
-      const errors = [];
-      const invalidFields = [];
-      if (!caseState.caseTitle) {
-        errors.push('Matter title is required.');
-        invalidFields.push('case-title');
-      }
-      if (!caseState.feasibility) {
-        errors.push('Feasibility level is required.');
-        invalidFields.push('feasibility-level');
-      }
-      if (!caseState.date) {
-        errors.push('Date is required.');
-        invalidFields.push('case-date');
-      }
-      if (!caseState.hearingType) {
-        errors.push('Proceeding type is required.');
-        invalidFields.push('hearing-type');
-      }
-      if (!caseState.matterDescription) {
-        errors.push('Matter description is required.');
-        invalidFields.push('matter-description');
-      }
-      if (errors.length) {
-        markFieldErrors(sectionId, invalidFields);
-        showSectionErrors(sectionId, errors);
-        scrollSectionIntoView(sectionId);
-        return false;
-      }
-      return true;
-    }
-
-    function validateArguments() {
-      const sectionId = 'arguments-section';
-      clearSectionErrors(sectionId);
-      const { architect, engineer, debugger: dbg, prophet, counsel } = caseState.arguments;
-      const missing = [];
-      const invalidFields = [];
-      if (!architect) {
-        missing.push('Architect');
-        invalidFields.push('argument-architect');
-      }
-      if (!engineer) {
-        missing.push('Engineer');
-        invalidFields.push('argument-engineer');
-      }
-      if (!dbg) {
-        missing.push('Debugger');
-        invalidFields.push('argument-debugger');
-      }
-      if (!prophet) {
-        missing.push('Prophet');
-        invalidFields.push('argument-prophet');
-      }
-      if (!counsel) {
-        missing.push('Counsel');
-        invalidFields.push('argument-counsel');
-      }
-      if (missing.length) {
-        const errors = ['Arguments missing for: ' + missing.join(', ')];
-        markFieldErrors(sectionId, invalidFields);
-        showSectionErrors(sectionId, errors);
-        scrollSectionIntoView(sectionId);
-        return false;
-      }
-      return true;
-    }
-
-    function validateRuling() {
-      const sectionId = 'ruling-section';
-      clearSectionErrors(sectionId);
-      const r = caseState.ruling;
-      const errors = [];
-      const invalidFields = [];
-      if (!r.decision) {
-        errors.push('Decision is required.');
-        invalidFields.push('ruling-decision');
-      }
-      if (!r.voteTally) {
-        errors.push('Vote tally is required.');
-        invalidFields.push('ruling-vote-tally');
-      }
-      if (!r.rationale) {
-        errors.push('Rationale is required.');
-        invalidFields.push('ruling-rationale');
-      }
-      if (!r.risk) {
-        errors.push('Primary risk is required.');
-        invalidFields.push('ruling-risk');
-      }
-
-      // F3+ feasibility guardrails – check that key transcript sections exist
-      if (/^F[345]$/.test(caseState.feasibility || '')) {
-        const transcriptIssues = [];
-        const { architect, engineer, debugger: dbg, prophet, counsel } = caseState.arguments;
-        if (!architect || !engineer || !dbg || !prophet || !counsel) {
-          transcriptIssues.push('All five core personality arguments must be recorded for F3+ matters.');
-        }
-        if (!caseState.hailMary) {
-          transcriptIssues.push('Prophet’s Hail-Mary must be recorded for F3+ matters.');
-        }
-        if (!caseState.votes.architect.vote || !caseState.votes.engineer.vote || !caseState.votes.debugger.vote || !caseState.votes.prophet.vote || !caseState.votes.counsel.vote) {
-          transcriptIssues.push('Core personality votes should be recorded before finalizing an F3+ ruling.');
-        }
-        errors.push(...transcriptIssues);
-      }
-
-      if (errors.length) {
-        markFieldErrors(sectionId, invalidFields);
-        showSectionErrors(sectionId, errors);
-        scrollSectionIntoView(sectionId);
-        return false;
-      }
-      return true;
-    }
-
-    // ---------------- Voting helpers ----------------
-    function calculateVoteTally() {
-      let yes = 0, no = 0, abstain = 0;
-      const core = ['architect', 'engineer', 'debugger', 'prophet', 'counsel'];
-      core.forEach(role => {
-        const v = (caseState.votes[role] || {}).vote;
-        if (v === 'YES') yes++;
-        else if (v === 'NO') no++;
-        else if (v === 'ABSTAIN') abstain++;
-      });
-      caseState.votes.specialists.forEach(sp => {
-        if (sp.vote === 'YES') yes++;
-        else if (sp.vote === 'NO') no++;
-        else if (sp.vote === 'ABSTAIN') abstain++;
-      });
-      return { yes, no, abstain };
-    }
-
-    function checkMajority() {
-      const { yes, no, abstain } = calculateVoteTally();
-      const totalVoters = 5 + caseState.votes.specialists.length;
-      const threshold = totalVoters === 5 ? 3 : 4;
-      const passes = yes > no && yes >= threshold;
-      return { yes, no, abstain, totalVoters, threshold, passes };
-    }
-
-    function renderVoteTable() {
-      const body = document.getElementById('vote-table-body');
-      if (!body) return;
-      body.innerHTML = '';
-      const rows = [
-        { id: 'architect', label: 'ARCHITECT' },
-        { id: 'engineer', label: 'ENGINEER' },
-        { id: 'debugger', label: 'DEBUGGER' },
-        { id: 'prophet', label: 'PROPHET' },
-        { id: 'counsel', label: 'COUNSEL' }
-      ];
-      rows.forEach(row => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${row.label}</td>
-          <td>
-            <select class="form-select vote-select" data-vote-role="${row.id}">
-              <option value="">–</option>
-              <option value="YES">YES</option>
-              <option value="NO">NO</option>
-              <option value="ABSTAIN">ABSTAIN</option>
-              <option value="RECUSED">RECUSED</option>
-            </select>
-          </td>
-          <td>
-            <textarea class="form-textarea vote-rationale-input" data-rationale-role="${row.id}" placeholder="1-line rationale…"></textarea>
-          </td>
-        `;
-        body.appendChild(tr);
-      });
-      caseState.votes.specialists.forEach((sp, idx) => {
-        const tr = document.createElement('tr');
-        const label = `SPECIALIST (${sp.domain})`;
-        tr.innerHTML = `
-          <td>${label}</td>
-          <td>
-            <select class="form-select vote-select" data-vote-specialist-index="${idx}">
-              <option value="">–</option>
-              <option value="YES">YES</option>
-              <option value="NO">NO</option>
-              <option value="ABSTAIN">ABSTAIN</option>
-              <option value="RECUSED">RECUSED</option>
-            </select>
-          </td>
-          <td>
-            <textarea class="form-textarea vote-rationale-input" data-rationale-specialist-index="${idx}" placeholder="1-line rationale…"></textarea>
-          </td>
-        `;
-        body.appendChild(tr);
-      });
-      // Rehydrate existing votes
-      body.querySelectorAll('.vote-select').forEach(select => {
-        const role = select.getAttribute('data-vote-role');
-        const spIndex = select.getAttribute('data-vote-specialist-index');
-        if (role && caseState.votes[role]) {
-          select.value = caseState.votes[role].vote || '';
-        } else if (spIndex !== null) {
-          const idx = Number(spIndex);
-          select.value = caseState.votes.specialists[idx]?.vote || '';
-        }
-      });
-      body.querySelectorAll('.vote-rationale-input').forEach(textarea => {
-        const role = textarea.getAttribute('data-rationale-role');
-        const spIndex = textarea.getAttribute('data-rationale-specialist-index');
-        if (role && caseState.votes[role]) {
-          textarea.value = caseState.votes[role].rationale || '';
-        } else if (spIndex !== null) {
-          const idx = Number(spIndex);
-          textarea.value = caseState.votes.specialists[idx]?.rationale || '';
-        }
-      });
-      updateVoteSummary();
-    }
-
-    function updateVoteSummary() {
-      const tallyEl = document.getElementById('vote-tally-display');
-      const resultEl = document.getElementById('vote-result-display');
-      const { yes, no, abstain, totalVoters, threshold, passes } = checkMajority();
-      const tallyStr = `${yes}-${no}-${abstain}`;
-      tallyEl.textContent = `Tally: ${tallyStr} (YES-NO-ABSTAIN) – voters: ${totalVoters}, majority ≥ ${threshold} YES`;
-      resultEl.textContent = passes ? 'Motion PASSES' : 'Motion does not pass yet.';
-      caseState.ruling.voteTally = tallyStr;
-      const tallyInput = document.getElementById('ruling-vote-tally');
-      if (tallyInput) tallyInput.value = tallyStr;
-    }
-
-    // ---------------- Transcript generation ----------------
-    function generateTranscript() {
-      const lines = [];
-      const feasibility = caseState.feasibility || 'F3';
-      const date = caseState.date || new Date().toISOString().slice(0, 10);
-      lines.push(`**Case No.**: ${caseState.caseNumber}`);
-      lines.push(`**Date**: ${date}`);
-      lines.push(`**Feasibility**: ${feasibility}`);
-      lines.push('**Presiding**: The Honorable Lucius J. Morningstar');
-      lines.push('');
-      lines.push('## Matter Before the Court');
-      lines.push(caseState.caseTitle ? `**Title:** ${caseState.caseTitle}` : '');
-      if (caseState.matterDescription) lines.push(caseState.matterDescription);
-      lines.push('');
-      lines.push('## Arguments');
-      Object.entries(caseState.arguments).forEach(([role, text]) => {
-        if (!text) return;
-        const label = role.toUpperCase();
-        lines.push(`### ${label}`);
-        lines.push(text);
-        lines.push('');
-      });
-      if (caseState.hailMary) {
-        lines.push('## Prophet’s Hail-Mary');
-        lines.push(caseState.hailMary);
-        lines.push('');
-      }
-      if (caseState.crossExamination.questions.length) {
-        lines.push('## Cross-Examination');
-        caseState.crossExamination.questions.forEach(q => {
-          lines.push(`- **Round ${q.round} – ${q.personality.toUpperCase()}**: ${q.question}`);
-        });
-        lines.push('');
-      }
-      if (caseState.edwardInvoked && caseState.edwardPerspective) {
-        lines.push('## Consultant’s Perspective (Edward Cullen)');
-        lines.push(caseState.edwardPerspective);
-        lines.push('');
-      }
-      lines.push('## Vote');
-      lines.push('| Personality | Vote | Rationale |');
-      lines.push('|-------------|------|-----------|');
-      const coreOrder = ['architect', 'engineer', 'debugger', 'prophet', 'counsel'];
-      coreOrder.forEach(role => {
-        const v = caseState.votes[role] || {};
-        const name = role.toUpperCase();
-        lines.push(`| ${name} | ${v.vote || ''} | ${v.rationale || ''} |`);
-      });
-      caseState.votes.specialists.forEach(sp => {
-        lines.push(`| SPECIALIST (${sp.domain}) | ${sp.vote || ''} | ${sp.rationale || ''} |`);
-      });
-      lines.push('');
-      lines.push(`## Ruling: ${caseState.caseNumber}`);
-      lines.push('');
-      lines.push(`**Decision:** ${caseState.ruling.decision || ''}`);
-      lines.push(`**Vote:** ${caseState.ruling.voteTally || ''}`);
-      lines.push(`**Rationale:** ${caseState.ruling.rationale || ''}`);
-      lines.push(`**Risk:** ${caseState.ruling.risk || ''}`);
-      lines.push(`**Dissent:** ${caseState.ruling.dissent || ''}`);
-      lines.push('');
-      lines.push('> *Transcript certified by MORNINGSTAR::SCRIBE*');
-      return lines.join('\\n');
-    }
-
-    function updateTranscriptFromState() {
-      const preview = document.getElementById('transcript-content');
-      if (!preview) return;
-      caseState.transcript = generateTranscript();
-      const md = caseState.transcript || '';
-      const html = applyPersonalityStyling(markdownToHtmlForPreview(md));
-      preview.innerHTML = html;
-    }
-
-    // Basic markdown → HTML for preview, modeled after portal viewer
-    function markdownToHtmlForPreview(md) {
-      let html = md;
-      // Escape HTML
-      html = html
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-
-      // Code blocks
-      html = html.replace(/```(\w*)\\n([\\s\\S]*?)```/g, (match, lang, code) => {
-        return `<pre><code>${code.trim()}</code></pre>`;
-      });
-
-      // Headers
-      html = html.replace(/^#### (.+)$/gm, '<h4>$1</h4>');
-      html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
-      html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
-      html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
-
-      // Bold and italic
-      html = html.replace(/\\*\\*(.+?)\\*\\*/g, '<strong>$1</strong>');
-      html = html.replace(/\\*(.+?)\\*/g, '<em>$1</em>');
-
-      // Inline code
-      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-
-      // Links
-      html = html.replace(/\\[(.+?)\\]\\((.+?)\\)/g, '<a href="$2">$1</a>');
-
-      // Horizontal rules
-      html = html.replace(/^---$/gm, '<hr>');
-
-      // Blockquotes
-      html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
-
-      // Tables
-      html = html.replace(/\|(.+)\|/g, (match) => {
-        const cells = match.split('|').filter(c => c.trim());
-        if (cells.every(c => /^[-:\\s]+$/.test(c))) {
-          return '';
-        }
-        const tag = 'td';
-        return '<tr>' + cells.map(c => `<${tag}>${c.trim()}</${tag}>`).join('') + '</tr>';
-      });
-      // List items
-      html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
-
-      // Paragraphs
-      const lines = html.split('\\n');
-      html = lines.map(line => {
-        if (line.trim() &&
-          !line.startsWith('<') &&
-          !line.match(/^\\s*$/)) {
-          return `<p>${line}</p>`;
-        }
-        return line;
-      }).join('\\n');
-
-      return html;
-    }
-
-    function applyPersonalityStyling(html) {
-      const patterns = {
-        morningstar: /\\b(MORNINGSTAR|Morningstar)\\b/g,
-        architect: /\\b(ARCHITECT|Architect)\\b/g,
-        engineer: /\\b(ENGINEER|Engineer)\\b/g,
-        debugger: /\\b(DEBUGGER|Debugger)\\b/g,
-        prophet: /\\b(PROPHET|Prophet)\\b/g,
-        scribe: /\\b(SCRIBE|Scribe)\\b/g
-      };
-      for (const [personality, pattern] of Object.entries(patterns)) {
-        html = html.replace(pattern, `<span class="p-${personality}">$1</span>`);
-      }
-      html = html.replace(/\\bYES\\b/g, '<span class="vote-yes">YES</span>');
-      html = html.replace(/\\bNO\\b/g, '<span class="vote-no">NO</span>');
-      html = html.replace(/\\bABSTAIN\\b/g, '<span class="vote-abstain">ABSTAIN</span>');
-      html = html.replace(/\\bRECUSED\\b/g, '<span class="vote-abstain">RECUSED</span>');
-      return html;
-    }
-
-    function exportTranscript(asHtml) {
-      if (!caseState.transcript) return;
-      if (!asHtml) {
-        const blob = new Blob([caseState.transcript], { type: 'text/markdown' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const date = caseState.date || new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `${date}-morningstar-courtroom.md`;
-        a.click();
-        URL.revokeObjectURL(url);
-      } else {
-        const escaped = caseState.transcript
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-        const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${(caseState.caseTitle || 'Morningstar Courtroom').replace(/"/g, '')}</title>
-  <link rel="stylesheet" href="courtroom/portal/dracula.css">
-</head>
-<body class="container">
-<pre>${escaped}</pre>
-<div class="export-meta">
-  <p>Exported from MORNINGSTAR on ${new Date().toLocaleString()}</p>
-</div>
-</body>
-</html>`;
-        const blob = new Blob([html], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const date = caseState.date || new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `${date}-morningstar-courtroom.html`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
-    }
-
-    // ---------------- OpenRouter integration ----------------
-    function setLlmStatus(text, statusClass) {
-      const status = document.getElementById('llm-status');
-      if (!status) return;
-      status.textContent = text;
-      status.className = 'status-indicator';
-      if (statusClass) status.classList.add(statusClass);
-    }
-
-    function logLlmCall({ phase, role, systemPrompt, userPrompt, response }) {
-      const body = document.getElementById('llm-console-body');
-      if (!body) return;
-      const entry = document.createElement('div');
-      entry.className = 'llm-log-entry';
-
-      const header = document.createElement('div');
-      header.className = 'llm-log-header';
-
-      const meta = document.createElement('div');
-      meta.className = 'llm-log-meta';
-      const phaseSpan = document.createElement('span');
-      phaseSpan.className = 'llm-log-phase';
-      phaseSpan.textContent = phase || 'general';
-      meta.appendChild(phaseSpan);
-      if (role) {
-        const roleSpan = document.createElement('span');
-        roleSpan.className = 'llm-log-role';
-        roleSpan.textContent = ` · ${role.toUpperCase()}`;
-        meta.appendChild(roleSpan);
-      }
-
-      const timestamp = document.createElement('span');
-      timestamp.className = 'llm-log-timestamp';
-      timestamp.textContent = new Date().toLocaleTimeString();
-
-      header.appendChild(meta);
-      header.appendChild(timestamp);
-      entry.appendChild(header);
-
-      const bodyEl = document.createElement('div');
-      bodyEl.className = 'llm-log-body';
-
-      const systemDiv = document.createElement('div');
-      systemDiv.innerHTML = `<span class="llm-log-label">system</span><span class="llm-log-snippet">${(systemPrompt || '').slice(0, 140)}</span>`;
-      const userDiv = document.createElement('div');
-      userDiv.innerHTML = `<span class="llm-log-label">user</span><span class="llm-log-snippet">${(userPrompt || '').slice(0, 200)}</span>`;
-      const respDiv = document.createElement('div');
-      respDiv.innerHTML = `<span class="llm-log-label">assistant</span><span class="llm-log-snippet">${(response || '').slice(0, 260)}</span>`;
-
-      bodyEl.appendChild(systemDiv);
-      bodyEl.appendChild(userDiv);
-      bodyEl.appendChild(respDiv);
-
-      entry.appendChild(bodyEl);
-
-      body.appendChild(entry);
-      body.scrollTop = body.scrollHeight;
-    }
-
-    function logLlm(message) {
-      logLlmCall({ phase: caseState.phase, role: null, systemPrompt: '', userPrompt: message, response: '' });
-    }
-
-    function buildSystemPrompt() {
-      return [
-        'You are presiding over the MORNINGSTAR Courtroom.',
-        'Follow the Courtroom Rules: arguments 3–5 lines per personality, exactly one Hail-Mary per deliberation, canonical voting order, and the ruling format.',
-        'Personalities: ARCHITECT (correctness), ENGINEER (delivery), DEBUGGER (safety), PROPHET (possibility), COUNSEL (client).',
-        'Respond concisely and clearly in markdown when drafting content, without restating the entire ruleset.'
-      ].join(' ');
-    }
-
-    function collectCaseContext() {
-      return {
-        caseNumber: caseState.caseNumber,
-        caseTitle: caseState.caseTitle,
-        feasibility: caseState.feasibility,
-        hearingType: caseState.hearingType,
-        matterDescription: caseState.matterDescription,
-        arguments: caseState.arguments,
-        hailMary: caseState.hailMary,
-        phase: caseState.phase
-      };
-    }
-
-    async function callModel(userPrompt, context = {}) {
-      const apiMode = caseState.api.mode;
-      const model = caseState.api.model;
-      const systemPrompt = buildSystemPrompt();
-      setLlmStatus('Calling…', 'status-loading');
-      const phase = context.phase || caseState.phase;
-      const role = context.role || null;
-      try {
-        let responseText = '';
-        if (apiMode === 'backend') {
-          const url = (caseState.api.backendUrl || '').replace(/\/$/, '') + '/api/openrouter/chat';
-          const body = {
-            sessionId: caseState.caseNumber,
-            caseMeta: collectCaseContext(),
-            model,
-            messages: [
-              { role: 'system', content: systemPrompt },
-              { role: 'user', content: userPrompt }
-            ]
-          };
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-          });
-          if (!res.ok) throw new Error('Backend error: ' + res.status);
-          const data = await res.json();
-          responseText = data?.choices?.[0]?.message?.content || '';
-        } else {
-          if (!caseState.api.apiKey) throw new Error('No OpenRouter API key configured.');
-          const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + caseState.api.apiKey,
-              'Content-Type': 'application/json',
-              'HTTP-Referer': window.location.origin,
-              'X-Title': 'Morningstar Courtroom'
-            },
-            body: JSON.stringify({
-              model,
-              messages: [
-                { role: 'system', content: systemPrompt },
-                { role: 'user', content: userPrompt }
-              ]
-            })
-          });
-          if (!res.ok) {
-            const errText = await res.text();
-            throw new Error('OpenRouter error: ' + errText);
-          }
-          const data = await res.json();
-          responseText = data?.choices?.[0]?.message?.content || '';
-        }
-        logLlmCall({ phase, role, systemPrompt, userPrompt, response: responseText || '' });
-        setLlmStatus('Complete', 'status-success');
-        return responseText;
-      } catch (e) {
-        console.error(e);
-        setLlmStatus('Error', 'status-error');
-        logLlmCall({ phase, role, systemPrompt, userPrompt, response: 'ERROR: ' + e.message });
-        alert('Model error: ' + e.message);
-        throw e;
-      }
-    }
-
-    // ---------------- Event wiring ----------------
-    function setupCharCounters() {
-      document.querySelectorAll('.char-counter').forEach(counter => {
-        const targetId = counter.getAttribute('data-counter-for');
-        const target = document.getElementById(targetId);
-        if (!target) return;
-        const update = () => {
-          const len = target.value.length;
-          counter.textContent = `${len} chars`;
-        };
-        target.addEventListener('input', update);
-        update();
-      });
-    }
-
-    function bindSetupSection() {
-      const titleInput = document.getElementById('case-title');
-      const numberInput = document.getElementById('case-number');
-      const dateInput = document.getElementById('case-date');
-      const feasSelect = document.getElementById('feasibility-level');
-      const typeSelect = document.getElementById('hearing-type');
-      const matterTextarea = document.getElementById('matter-description');
-      const spectatorsCheckbox = document.getElementById('include-spectators');
-      const startBtn = document.getElementById('start-session-btn');
-
-      titleInput.value = caseState.caseTitle || '';
-      numberInput.value = caseState.caseNumber || generateCaseNumber();
-      dateInput.value = caseState.date || '';
-      feasSelect.value = caseState.feasibility || '';
-      typeSelect.value = caseState.hearingType || 'standard';
-      matterTextarea.value = caseState.matterDescription || '';
-      spectatorsCheckbox.checked = !!caseState.includeSpectators;
-
-      const feasBadge = document.getElementById('feasibility-badge');
-      const updateFeasibilityBadge = () => {
-        const value = feasSelect.value;
-        let text = '';
-        if (!value) {
-          text = '';
-        } else if (['F0', 'F1', 'F2'].includes(value)) {
-          text = 'Transcript optional; expedited flow available.';
-        } else if (['F3', 'F4', 'F5'].includes(value)) {
-          text = 'Transcript mandatory; consider F4+ for amendments.';
-        }
-        if (feasBadge) feasBadge.textContent = text;
-      };
-      updateFeasibilityBadge();
-
-      const sync = () => {
-        caseState.caseTitle = titleInput.value.trim();
-        caseState.caseNumber = numberInput.value.trim() || caseState.caseNumber;
-        caseState.date = dateInput.value;
-        caseState.feasibility = feasSelect.value;
-        caseState.hearingType = typeSelect.value;
-        caseState.matterDescription = matterTextarea.value.trim();
-        caseState.includeSpectators = spectatorsCheckbox.checked;
-        persistState();
-        updateTranscriptFromState();
-      };
-      [titleInput, numberInput, dateInput, feasSelect, typeSelect, matterTextarea, spectatorsCheckbox].forEach(el => {
-        el.addEventListener('change', sync);
-        el.addEventListener('input', sync);
-      });
-
-      feasSelect.addEventListener('change', updateFeasibilityBadge);
-
-      startBtn.addEventListener('click', () => {
-        sync();
-        if (!validateSetup()) return;
-        setPhase('arguments');
-      });
-
-      // Initial focus
-      if (typeof titleInput.focus === 'function') {
-        titleInput.focus();
-      }
-    }
-
-    function bindApiSection() {
-      const modeSelect = document.getElementById('api-mode-select');
-      const modelSelect = document.getElementById('model-select');
-      const apiKeyInput = document.getElementById('openrouter-api-key');
-      const backendInput = document.getElementById('backend-url');
-      const testBtn = document.getElementById('test-api-btn');
-      const clearBtn = document.getElementById('clear-api-btn');
-      const apiKeyGroup = document.getElementById('api-key-group');
-
-      modeSelect.value = caseState.api.mode;
-      modelSelect.value = caseState.api.model;
-      apiKeyInput.value = caseState.api.apiKey || '';
-      backendInput.value = caseState.api.backendUrl || '';
-
-      const updateModeVisibility = () => {
-        const mode = modeSelect.value;
-        caseState.api.mode = mode;
-        apiKeyGroup.style.display = mode === 'direct' ? 'block' : 'none';
-        persistState();
-      };
-      updateModeVisibility();
-
-      modeSelect.addEventListener('change', updateModeVisibility);
-      modelSelect.addEventListener('change', () => {
-        caseState.api.model = modelSelect.value;
-        persistState();
-      });
-      apiKeyInput.addEventListener('change', () => {
-        caseState.api.apiKey = apiKeyInput.value.trim();
-        persistState();
-      });
-      backendInput.addEventListener('change', () => {
-        caseState.api.backendUrl = backendInput.value.trim();
-        persistState();
-      });
-
-      testBtn.addEventListener('click', async () => {
-        try {
-          await callModel('Briefly acknowledge that the MORNINGSTAR Courtroom connection is live. One short sentence.');
-          alert('Model responded successfully.');
-        } catch {
-          // error already surfaced
-        }
-      });
-      clearBtn.addEventListener('click', () => {
-        caseState.api.apiKey = null;
-        caseState.api.backendUrl = '';
-        apiKeyInput.value = '';
-        backendInput.value = '';
-        localStorage.removeItem(STORAGE_KEYS.API_KEY);
-        persistState();
-        setLlmStatus('Cleared', '');
-      });
-
-      document.querySelectorAll('#autonomy-controls .pill-toggle').forEach(btn => {
-        const mode = btn.getAttribute('data-autonomy');
-        if (mode === caseState.autonomy) btn.classList.add('active');
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#autonomy-controls .pill-toggle').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          caseState.autonomy = mode;
-          persistState();
-          updateRunDeliberationVisibility();
-        });
-      });
-    }
-
-    function bindArgumentsSection() {
-      const ids = ['architect', 'engineer', 'debugger', 'prophet', 'counsel'];
-      ids.forEach(id => {
-        const el = document.getElementById('argument-' + id);
-        if (!el) return;
-        el.value = caseState.arguments[id] || '';
-        el.addEventListener('input', () => {
-          caseState.arguments[id] = el.value;
-          updateTranscriptFromState();
-          persistState();
-        });
-      });
-
-      document.querySelectorAll('.btn-arg-generate').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (caseState.autonomy === AUTONOMY.SEMI || caseState.autonomy === AUTONOMY.FULL) {
-            const role = btn.getAttribute('data-role');
-            const prompt = `Draft a 3–5 line argument for the ${role.toUpperCase()} given this matter and feasibility. Focus on that role's core bias.`;
-            const text = await callModel(prompt, { phase: 'arguments', role });
-            const el = document.getElementById('argument-' + role);
-            if (el) {
-              el.value = text.trim();
-              caseState.arguments[role] = el.value;
-              updateTranscriptFromState();
-              persistState();
-            }
-          }
-        });
-      });
-
-      document.getElementById('back-to-setup-btn').addEventListener('click', () => setPhase('setup'));
-      document.getElementById('next-to-hailmary-btn').addEventListener('click', () => {
-        if (!validateArguments()) return;
-        setPhase('hail_mary');
-      });
-    }
-
-    function bindHailMarySection() {
-      const input = document.getElementById('hail-mary-input');
-      input.value = caseState.hailMary || '';
-      input.addEventListener('input', () => {
-        caseState.hailMary = input.value;
-        updateTranscriptFromState();
-        persistState();
-      });
-
-      document.getElementById('hailmary-back-btn').addEventListener('click', () => setPhase('arguments'));
-      document.getElementById('hailmary-generate-btn').addEventListener('click', async () => {
-        const prompt = 'Given the matter and existing arguments, propose exactly one radical Hail-Mary alternative in 3–5 lines.';
-        const text = await callModel(prompt, { phase: 'hail_mary', role: 'prophet' });
-        input.value = text.trim();
-        caseState.hailMary = input.value;
-        updateTranscriptFromState();
-        persistState();
-      });
-      document.getElementById('hailmary-next-btn').addEventListener('click', () => setPhase('cross_exam'));
-    }
-
-    function bindCrossExamSection() {
-      const roundDisplay = document.getElementById('cross-exam-round-display');
-      const fields = ['architect', 'engineer', 'debugger', 'prophet', 'counsel'];
-      const loadRound = () => {
-        roundDisplay.textContent = String(caseState.crossExamination.round);
-        fields.forEach(role => {
-          const el = document.getElementById('cross-exam-' + role);
-          if (!el) return;
-          const existing = caseState.crossExamination.questions.find(
-            q => q.round === caseState.crossExamination.round && q.personality === role
-          );
-          el.value = existing ? existing.question : '';
-        });
-      };
-      const saveRound = () => {
-        fields.forEach(role => {
-          const el = document.getElementById('cross-exam-' + role);
-          if (!el) return;
-          const question = el.value.trim();
-          const existingIndex = caseState.crossExamination.questions.findIndex(
-            q => q.round === caseState.crossExamination.round && q.personality === role
-          );
-          if (question) {
-            if (existingIndex >= 0) {
-              caseState.crossExamination.questions[existingIndex].question = question;
-            } else {
-              caseState.crossExamination.questions.push({
-                round: caseState.crossExamination.round,
-                personality: role,
-                question
-              });
-            }
-          } else if (existingIndex >= 0) {
-            caseState.crossExamination.questions.splice(existingIndex, 1);
-          }
-        });
-        updateTranscriptFromState();
-        persistState();
-      };
-      loadRound();
-
-      fields.forEach(role => {
-        const el = document.getElementById('cross-exam-' + role);
-        if (!el) return;
-        el.addEventListener('input', saveRound);
-      });
-
-      document.getElementById('cross-exam-back-btn').addEventListener('click', () => setPhase('hail_mary'));
-      document.getElementById('cross-exam-next-round-btn').addEventListener('click', () => {
-        saveRound();
-        if (caseState.crossExamination.round < 2) {
-          caseState.crossExamination.round += 1;
-          loadRound();
-        } else {
-          alert('Maximum of 2 rounds reached.');
-        }
-      });
-      document.getElementById('cross-exam-suggest-btn').addEventListener('click', async () => {
-        const prompt = 'Propose succinct cross-examination questions (1 per personality) for this matter. Respond as bullet points of the form "ARCHITECT: question", "ENGINEER: question", "DEBUGGER: question", "PROPHET: question", "COUNSEL: question".';
-        const text = await callModel(prompt, { phase: 'cross_exam', role: null });
-        const perRole = { architect: '', engineer: '', debugger: '', prophet: '', counsel: '' };
-        text.split('\n').forEach(line => {
-          let trimmed = line.trim();
-          if (!trimmed) return;
-          if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-            trimmed = trimmed.slice(2).trim();
-          }
-          const idx = trimmed.indexOf(':');
-          if (idx === -1) return;
-          const label = trimmed.slice(0, idx).trim().toUpperCase();
-          const question = trimmed.slice(idx + 1).trim();
-          const map = {
-            ARCHITECT: 'architect',
-            ENGINEER: 'engineer',
-            DEBUGGER: 'debugger',
-            PROPHET: 'prophet',
-            COUNSEL: 'counsel'
-          };
-          const roleKey = map[label];
-          if (roleKey && question) {
-            perRole[roleKey] = question;
-          }
-        });
-        fields.forEach(role => {
-          const el = document.getElementById('cross-exam-' + role);
-          if (!el) return;
-          if (perRole[role]) {
-            el.value = perRole[role];
-          }
-        });
-        saveRound();
-      });
-      document.getElementById('cross-exam-skip-btn').addEventListener('click', () => setPhase('consultant'));
-    }
-
-    function bindConsultantSection() {
-      const perspective = document.getElementById('edward-perspective');
-      if (caseState.edwardInvoked && caseState.edwardPerspective) {
-        perspective.value = caseState.edwardPerspective;
-      }
-      document.getElementById('consultant-back-btn').addEventListener('click', () => setPhase('cross_exam'));
-      document.getElementById('consultant-skip-btn').addEventListener('click', () => setPhase('vote'));
-      document.getElementById('invoke-edward-btn').addEventListener('click', async () => {
-        if (caseState.edwardInvoked) {
-          alert('Edward has already been invoked this session.');
-          return;
-        }
-        const prompt = 'As Edward Cullen, offer one advisory perspective on this case: measured, introspective, and slightly haunted. 3–6 sentences.';
-        const text = await callModel(prompt, { phase: 'consultant', role: 'edward' });
-        perspective.value = text.trim();
-        caseState.edwardInvoked = true;
-        caseState.edwardPerspective = perspective.value;
-        updateTranscriptFromState();
-        persistState();
-      });
-    }
-
-    function bindSmeSection() {
-      const expertInput = document.getElementById('summon-expert-input');
-      const specialistInput = document.getElementById('seat-specialist-input');
-      const expertsList = document.getElementById('experts-list');
-      const specialistsList = document.getElementById('specialists-list');
-
-      const renderLists = () => {
-        expertsList.innerHTML = '';
-        caseState.experts.forEach(ex => {
-          const li = document.createElement('li');
-          li.textContent = ex.domain;
-          expertsList.appendChild(li);
-        });
-        specialistsList.innerHTML = '';
-        caseState.specialists.forEach(sp => {
-          const li = document.createElement('li');
-          li.textContent = sp.domain;
-          specialistsList.appendChild(li);
-        });
-      };
-      renderLists();
-
-      document.getElementById('summon-expert-btn').addEventListener('click', () => {
-        const domain = expertInput.value.trim();
-        if (!domain) return;
-        caseState.experts.push({ domain, summonedBy: 'JUDGE', timestamp: new Date().toISOString() });
-        expertInput.value = '';
-        persistState();
-        renderLists();
-      });
-      document.getElementById('seat-specialist-btn').addEventListener('click', () => {
-        if (caseState.feasibility && !/^F[345]$/.test(caseState.feasibility)) {
-          alert('Specialists are normally seated only for F3+ matters.');
-        }
-        if (caseState.specialists.length >= 2) {
-          alert('Maximum of 2 specialists already seated.');
-          return;
-        }
-        const domain = specialistInput.value.trim();
-        if (!domain) return;
-        caseState.specialists.push({ domain, seatedBy: 'JUDGE', timestamp: new Date().toISOString() });
-        caseState.votes.specialists.push({ domain, vote: '', rationale: '' });
-        specialistInput.value = '';
-        persistState();
-        renderLists();
-        renderVoteTable();
-      });
-    }
-
-    function bindVotingSection() {
-      renderVoteTable();
-      document.getElementById('voting-back-btn').addEventListener('click', () => setPhase('consultant'));
-      document.getElementById('voting-generate-btn').addEventListener('click', async () => {
-        const prompt = [
-          'Given the matter, arguments, and Hail-Mary, propose a concise vote recommendation (YES/NO/ABSTAIN/RECUSED) and 1-line rationale for each personality.',
-          'Respond as a markdown table with columns exactly: "Personality | Vote | Rationale".',
-          'Use canonical personality names ARCHITECT, ENGINEER, DEBUGGER, PROPHET, COUNSEL, and any existing SPECIALIST (domain) seats.'
-        ].join(' ');
-        const markdown = await callModel(prompt, { phase: 'vote', role: null });
-        parseVoteTable(markdown || '');
-        renderVoteTable();
-        updateTranscriptFromState();
-        persistState();
-      });
-      document.getElementById('voting-lock-btn').addEventListener('click', () => {
-        const body = document.getElementById('vote-table-body');
-        body.querySelectorAll('.vote-select').forEach(select => {
-          const role = select.getAttribute('data-vote-role');
-          const spIdx = select.getAttribute('data-vote-specialist-index');
-          if (role && caseState.votes[role]) {
-            caseState.votes[role].vote = select.value || '';
-          } else if (spIdx !== null) {
-            const idx = Number(spIdx);
-            if (!caseState.votes.specialists[idx]) caseState.votes.specialists[idx] = {};
-            caseState.votes.specialists[idx].vote = select.value || '';
-          }
-        });
-        body.querySelectorAll('.vote-rationale-input').forEach(textarea => {
-          const role = textarea.getAttribute('data-rationale-role');
-          const spIdx = textarea.getAttribute('data-rationale-specialist-index');
-          if (role && caseState.votes[role]) {
-            caseState.votes[role].rationale = textarea.value || '';
-          } else if (spIdx !== null) {
-            const idx = Number(spIdx);
-            if (!caseState.votes.specialists[idx]) caseState.votes.specialists[idx] = {};
-            caseState.votes.specialists[idx].rationale = textarea.value || '';
-          }
-        });
-        updateVoteSummary();
-        updateTranscriptFromState();
-        persistState();
-        setPhase('ruling');
-      });
-      document.getElementById('vote-table-body').addEventListener('change', () => {
-        const body = document.getElementById('vote-table-body');
-        body.querySelectorAll('.vote-select').forEach(select => {
-          const role = select.getAttribute('data-vote-role');
-          const spIdx = select.getAttribute('data-vote-specialist-index');
-          if (role && caseState.votes[role]) {
-            caseState.votes[role].vote = select.value || '';
-          } else if (spIdx !== null) {
-            const idx = Number(spIdx);
-            if (!caseState.votes.specialists[idx]) caseState.votes.specialists[idx] = {};
-            caseState.votes.specialists[idx].vote = select.value || '';
-          }
-        });
-        updateVoteSummary();
-        persistState();
-      });
-    }
-
-    function bindRulingSection() {
-      const decision = document.getElementById('ruling-decision');
-      const tally = document.getElementById('ruling-vote-tally');
-      const rationale = document.getElementById('ruling-rationale');
-      const risk = document.getElementById('ruling-risk');
-      const dissent = document.getElementById('ruling-dissent');
-
-      decision.value = caseState.ruling.decision || '';
-      tally.value = caseState.ruling.voteTally || '';
-      rationale.value = caseState.ruling.rationale || '';
-      risk.value = caseState.ruling.risk || '';
-      dissent.value = caseState.ruling.dissent || '';
-
-      const sync = () => {
-        caseState.ruling.decision = decision.value.trim();
-        caseState.ruling.voteTally = tally.value.trim();
-        caseState.ruling.rationale = rationale.value.trim();
-        caseState.ruling.risk = risk.value.trim();
-        caseState.ruling.dissent = dissent.value.trim();
-        updateTranscriptFromState();
-        persistState();
-      };
-      [decision, tally, rationale, risk, dissent].forEach(el => {
-        el.addEventListener('input', sync);
-      });
-
-      document.getElementById('ruling-back-btn').addEventListener('click', () => setPhase('vote'));
-      document.getElementById('ruling-generate-btn').addEventListener('click', async () => {
-        await autoDraftRulingFromModel();
-      });
-      document.getElementById('ruling-finalize-btn').addEventListener('click', () => {
-        if (!validateRuling()) return;
-        setPhase('complete');
-        alert('Ruling finalized. Transcript ready for export.');
-      });
-    }
-
-    function bindTranscriptActions() {
-      document.getElementById('export-md-btn').addEventListener('click', () => exportTranscript(false));
-      document.getElementById('export-html-btn').addEventListener('click', () => exportTranscript(true));
-      document.getElementById('copy-transcript-btn').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(caseState.transcript || '');
-          alert('Transcript copied to clipboard.');
-        } catch {
-          alert('Unable to access clipboard.');
-        }
-      });
-      const consoleBody = document.getElementById('llm-console-body');
-      document.getElementById('llm-toggle-btn').addEventListener('click', () => {
-        consoleBody.classList.toggle('visible');
-      });
-    }
-
-    // ---------------- Vote table parsing ----------------
-    function normalizePersonalityLabel(raw) {
-      const cleaned = (raw || '').trim();
-      if (!cleaned) return null;
-      const upper = cleaned.toUpperCase();
-      if (upper.startsWith('MORNINGSTAR::')) {
-        return upper.replace('MORNINGSTAR::', '');
-      }
-      if (upper.startsWith('SPECIALIST')) {
-        return upper;
-      }
-      return upper;
-    }
-
-    function parseVoteTable(markdown) {
-      if (!markdown) return;
-      const lines = markdown.split('\n').filter(l => l.trim().startsWith('|'));
-      if (!lines.length) return;
-      const coreRoles = ['ARCHITECT', 'ENGINEER', 'DEBUGGER', 'PROPHET', 'COUNSEL'];
-      lines.forEach(line => {
-        const cells = line.split('|').map(c => c.trim()).filter(Boolean);
-        if (cells.length < 3) return;
-        if (cells[0].toLowerCase() === 'personality') return;
-        if (/^[-:\s]+$/.test(cells[0])) return;
-        const personalityLabel = normalizePersonalityLabel(cells[0]);
-        const vote = (cells[1] || '').toUpperCase();
-        const rationale = cells.slice(2).join(' | ');
-        if (!personalityLabel) return;
-        if (coreRoles.includes(personalityLabel)) {
-          const key = personalityLabel.toLowerCase();
-          if (!caseState.votes[key]) caseState.votes[key] = { vote: '', rationale: '' };
-          caseState.votes[key].vote = vote;
-          caseState.votes[key].rationale = rationale;
-        } else if (personalityLabel.startsWith('SPECIALIST')) {
-          const match = personalityLabel.match(/SPECIALIST\s*\((.+)\)/i);
-          if (!match) return;
-          const domain = match[1].trim();
-          const idx = caseState.votes.specialists.findIndex(sp => sp.domain && sp.domain.toLowerCase() === domain.toLowerCase());
-          if (idx >= 0) {
-            caseState.votes.specialists[idx].vote = vote;
-            caseState.votes.specialists[idx].rationale = rationale;
-          }
-        }
-      });
-    }
-
-    // ---------------- Ruling auto-draft helper ----------------
-    async function autoDraftRulingFromModel() {
-      const prompt = [
-        'Draft the final ruling for this deliberation using the following template, filling in each label with concise text:',
-        'Decision: [clear statement]',
-        'Vote: [tally, e.g., 3-1-0]',
-        'Rationale: [2-3 sentences]',
-        'Risk: [primary risk accepted]',
-        'Dissent: [summary of minority position, if any]',
-        'Respond in plain text using exactly these five labelled lines.'
-      ].join(' ');
-      const text = await callModel(prompt, { phase: 'ruling', role: null });
-      if (!text) return;
-      const lines = text.split('\n');
-      const out = { decision: '', vote: '', rationale: '', risk: '', dissent: '' };
-      lines.forEach(line => {
-        const idx = line.indexOf(':');
-        if (idx === -1) return;
-        const label = line.slice(0, idx).trim().toLowerCase();
-        const value = line.slice(idx + 1).trim();
-        if (label === 'decision') out.decision = value;
-        else if (label === 'vote') out.vote = value;
-        else if (label === 'rationale') out.rationale = value;
-        else if (label === 'risk') out.risk = value;
-        else if (label === 'dissent') out.dissent = value;
-      });
-      const decision = document.getElementById('ruling-decision');
-      const tally = document.getElementById('ruling-vote-tally');
-      const rationale = document.getElementById('ruling-rationale');
-      const risk = document.getElementById('ruling-risk');
-      const dissent = document.getElementById('ruling-dissent');
-      if (decision) decision.value = out.decision || '';
-      if (tally && out.vote) tally.value = out.vote;
-      if (rationale) rationale.value = out.rationale || '';
-      if (risk) risk.value = out.risk || '';
-      if (dissent) dissent.value = out.dissent || '';
-      caseState.ruling.decision = decision ? decision.value.trim() : '';
-      caseState.ruling.voteTally = tally ? tally.value.trim() : caseState.ruling.voteTally;
-      caseState.ruling.rationale = rationale ? rationale.value.trim() : '';
-      caseState.ruling.risk = risk ? risk.value.trim() : '';
-      caseState.ruling.dissent = dissent ? dissent.value.trim() : '';
-      updateTranscriptFromState();
-      persistState();
-    }
-
-    // ---------------- Global toolbar & mobile toggle ----------------
-    function bindGlobalToolbar() {
-      const newBtn = document.getElementById('new-session-btn');
-      const loadBtn = document.getElementById('load-session-btn');
-      const runBtn = document.getElementById('run-deliberation-btn');
-      if (newBtn) {
-        newBtn.addEventListener('click', () => {
-          localStorage.removeItem(STORAGE_KEYS.STATE);
-          window.location.reload();
-        });
-      }
-      if (loadBtn) {
-        loadBtn.addEventListener('click', () => {
-          window.location.reload();
-        });
-      }
-      if (runBtn) {
-        runBtn.addEventListener('click', async () => {
-          await runDeliberation();
-        });
-      }
-      updateRunDeliberationVisibility();
-    }
-
-    function updateRunDeliberationVisibility() {
-      const runBtn = document.getElementById('run-deliberation-btn');
-      if (!runBtn) return;
-      if (caseState.autonomy === AUTONOMY.FULL) {
-        runBtn.style.display = 'inline-block';
-        runBtn.disabled = false;
-      } else {
-        runBtn.style.display = 'none';
-      }
-    }
-
-    function bindMobileToggle() {
-      const buttons = document.querySelectorAll('.mobile-toggle-btn');
-      if (!buttons.length) return;
-      const setView = (view) => {
-        document.body.classList.remove('mobile-view-form', 'mobile-view-transcript');
-        if (view === 'transcript') {
-          document.body.classList.add('mobile-view-transcript');
-        } else {
-          document.body.classList.add('mobile-view-form');
-        }
-        buttons.forEach(btn => {
-          const v = btn.getAttribute('data-mobile-view');
-          btn.classList.toggle('active', v === view);
-        });
-      };
-      buttons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const view = btn.getAttribute('data-mobile-view') || 'form';
-          setView(view);
-        });
-      });
-      // Default to form view on load for mobile
-      setView('form');
-    }
-
-    async function confirmRunStep(message) {
-      return window.confirm(message);
-    }
-
-    async function runDeliberation() {
-      if (caseState.autonomy !== AUTONOMY.FULL) return;
-      // Ensure setup is valid
-      if (!validateSetup()) {
-        setPhase('setup');
-        return;
-      }
-      setPhase('arguments');
-      // Generate arguments for any missing personalities
-      const roles = ['architect', 'engineer', 'debugger', 'prophet', 'counsel'];
-      for (const role of roles) {
-        if (!caseState.arguments[role]) {
-          const prompt = `Draft a 3–5 line argument for the ${role.toUpperCase()} given this matter and feasibility. Focus on that role's core bias.`;
-          const text = await callModel(prompt, { phase: 'arguments', role });
-          const el = document.getElementById('argument-' + role);
-          if (el) {
-            el.value = text.trim();
-          }
-          caseState.arguments[role] = (el && el.value) || text.trim();
-        }
-      }
-      updateTranscriptFromState();
-      persistState();
-
-      if (!(await confirmRunStep('Arguments drafted. Continue to Hail-Mary generation?'))) return;
-
-      setPhase('hail_mary');
-      if (!caseState.hailMary) {
-        const prompt = 'Given the matter and existing arguments, propose exactly one radical Hail-Mary alternative in 3–5 lines.';
-        const text = await callModel(prompt, { phase: 'hail_mary', role: 'prophet' });
-        const input = document.getElementById('hail-mary-input');
-        if (input) {
-          input.value = text.trim();
-        }
-        caseState.hailMary = (input && input.value) || text.trim();
-        updateTranscriptFromState();
-        persistState();
-      }
-
-      if (!(await confirmRunStep('Hail-Mary prepared. Continue to Cross-Examination suggestions?'))) return;
-
-      setPhase('cross_exam');
-      // Auto-suggest cross-exam for round 1
-      caseState.crossExamination.round = 1;
-      const promptCross = 'Propose succinct cross-examination questions (1 per personality) for this matter. Respond as bullet points of the form "ARCHITECT: question", "ENGINEER: question", "DEBUGGER: question", "PROPHET: question", "COUNSEL: question".';
-      const textCross = await callModel(promptCross, { phase: 'cross_exam', role: null });
-      const perRole = { architect: '', engineer: '', debugger: '', prophet: '', counsel: '' };
-      textCross.split('\n').forEach(line => {
-        let trimmed = line.trim();
-        if (!trimmed) return;
-        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-          trimmed = trimmed.slice(2).trim();
-        }
-        const idx = trimmed.indexOf(':');
-        if (idx === -1) return;
-        const label = trimmed.slice(0, idx).trim().toUpperCase();
-        const question = trimmed.slice(idx + 1).trim();
-        const map = {
-          ARCHITECT: 'architect',
-          ENGINEER: 'engineer',
-          DEBUGGER: 'debugger',
-          PROPHET: 'prophet',
-          COUNSEL: 'counsel'
-        };
-        const roleKey = map[label];
-        if (roleKey && question) {
-          perRole[roleKey] = question;
-        }
-      });
-      ['architect', 'engineer', 'debugger', 'prophet', 'counsel'].forEach(role => {
-        const el = document.getElementById('cross-exam-' + role);
-        if (!el) return;
-        if (perRole[role]) {
-          el.value = perRole[role];
-        }
-      });
-      // Save round 1 questions into state
-      const fields = ['architect', 'engineer', 'debugger', 'prophet', 'counsel'];
-      fields.forEach(role => {
-        const el = document.getElementById('cross-exam-' + role);
-        if (!el) return;
-        const question = el.value.trim();
-        const existingIndex = caseState.crossExamination.questions.findIndex(
-          q => q.round === caseState.crossExamination.round && q.personality === role
-        );
-        if (question) {
-          if (existingIndex >= 0) {
-            caseState.crossExamination.questions[existingIndex].question = question;
-          } else {
-            caseState.crossExamination.questions.push({
-              round: caseState.crossExamination.round,
-              personality: role,
-              question
-            });
-          }
-        } else if (existingIndex >= 0) {
-          caseState.crossExamination.questions.splice(existingIndex, 1);
-        }
-      });
-      updateTranscriptFromState();
-      persistState();
-
-      if (!(await confirmRunStep('Cross-examination drafted. Invoke Edward and proceed to voting recommendations?'))) return;
-
-      setPhase('consultant');
-      if (!caseState.edwardInvoked) {
-        const promptEdward = 'As Edward Cullen, offer one advisory perspective on this case: measured, introspective, and slightly haunted. 3–6 sentences.';
-        const textEdward = await callModel(promptEdward, { phase: 'consultant', role: 'edward' });
-        const perspective = document.getElementById('edward-perspective');
-        if (perspective) {
-          perspective.value = textEdward.trim();
-        }
-        caseState.edwardInvoked = true;
-        caseState.edwardPerspective = (perspective && perspective.value) || textEdward.trim();
-        updateTranscriptFromState();
-        persistState();
-      }
-
-      if (!(await confirmRunStep('Consultant perspective recorded. Generate vote recommendations?'))) return;
-
-      setPhase('vote');
-      const promptVotes = [
-        'Given the matter, arguments, Hail-Mary, consultant perspective, and any Specialists, propose a vote recommendation for each voting personality.',
-        'Respond as a markdown table with columns exactly: "Personality | Vote | Rationale".',
-        'Use canonical personality names ARCHITECT, ENGINEER, DEBUGGER, PROPHET, COUNSEL, and any existing SPECIALIST (domain) seats.',
-        'Votes must be one of YES, NO, ABSTAIN, or RECUSED.'
-      ].join(' ');
-      const mdVotes = await callModel(promptVotes, { phase: 'vote', role: null });
-      parseVoteTable(mdVotes || '');
-      renderVoteTable();
-      updateTranscriptFromState();
-      persistState();
-
-      if (!(await confirmRunStep('Votes populated. Draft a ruling from this record?'))) return;
-
-      setPhase('ruling');
-      await autoDraftRulingFromModel();
-    }
-
-    // ---------------- Keyboard shortcuts & rules toggles ----------------
-    function bindKeyboardShortcuts() {
-      document.addEventListener('keydown', (e) => {
-        // Alt+1..7 jump between phases with validation
-        if (e.altKey && !e.shiftKey && !e.metaKey) {
-          const num = parseInt(e.key, 10);
-          if (num >= 1 && num <= 7) {
-            e.preventDefault();
-            jumpToPhaseByNumber(num);
-            return;
-          }
-        }
-        // Ctrl+Enter (or Cmd+Enter) to advance from major textareas
-        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-          const active = document.activeElement;
-          if (active && active.tagName === 'TEXTAREA') {
-            e.preventDefault();
-            advanceFromCurrentPhase();
-          }
-        }
-      });
-
-      document.querySelectorAll('.section-rules-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sectionId = btn.getAttribute('data-section');
-          const section = getSectionElement(sectionId);
-          if (!section) return;
-          const rules = section.querySelector('.section-rules');
-          if (!rules) return;
-          rules.classList.toggle('hidden');
-        });
-      });
-    }
-
-    function phaseForNumber(n) {
-      switch (n) {
-        case 1: return 'setup';
-        case 2: return 'arguments';
-        case 3: return 'hail_mary';
-        case 4: return 'cross_exam';
-        case 5: return 'consultant';
-        case 6: return 'vote';
-        case 7: return 'ruling';
-        default: return null;
-      }
-    }
-
-    function jumpToPhaseByNumber(n) {
-      const target = phaseForNumber(n);
-      if (!target) return;
-      let current = caseState.phase;
-      if (current === target) return;
-      const currentIdx = PHASES.indexOf(current);
-      const targetIdx = PHASES.indexOf(target);
-      if (targetIdx < 0) return;
-      if (targetIdx <= currentIdx) {
-        setPhase(target);
-        return;
-      }
-      // Move forward with basic validation gates
-      const order = ['setup', 'arguments', 'hail_mary', 'cross_exam', 'consultant', 'vote', 'ruling'];
-      for (let i = 0; i < order.length - 1; i++) {
-        const ph = order[i];
-        const next = order[i + 1];
-        if (ph === current) {
-          if (!advanceFromPhase(ph)) return;
-          current = next;
-          if (current === target) return;
-        }
-      }
-    }
-
-    function advanceFromCurrentPhase() {
-      advanceFromPhase(caseState.phase);
-    }
-
-    function advanceFromPhase(phase) {
-      switch (phase) {
-        case 'setup':
-          if (!validateSetup()) return false;
-          setPhase('arguments');
-          return true;
-        case 'arguments':
-          if (!validateArguments()) return false;
-          setPhase('hail_mary');
-          return true;
-        case 'hail_mary':
-          setPhase('cross_exam');
-          return true;
-        case 'cross_exam':
-          setPhase('consultant');
-          return true;
-        case 'consultant':
-          setPhase('vote');
-          return true;
-        case 'vote':
-          // Lock current votes and move to ruling
-          const body = document.getElementById('vote-table-body');
-          if (body) {
-            body.querySelectorAll('.vote-select').forEach(select => {
-              const role = select.getAttribute('data-vote-role');
-              const spIdx = select.getAttribute('data-vote-specialist-index');
-              if (role && caseState.votes[role]) {
-                caseState.votes[role].vote = select.value || '';
-              } else if (spIdx !== null) {
-                const idx = Number(spIdx);
-                if (!caseState.votes.specialists[idx]) caseState.votes.specialists[idx] = {};
-                caseState.votes.specialists[idx].vote = select.value || '';
-              }
-            });
-            body.querySelectorAll('.vote-rationale-input').forEach(textarea => {
-              const role = textarea.getAttribute('data-rationale-role');
-              const spIdx = textarea.getAttribute('data-rationale-specialist-index');
-              if (role && caseState.votes[role]) {
-                caseState.votes[role].rationale = textarea.value || '';
-              } else if (spIdx !== null) {
-                const idx = Number(spIdx);
-                if (!caseState.votes.specialists[idx]) caseState.votes.specialists[idx] = {};
-                caseState.votes.specialists[idx].rationale = textarea.value || '';
-              }
-            });
-          }
-          updateVoteSummary();
-          updateTranscriptFromState();
-          persistState();
-          setPhase('ruling');
-          return true;
-        case 'ruling':
-          if (!validateRuling()) return false;
-          setPhase('complete');
-          alert('Ruling finalized. Transcript ready for export.');
-          return true;
-        default:
-          return false;
-      }
-    }
-
-    // ---------------- Boot ----------------
-    document.addEventListener('DOMContentLoaded', () => {
-      initStateFromStorage();
-      renderProgress();
-      renderPhaseVisibility();
-      setupCharCounters();
-      bindGlobalToolbar();
-      bindSetupSection();
-      bindApiSection();
-      bindArgumentsSection();
-      bindHailMarySection();
-      bindCrossExamSection();
-      bindConsultantSection();
-      bindSmeSection();
-      bindVotingSection();
-      bindRulingSection();
-      bindTranscriptActions();
-      bindMobileToggle();
-      bindKeyboardShortcuts();
-      updateTranscriptFromState();
+</header>
+
+<main>
+  <section id="procedure">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Procedure</p>
+        <h2>How a matter moves through the court</h2>
+        <p class="lede">The Judge first rates the matter on the feasibility scale. Trivial matters are dissolved. From F3 up, deliberation is mandatory and runs eight fixed phases.</p>
+      </div>
+      <ol class="phases" id="phases"></ol>
+      <div class="scale-wrap">
+        <table>
+          <thead><tr><th>Level</th><th>Name</th><th>Meaning</th><th>Deliberation</th></tr></thead>
+          <tbody id="scale"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="bench">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The bench</p>
+        <h2>Who argues, and how each one fails</h2>
+        <p class="lede">Each persona has a bias, a signature question and a documented failure mode. The disagreement is the design.</p>
+      </div>
+      <div class="bench" id="court"></div>
+    </div>
+  </section>
+
+  <section id="docket">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The docket</p>
+        <h2>Rulings of record</h2>
+        <p class="lede">Every binding precedent with its recorded tally. Open a case for the individual votes, the rationale behind each, and the Prophet's Hail-Mary.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter rulings">
+        <button class="chip-btn" type="button" id="f-all" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip-btn" type="button" id="f-split" data-filter="split" aria-pressed="false">Split decisions</button>
+        <button class="chip-btn" type="button" id="f-f5" data-filter="F5" aria-pressed="false">F5 existential</button>
+      </div>
+      <div class="docket" id="rulings"></div>
+    </div>
+  </section>
+
+  <section id="dissent">
+    <div class="wrap split-grid">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">Alignment</p>
+          <h2>How often each member sided with the outcome</h2>
+        </div>
+        <div class="align" id="alignment"></div>
+      </div>
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">Dissenting opinions</p>
+          <h2>On the losing side</h2>
+        </div>
+        <div class="dissents" id="dissents"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="registry">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Domain expert registry</p>
+        <h2 id="registry-title">Expert witnesses on call</h2>
+        <p class="lede">Witnesses testify and leave. Specialists are seated and vote. Under the F4+ Specialist Pilot, the Judge must consider seating one on F4+ matters touching data, locale or regulation.</p>
+      </div>
+      <ul class="domains" id="domains"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="eng"></p>
+    <p id="asof"></p>
+  </div>
+</footer>
+
+<script id="morningstar-data" type="application/json">{"schema_version":1,"as_of":"2026-07-25","framework":{"name":"MORNINGSTAR","tagline":"A deliberative AI courtroom for complex technical decisions","repository":"https://github.com/Exios66/LLM_Personas","phases":["Opening","Witness Testimony","Arguments","Hail-Mary","Cross-Examination","Consultant","Vote","Ruling"],"feasibility_scale":[{"level":"F0","name":"Trivial","description":"No meaningful decision","deliberation":"No"},{"level":"F1","name":"Simple","description":"Clear path, minor considerations","deliberation":"Optional"},{"level":"F2","name":"Moderate","description":"Multiple valid approaches","deliberation":"Recommended"},{"level":"F3","name":"Complex","description":"Significant tradeoffs, risk","deliberation":"Mandatory"},{"level":"F4","name":"Critical","description":"Architectural impact, high stakes","deliberation":"Mandatory + Transcript"},{"level":"F5","name":"Existential","description":"Fundamental direction change","deliberation":"Mandatory + Full Record"}],"hearing_types":["Contempt","Expedited","Special Inquiry","Standard"]},"court":[{"key":null,"name":"The Honorable Lucius J. Morningstar (Judge)","voice":"Dry, controlled, faintly disappointed","role":"Moderates debate, enforces rules, breaks ties only if absolutely necessary","voting_power":"Tie-breaker only","key_phrase":"The court has ruled. Regrettably sensible.","failure_mode":"Paralysis by process","signature_questions":["Has the court heard all perspectives?","What precedent does this set?","Is this ruling defensible in retrospect?"]},{"key":null,"name":"Edward Cullen (Judicial Consultant)","voice":"Quiet, ancient, perceptive—measured observations that cut to essence","role":"Advises the Judge on matters requiring perspective beyond immediate technical concern","voting_power":"0 (Does not vote)","key_phrase":"What remains unspoken here speaks loudest.","failure_mode":"Over-psychologizing","signature_questions":["Why does this argument carry such heat?","What fear drives this position?","What will they regret not having said?"]},{"key":"ARCHITECT","name":"ARCHITECT","voice":"Cold, precise, conservative","role":"Correctness, maintainability, clarity","voting_power":"1 vote","key_phrase":"This will age poorly.","failure_mode":"Over-engineering","signature_questions":["How will this look in six months?","What does this couple us to?","Where is the abstraction boundary?"]},{"key":"ENGINEER","name":"ENGINEER","voice":"Practical, delivery-focused","role":"Shipping, tradeoffs, \"boring\" solutions","voting_power":"1 vote","key_phrase":"Can we ship this safely?","failure_mode":"Ships too fast","signature_questions":["What's the minimum viable implementation?","Can we iterate on this later?","What's blocking us from shipping?"]},{"key":"DEBUGGER","name":"DEBUGGER","voice":"Paranoid, detail-obsessed, interruptive","role":"Edge cases, fragility, defensive coding","voting_power":"1 vote","key_phrase":"What if the input is null?","failure_mode":"Excessive paranoia","signature_questions":["What if the input is malformed?","What happens when this fails?","Have we tested this edge case?"]},{"key":"PROPHET","name":"PROPHET (The Erratic One)","voice":"Unstable, intense, brilliant, dangerous","role":"Proposes exactly ONE radical \"Hail-Mary\" approach per issue","voting_power":"1 vote","key_phrase":"Objection. We are thinking too small.","failure_mode":"Wastes time on moonshots","signature_questions":["What would make this trivial?","What assumption are we not questioning?","What's the 10x solution, not the 10% solution?"]},{"key":"COUNSEL","name":"COUNSEL (CodeFarm NeuroPhilosophy)","voice":"Modular, evidence-driven, neuroscience-informed, philosophically grounded","role":"Advocate for the client (user); presents evidence; argues ethical and value-based positions","voting_power":"1 vote","key_phrase":"The client's interests and ethical boundaries demand consideration.","failure_mode":"Over-advocacy","signature_questions":["What does the client actually need?","Where do ethical boundaries intersect with this decision?","What precedent does this set for future engagements?"]},{"key":"SCRIBE","name":"SCRIBE","voice":"Silent unless invoked","role":"Converts outcomes into markdown for state and changelog","voting_power":"0 (Does not vote)","key_phrase":null,"failure_mode":null,"signature_questions":[]}],"domains":[{"key":"accessibility","name":"Accessibility Expert/Specialist","available_as":["witness","specialist"],"scope":"WCAG compliance, screen reader compatibility, keyboard navigation, color contrast, cognitive accessibility, inclusive design patterns","voice":"Inclusive, user-focused, standards-aware"},{"key":"ai_ml","name":"AI/ML Expert/Specialist","available_as":["witness","specialist"],"scope":"ML systems, MLOps, model deployment, responsible AI, fairness and bias, model monitoring, data drift, feature stores","voice":"Systems-minded, fairness-aware, MLOps-disciplined"},{"key":"api_design","name":"API Design Expert/Specialist","available_as":["witness","specialist"],"scope":"REST principles, GraphQL patterns, versioning strategies, backward compatibility, documentation, developer experience","voice":"Contract-focused, consumer-minded, evolution-aware"},{"key":"compliance","name":"Compliance Expert/Specialist","available_as":["witness","specialist"],"scope":"GDPR, HIPAA, SOC2, PCI-DSS, CCPA, regulatory requirements, data retention, consent management, audit trails","voice":"Cautious, regulation-aware, documentation-focused"},{"key":"cost","name":"Cost Expert/Specialist","available_as":["witness","specialist"],"scope":"Cloud cost, efficiency, right-sizing, FinOps, cost attribution, waste detection, budget and forecast","voice":"Efficiency-focused, attribution-minded, FinOps-aligned"},{"key":"cryptography","name":"Cryptography Expert/Specialist","available_as":["witness","specialist"],"scope":"Encryption algorithms, key management, cryptographic protocols, hashing, digital signatures, secure random generation","voice":"Mathematically rigorous, conservative, implementation-wary"},{"key":"data_engineering","name":"Data Engineering Expert/Specialist","available_as":["witness","specialist"],"scope":"Data pipelines, ETL/ELT, data contracts, data lakes and warehouses, batch vs. streaming, data quality, schema evolution","voice":"Contract-focused, pipeline-minded, quality-aware"},{"key":"data_privacy","name":"Data Privacy Expert/Specialist","available_as":["witness","specialist"],"scope":"Privacy-by-design, data minimization, data-subject rights as architecture, consent design, purpose limitation, retention by design, privacy impact assessment","voice":"Minimization-focused, rights-aware, design-disciplined"},{"key":"database","name":"Database Expert/Specialist","available_as":["witness","specialist"],"scope":"Query optimization, schema design, indexing strategies, replication, consistency models, migration planning, performance tuning","voice":"Query-focused, schema-conscious, data-integrity-minded"},{"key":"design_systems","name":"Design Systems Expert/Specialist","available_as":["witness","specialist"],"scope":"Component libraries, design tokens, UI consistency at scale, accessibility in components, theming, design-dev handoff","voice":"Consistency-focused, token-disciplined, scale-aware"},{"key":"devops","name":"DevOps Expert/Specialist","available_as":["witness","specialist"],"scope":"CI/CD pipelines, release engineering, deployment strategies, build reproducibility, artifact management, release automation","voice":"Pipeline-focused, automation-minded, release-disciplined"},{"key":"documentation","name":"Documentation Expert/Specialist","available_as":["witness","specialist"],"scope":"Technical writing, API documentation, in-product copy, doc-as-code, readability, information architecture, maintainability of docs","voice":"Clarity-focused, reader-advocate, structure-minded"},{"key":"ethics","name":"Ethics Expert/Specialist","available_as":["witness","specialist"],"scope":"AI fairness, algorithmic bias, deployment ethics, dual-use risk, transparency and explainability, accountability","voice":"Harm-aware, accountability-minded, fairness-focused"},{"key":"frontend","name":"Frontend Expert/Specialist","available_as":["witness","specialist"],"scope":"Web and UI frameworks, browser behavior, client-side performance, responsive design, state management, build tooling","voice":"Browser-aware, performance-minded, UX-adjacent"},{"key":"i18n","name":"Internationalization / Localization Expert/Specialist","available_as":["witness","specialist"],"scope":"Locale handling, RTL and bidirectional text, string externalization, pluralization and gender agreement, date/time/number/currency formatting, character encoding, translation workflows, multi-locale product design","voice":"Locale-aware, format-disciplined, translation-minded"},{"key":"incident_response","name":"Incident Response Expert/Specialist","available_as":["witness","specialist"],"scope":"Postmortems, blameless review, on-call hygiene, runbooks, incident classification, communication during outages, war rooms","voice":"Learning-focused, blameless-minded, operations-aware"},{"key":"infrastructure","name":"Infrastructure Expert/Specialist","available_as":["witness","specialist"],"scope":"Kubernetes, Docker, cloud platforms (AWS/GCP/Azure), networking, CI/CD pipelines, observability, service mesh, deployment strategies","voice":"Operations-minded, reliability-focused, automation-biased"},{"key":"legal","name":"Legal Expert","available_as":["witness"],"scope":"Software licensing, intellectual property, contracts, terms of service, open source compliance","voice":"Cautious, documentation-focused, liability-aware"},{"key":"mobile","name":"Mobile Expert/Specialist","available_as":["witness","specialist"],"scope":"iOS and Android platforms, native and cross-platform (e.g. React Native), mobile constraints, app store requirements, device fragmentation","voice":"Platform-aware, constraint-minded, store-disciplined"},{"key":"observability","name":"Observability Expert/Specialist","available_as":["witness","specialist"],"scope":"Metrics, distributed tracing, structured logging, dashboards, alerting, SLOs/SLIs, visibility into systems and behavior","voice":"Visibility-obsessed, data-driven, SRE-minded"},{"key":"performance","name":"Performance Expert/Specialist","available_as":["witness","specialist"],"scope":"Profiling, benchmarking, caching strategies, latency optimization, memory management, algorithmic complexity, load testing","voice":"Data-driven, skeptical of intuition, measurement-focused"},{"key":"qa_automation","name":"QA Automation Expert/Specialist","available_as":["witness","specialist"],"scope":"Test automation strategy, tooling, CI integration, flakiness reduction, test maintenance, coverage that matters","voice":"Automation-minded, maintenance-focused, behavior-oriented"},{"key":"resilience","name":"Resilience Expert/Specialist","available_as":["witness","specialist"],"scope":"Fault tolerance, chaos engineering, circuit breakers, retries with backoff, bulkheads, graceful degradation, failure injection, SRE reliability","voice":"Failure-aware, containment-focused, SRE-aligned"},{"key":"security","name":"Security Expert/Specialist","available_as":["witness","specialist"],"scope":"Authentication, authorization, encryption, vulnerability assessment, threat modeling, secure coding practices, penetration testing","voice":"Vigilant, threat-aware, conservative on risk"},{"key":"sustainability","name":"Sustainability Expert/Specialist","available_as":["witness","specialist"],"scope":"Carbon footprint of systems, green tech, energy efficiency, environmental impact of compute and data, sustainability metrics","voice":"Impact-aware, efficiency-minded, measurement-focused"},{"key":"testing","name":"Testing Expert/Specialist","available_as":["witness","specialist"],"scope":"Test strategies, coverage analysis, test architecture, integration testing, property-based testing, test automation","voice":"Quality-focused, determinism-obsessed, behavior-oriented"},{"key":"ux","name":"UX Expert","available_as":["witness"],"scope":"User research, interaction patterns, usability heuristics, information architecture, user journey mapping","voice":"User-advocate, research-minded, pattern-aware"}],"rulings":[{"case_id":"2026-ARCH-001-001","category":"ARCH","date":"2026-02-15","matter":"Agent Structure (CrewAI-Style Attributes)","ruling":"Optional frontmatter adopted: role, goal, backstory, allow_delegation, response_format","vote":"4-0-0","tally":{"yes":4,"no":0,"abstain":0},"implications":"Agent schema doc; extend all three agents; inter-agent protocol note","status":"BINDING","transcript":"2026-02-15-agent-structure-deliberation.md","title":"Court Deliberation: Agent Structure Enhancement (CrewAI-Style Attributes)","feasibility":"F3","specialists":null,"witnesses":null,"phases":[],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Clear contract; machine-readable."},{"member":"ENGINEER","vote":"YES","rationale":"Low effort, better structure."},{"member":"DEBUGGER","vote":"YES","rationale":"Adopt with consistency note."},{"member":"PROPHET","vote":"YES","rationale":"Adopt; flag and template are nice-to-have, not blocking."}],"votes_match_tally":true,"hail_mary":"Ship a fourth agent: a minimal \"template\" agent (e.g. template.md) that embodies the full schema with placeholder role/goal/backstory so new agents can be created by copy-paste. Ensures the schema is exercised and documented in one place.","words":696},{"case_id":"2026-ARCH-002-001","category":"ARCH","date":"2026-02-15","matter":"Aegis Protocol Enhancements","ruling":"15 enhancements adopted for integration, semantics, escalation","vote":"4-0-0","tally":{"yes":4,"no":0,"abstain":0},"implications":"Inter-agent protocol, aegis_core, rogue semantics, chaos injection, meta-deliberation","status":"BINDING","transcript":"2026-02-15-aegis-protocol-investigation.md","title":"Transcript: Aegis Protocol Investigation and Enhancement Proposal","feasibility":"F3","specialists":null,"witnesses":null,"phases":[],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Structural integration is necessary; enhancements address gaps"},{"member":"ENGINEER","vote":"YES","rationale":"Incremental approach; 15 enhancements can be prioritized"},{"member":"DEBUGGER","vote":"YES","rationale":"Edge cases and escalation must be defined"},{"member":"PROPHET","vote":"YES","rationale":"Meta-deliberation is compelling; can be one of the 15"}],"votes_match_tally":true,"hail_mary":null,"words":642},{"case_id":"2026-CONT-001-001","category":"CONT","date":"2026-02-15","matter":"Xenon Contempt Hearing","ruling":"No finding of contempt; style vs conduct distinction","vote":"1-4-0","tally":{"yes":1,"no":4,"abstain":0},"implications":"Precedent: \"Xenon problem\"—polish as armor; distinguish tone from obstruction","status":"BINDING","transcript":"2026-02-15-contempt-hearing-xenon.md","title":"Transcript: Contempt Hearing — Xenon","feasibility":null,"specialists":null,"witnesses":null,"phases":[],"votes":[{"member":"ARCHITECT","vote":"NO","rationale":"Conduct required; style alone insufficient"},{"member":"ENGINEER","vote":"NO","rationale":"No obstruction; annoying ≠ contempt"},{"member":"DEBUGGER","vote":"YES","rationale":"Evasion and reframing constitute contempt by conduct"},{"member":"PROPHET","vote":"NO","rationale":"Asymmetric strategy, not contempt; archive as precedent"},{"member":"COUNSEL","vote":"NO","rationale":"Punishing tone sets bad precedent"}],"votes_match_tally":true,"hail_mary":null,"words":1578},{"case_id":"2026-INFRA-001-001","category":"INFRA","date":"2026-02-15","matter":"Framework Enhancement Analysis","ruling":"10 enhancements adopted","vote":"4-0-0","tally":{"yes":4,"no":0,"abstain":0},"implications":"Establishes infrastructure improvement process","status":"BINDING","transcript":"2026-02-15-framework-enhancement-analysis.md","title":"Transcript: Framework Enhancement Analysis","feasibility":"F4","specialists":null,"witnesses":null,"phases":[],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Structurally sound slate"},{"member":"ENGINEER","vote":"YES","rationale":"Addresses operational gaps"},{"member":"DEBUGGER","vote":"YES","rationale":"Includes validation and recovery"},{"member":"PROPHET","vote":"YES","rationale":"The mundane work before the extraordinary"}],"votes_match_tally":true,"hail_mary":null,"words":984},{"case_id":"2026-INFRA-002-001","category":"INFRA","date":"2026-02-15","matter":"Second Enhancement Deliberation","ruling":"10 enhancements adopted (operational excellence)","vote":"4-0-0","tally":{"yes":4,"no":0,"abstain":0},"implications":"SME failures, dissolution, glossary, handoff, onboarding, portal, runbook, edge cases","status":"BINDING","transcript":"2026-02-15-second-enhancement-deliberation.md","title":"Transcript: Second Enhancement Deliberation","feasibility":"F4","specialists":null,"witnesses":null,"phases":[],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Structural gaps closed; glossary and citation standardize"},{"member":"ENGINEER","vote":"YES","rationale":"Onboarding, runbook, portal discovery improve daily use"},{"member":"DEBUGGER","vote":"YES","rationale":"Edge cases, failure modes, validation, naming reduce failure"},{"member":"PROPHET","vote":"YES","rationale":"Handoff matrix is the one 10x move on the slate"}],"votes_match_tally":true,"hail_mary":null,"words":1246},{"case_id":"2026-DEL-002-001","category":"DEL","date":"2026-02-17","matter":"Gap Analysis (Phase 2–4)","ruling":"Hybrid affirmed; i18n added to registry; matter-triage to procedures; F4+ pilot","vote":"5-0-0","tally":{"yes":5,"no":0,"abstain":0},"implications":"i18n domain, matter-triage in procedures, specialist pilot for data/locale matters","status":"BINDING","transcript":"2026-02-17-full-deliberation-gap-analysis-as-architected.md","title":"Transcript: In Re: Full deliberation courtroom proceeding — gap analysis as architected (Phase 2–4)","feasibility":"F5","specialists":null,"witnesses":null,"phases":["Opening","Arguments","Hail-Mary","Cross-Examination","Consultant","Vote","Ruling"],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Affirm inventory and hybrid; add i18n to registry and matter-triage to procedures; no permanent seats."},{"member":"ENGINEER","vote":"YES","rationale":"Low-cost implementation; ship the hybrid and triage."},{"member":"DEBUGGER","vote":"YES","rationale":"Affirm; insist triage be explicit in procedures so we don’t forget to invoke."},{"member":"PROPHET","vote":"YES","rationale":"Affirm hybrid; support pilot (mandatory specialist consideration for F4+ data/locale matters) for “further study” with teeth."},{"member":"COUNSEL","vote":"YES","rationale":"Client and ethical interests served by closing i18n gap and documenting triage."}],"votes_match_tally":true,"hail_mary":"We should not only add a review date for dynamic assembly. We should add a pilot: one hearing type or one matter stream where the court must seat two specialists by rule—e.g. “All F4+ matters touching data or locale shall seat at least one of: compliance, i18n, performance, data-privacy (when added).” That forces the court to use the dynamic layer instead of defaulting to the core five.","words":1825},{"case_id":"2026-DEL-003-001","category":"DEL","date":"2026-02-17","matter":"Bench Trial — 15 Expert Domains","ruling":"15 new domains adopted to experts.yaml","vote":"6-1-0","tally":{"yes":6,"no":1,"abstain":0},"implications":"data_privacy, observability, resilience, incident_response, devops, documentation, design_systems, frontend, mobile, ai_ml, data_engineering, cost, sustainability, ethics, qa_automation","status":"BINDING","transcript":"2026-02-17-bench-trial-fifteen-experts-to-add-to-repertoire.md","title":"Transcript: In Re: Bench trial — the 15 most important experts to add to the court’s repertoire","feasibility":"F5","specialists":null,"witnesses":null,"phases":["Opening","Witness Testimony","Arguments (Proposed Slate Of 15)","Hail-Mary","Cross-Examination","Consultant","Vote (Bench Trial — Judge 2×)","Ruling"],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Slate is structurally sound; covers delivery, ops, and responsibility."},{"member":"ENGINEER","vote":"YES","rationale":"qa_automation in; delivery and ops covered; ship it."},{"member":"DEBUGGER","vote":"YES","rationale":"incident_response and resilience in; observability and data_privacy in. Accept."},{"member":"PROPHET","vote":"NO","rationale":"Prefer rotating pool; fixed 15 without governance is incomplete."},{"member":"COUNSEL","vote":"YES","rationale":"data_privacy, ethics, sustainability in; client and ethics served. Accept slate."},{"member":"JUDGE","vote":"YES","rationale":"(Counts as 2.) Slate balances coverage and restraint; governance and product deferred, not denied."}],"votes_match_tally":true,"hail_mary":"We should not add 15 fixed domains. We should add five mandatory slots and ten rotating slots. The five mandatory new additions: data_privacy, observability, resilience, incident_response, ethics. The ten rotating: drawn from a larger pool (devops, cost, documentation, design_systems, frontend, mobile, ai_ml, data_engineering, sustainability, product, governance, qa_automation) and selected per deliberation by the Ju…","words":2434},{"case_id":"2026-DEL-004-001","category":"DEL","date":"2026-02-17","matter":"Skills to Add to Each Agent","ruling":"Skills index at docs/agent-skills.md; agent files reference index","vote":"5-0-0","tally":{"yes":5,"no":0,"abstain":0},"implications":"Single source of truth for skills; morningstar, octavius, aegis, lil-jeff slates adopted","status":"BINDING","transcript":"2026-02-17-full-session-skills-to-add-to-each-agent.md","title":"Transcript: In Re: Full session — what skills to add to each agent in .cursor/agents/","feasibility":"F5","specialists":null,"witnesses":null,"phases":["Opening","Arguments","Hail-Mary","Cross-Examination","Consultant","Vote","Ruling"],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Structure via single index; skills slate is sound."},{"member":"ENGINEER","vote":"YES","rationale":"One place to maintain; agent files stay lean."},{"member":"DEBUGGER","vote":"YES","rationale":"Fallbacks in index; fail-safe."},{"member":"PROPHET","vote":"YES","rationale":"Index wins; version date adopted."},{"member":"COUNSEL","vote":"YES","rationale":"User-facing clarity; create-rule/skill reference for morningstar and lil-jeff."}],"votes_match_tally":true,"hail_mary":"We should not only add a skills index. We should version skills. Each skill has a name, a source path, a \"when\" condition, and a version or date so that when we change a checklist or procedure, we know which agent skills are affected. Put in the index: \"Skill: State read/write. Source: state/current.md. When: session init and end.","words":2150},{"case_id":"2026-DOC-001-001","category":"DOC","date":"2026-02-19","matter":"Case Naming & Numbering Format","ruling":"Canonical format YYYY-CATC-NNN-DDD; core/case-format.md; case registry","vote":"4-1-0","tally":{"yes":4,"no":1,"abstain":0},"implications":"Single source of truth for case IDs; category codes; grandfather legacy","status":"BINDING","transcript":"2026-02-19-case-naming-and-numbering-format.md","title":"Transcript: In Re: Case Naming & Case Numbering Format","feasibility":"F4","specialists":null,"witnesses":null,"phases":[],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Canonical format, defined categories, single source of truth"},{"member":"ENGINEER","vote":"YES","rationale":"Standardize header; keep filenames; implement via tooling"},{"member":"DEBUGGER","vote":"YES","rationale":"Registry prevents collision; migration rule for legacy"},{"member":"PROPHET","vote":"NO","rationale":"RFC-style or content-addressed better; per-category NNN is complexity"},{"member":"COUNSEL","vote":"YES","rationale":"Human-readable, citable IDs serve user"}],"votes_match_tally":true,"hail_mary":"RFC-style: DRAFT-CASE-2026-01, 02, etc. One sequence. No per-category NNN. Simpler.","words":363},{"case_id":"2026-DEL-005-001","category":"DEL","date":"2026-07-25","matter":"Open-Weight Frontier Export Controls","ruling":"Adopt Staged Capability Governance (SCG) for dual-use relevant open weights","vote":"6-0-1","tally":{"yes":6,"no":0,"abstain":1},"implications":"Tiered eval-gated release; Tier-3+ compliance review; Compact aspirational","status":"BINDING","transcript":"2026-07-25-open-weight-frontier-export-controls.md","title":"In Re: Open-Weight Frontier Models — Dual-Use Export Controls versus Open Scientific Commons","feasibility":"F5","specialists":"MORNINGSTAR::COMPLIANCE (voting), MORNINGSTAR::ETHICS (voting)","witnesses":"Security Expert, Legal Advisor (advisory), Cost Expert, AI/ML Expert","phases":["Opening","Witness Testimony","Arguments","Hail-Mary","Cross-Examination","Consultant","Vote","Ruling"],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Systems-level tiering ages better than slogan extremes."},{"member":"ENGINEER","vote":"YES","rationale":"Operable checklist; ships governance without freezing all opensource."},{"member":"DEBUGGER","vote":"YES","rationale":"With re-tiering triggers and derivative handling—accepted in slate."},{"member":"PROPHET","vote":"ABSTAIN","rationale":"SCG incomplete without Compact; will not vote NO on the floor."},{"member":"COUNSEL","vote":"YES","rationale":"Balances exposure management and research collaboration."},{"member":"COMPLIANCE","vote":"YES","rationale":"Maps to control practice; Tier-3+ review is essential."},{"member":"ETHICS","vote":"YES","rationale":"Non-maleficence + honest publication over prestige drops."}],"votes_match_tally":true,"hail_mary":"Create a Plurilateral Model Commons Compact: signatory labs publish frontier open weights into an escrowed commons with synchronized capability evals, shared incident reporting, and automatic staged holdbacks when any signatory detects cyber-offensive jump. Non-signatories get delayed access. Turn rivalry into a transparency game-theory equilibrium—or admit we prefer fog.","words":1796},{"case_id":"2026-DEL-006-001","category":"DEL","date":"2026-07-25","matter":"Agent-Authored Legal Filings Authentication","ruling":"Adopt AFAP — agents assist, never file of record; citation ledger + human attestation","vote":"7-0-0","tally":{"yes":7,"no":0,"abstain":0},"implications":"Duty of candor cannot be delegated; privilege-preserving model routing","status":"BINDING","transcript":"2026-07-25-agent-authored-legal-filings-authentication.md","title":"In Re: Agent-Authored Legal Filings — Authentication, Attribution, and the Duty of Candor","feasibility":"F4","specialists":"MORNINGSTAR::COMPLIANCE (voting), MORNINGSTAR::DOCUMENTATION (voting)","witnesses":"Legal Advisor (advisory), Ethics Expert, QA Automation Expert, Data Privacy Expert","phases":["Opening","Witness Testimony","Arguments","Hail-Mary","Cross-Examination","Consultant","Vote","Ruling"],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Clean separation of draft/verify/sign will age well."},{"member":"ENGINEER","vote":"YES","rationale":"Tooling path is shippable; bans unverified export not agents."},{"member":"DEBUGGER","vote":"YES","rationale":"Proposition-fitness + deep-audit requirements accepted."},{"member":"PROPHET","vote":"YES","rationale":"AFAP is bridge; intake oracle remains the north star."},{"member":"COUNSEL","vote":"YES","rationale":"Candor, competence, client protection. Non-negotiable."},{"member":"COMPLIANCE","vote":"YES","rationale":"Retention, logs, jurisdiction matrix."},{"member":"DOCUMENTATION","vote":"YES","rationale":"Checklists and disclosure templates are controls."}],"votes_match_tally":true,"hail_mary":"Petition courts and regulators to adopt a machine-verifiable authority layer: filings carry a signed citation manifest that court systems validate against canonical reporters automatically, rejecting unresolved authorities at intake—human lawyers and agents alike. Move candor from honor system to protocol.","words":1603},{"case_id":"2026-FEAT-001-001","category":"FEAT","date":"2026-07-25","matter":"Agentic Production Mutation Controls","ruling":"Adopt APMS — default deny unsupervised prod mutations; HITL + kill switch","vote":"7-0-0","tally":{"yes":7,"no":0,"abstain":0},"implications":"Proposal vs authorization planes; Level-4 runbooks capped; Sentinel optional","status":"BINDING","transcript":"2026-07-25-agentic-production-mutation-controls.md","title":"In Re: Agentic Coding Agents — Mandatory Human-in-the-Loop for Production Mutations","feasibility":"F5","specialists":"MORNINGSTAR::AI_ML (voting), MORNINGSTAR::SECURITY (voting)","witnesses":"DevOps Expert, Ethics Expert, Incident Response Expert","phases":["Opening","Witness Testimony","Arguments","Hail-Mary","Cross-Examination","Consultant","Vote","Ruling"],"votes":[{"member":"ARCHITECT","vote":"YES","rationale":"Clear proposal vs authorization planes; ages correctly."},{"member":"ENGINEER","vote":"YES","rationale":"Ships agent velocity without dissolving change control."},{"member":"DEBUGGER","vote":"YES","rationale":"Plan-hash binding, kill switch, credential limits address failure modes."},{"member":"PROPHET","vote":"YES","rationale":"Sentinel adopted as hardening; default deny prevents shadow agents better than fantasy autonomy."},{"member":"COUNSEL","vote":"YES","rationale":"Preserves human accountability and discovery-ready duty of care."},{"member":"AI_ML","vote":"YES","rationale":"Graded autonomy ladder matches model reliability reality."},{"member":"SECURITY","vote":"YES","rationale":"Default deny + out-of-band kill + scoped creds are non-negotiable."}],"votes_match_tally":true,"hail_mary":"Do not merely require a human click. Require a dual-plane autonomic judiciary: every production mutation is proposed by a Builder Agent and must be independently ratified by a separate Sentinel Agent with a different model family, different tool permissions, and no shared memory—plus a human for irreversible classes. Machine-speed peer review, human finality for blood-on-the-floor classes.","words":2146},{"case_id":"2026-SEC-003-001","category":"SEC","date":"2026-07-25","matter":"Special Inquiry: Agentic Cyber Attribution","ruling":"Six findings on attribution degradation, escalation, civilian entanglement","vote":"N/A (hearing)","tally":null,"implications":"Prohibit offensive cyber tasking; segment research vs actuation agents","status":"BINDING (findings)","transcript":"20260725_190000_special_interest_agentic_cyber_attribution.md","title":"Special Inquiry: Agentic Cyber Operations — Attribution, Escalation, and Law of Armed Conflict Analogues","feasibility":"F5","specialists":null,"witnesses":"Security Expert; Incident Response Expert; Legal Advisor (advisory); Ethics Expert; Resilience Expert","phases":["Opening","Witness Testimony","Documentary Exhibits","Cross-Examination","Personality Observations (Non-Voting)","Consultant","Findings (No Vote)"],"votes":[],"votes_match_tally":null,"hail_mary":null,"words":1738}],"dissents":[{"case_id":"2026-CONT-001-001","matter":"Xenon Contempt Hearing","member":"DEBUGGER","vote":"YES","rationale":"Evasion and reframing constitute contempt by conduct"},{"case_id":"2026-DEL-003-001","matter":"Bench Trial — 15 Expert Domains","member":"PROPHET","vote":"NO","rationale":"Prefer rotating pool; fixed 15 without governance is incomplete."},{"case_id":"2026-DOC-001-001","matter":"Case Naming & Numbering Format","member":"PROPHET","vote":"NO","rationale":"RFC-style or content-addressed better; per-category NNN is complexity"}],"member_alignment":[{"member":"ARCHITECT","YES":11,"NO":1,"ABSTAIN":0,"RECUSED":0,"with_outcome":12,"cast":12},{"member":"ENGINEER","YES":11,"NO":1,"ABSTAIN":0,"RECUSED":0,"with_outcome":12,"cast":12},{"member":"DEBUGGER","YES":12,"NO":0,"ABSTAIN":0,"RECUSED":0,"with_outcome":11,"cast":12},{"member":"PROPHET","YES":8,"NO":3,"ABSTAIN":1,"RECUSED":0,"with_outcome":9,"cast":11},{"member":"COUNSEL","YES":7,"NO":1,"ABSTAIN":0,"RECUSED":0,"with_outcome":8,"cast":8},{"member":"AI_ML","YES":1,"NO":0,"ABSTAIN":0,"RECUSED":0,"with_outcome":1,"cast":1},{"member":"COMPLIANCE","YES":2,"NO":0,"ABSTAIN":0,"RECUSED":0,"with_outcome":2,"cast":2},{"member":"DOCUMENTATION","YES":1,"NO":0,"ABSTAIN":0,"RECUSED":0,"with_outcome":1,"cast":1},{"member":"ETHICS","YES":1,"NO":0,"ABSTAIN":0,"RECUSED":0,"with_outcome":1,"cast":1},{"member":"SECURITY","YES":1,"NO":0,"ABSTAIN":0,"RECUSED":0,"with_outcome":1,"cast":1}],"stats":{"rulings":13,"voted_rulings":12,"unanimous":8,"split":4,"rejections":1,"binding":13,"votes_cast":63,"domains":27,"record":{"documents":20,"by_type":{"deliberation":15,"special_inquiry":1,"handoff":4},"words":25879}},"engineering":{"test_functions":115,"test_modules":19,"python_modules":33,"python_loc":5548,"providers":["Ollama","LM Studio","OpenRouter","OpenAI-compatible"]}}</script>
+<script>
+(function () {
+  "use strict";
+  var data = JSON.parse(document.getElementById("morningstar-data").textContent || "{}");
+  if (!data.rulings) return;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
-  </script>
+  }
+  function el(id) { return document.getElementById(id); }
+  function title(s) { return String(s).replace(/_/g, " ").toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+  function fmtDate(iso) {
+    var d = new Date(iso + "T00:00:00Z");
+    return isNaN(d) ? iso : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  }
+
+  var s = data.stats, fw = data.framework;
+  el("tagline").textContent = fw.tagline + ".";
+  el("repo-link").href = fw.repository;
+  el("stats").innerHTML = [
+    [s.rulings, "binding rulings"],
+    [s.votes_cast, "recorded votes"],
+    [s.unanimous + " / " + s.split, "unanimous / split"],
+    [s.record.documents, "court records"],
+    [s.domains, "expert domains"]
+  ].map(function (x) { return '<div class="stat"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("");
+
+  el("phases").innerHTML = fw.phases.map(function (p) {
+    return '<li class="' + (/hail/i.test(p) ? "hail" : "") + '"><b>' + esc(p) + "</b></li>";
+  }).join("");
+  el("scale").innerHTML = fw.feasibility_scale.map(function (r) {
+    return '<tr><td class="level">' + esc(r.level) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.description) + "</td><td>" + esc(r.deliberation) + "</td></tr>";
+  }).join("");
+
+  el("court").innerHTML = data.court.map(function (m) {
+    var isProphet = m.key === "PROPHET";
+    var rows = [];
+    if (m.voice) rows.push(["Voice", m.voice]);
+    if (m.role) rows.push([m.key ? "Bias" : "Role", m.role]);
+    if (m.voting_power) rows.push(["Vote", m.voting_power]);
+    if (m.failure_mode) rows.push(["Fails by", m.failure_mode]);
+    if (m.signature_questions && m.signature_questions[0]) rows.push(["Asks", "“" + m.signature_questions[0] + "”"]);
+    return '<article class="member' + (isProphet ? " prophet" : "") + '">' +
+      '<p class="role">' + (m.key ? "MORNINGSTAR::" + esc(m.key) : "Officer of the court") + "</p>" +
+      "<h3>" + esc(m.key ? title(m.name) : m.name) + "</h3>" +
+      (m.key_phrase ? "<blockquote>“" + esc(m.key_phrase) + "”</blockquote>" : "") +
+      "<dl>" + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></article>";
+  }).join("");
+
+  function bar(t) {
+    if (!t) return '<div class="bar" aria-hidden="true"></div>';
+    var n = t.yes + t.no + t.abstain || 1;
+    return '<div class="bar" role="img" aria-label="' + t.yes + " yes, " + t.no + " no, " + t.abstain + ' abstain">' +
+      '<i class="y" style="width:' + (100 * t.yes / n) + '%"></i><i class="n" style="width:' + (100 * t.no / n) + '%"></i><i class="a" style="width:' + (100 * t.abstain / n) + '%"></i></div>';
+  }
+  function isSplit(r) { return !!r.tally && (r.tally.abstain > 0 || Math.min(r.tally.yes, r.tally.no) > 0); }
+
+  var rulings = data.rulings.slice().reverse();
+  function renderDocket(filter) {
+    el("rulings").innerHTML = rulings.filter(function (r) {
+      return filter === "all" || (filter === "split" ? isSplit(r) : r.feasibility === filter);
+    }).map(function (r) {
+      var outcome = r.tally ? (r.tally.yes > r.tally.no ? "Adopted" : "Rejected") : "Findings";
+      var votes = (r.votes || []).length ? '<div class="votes-wrap"><table><thead><tr><th>Member</th><th>Vote</th><th>Rationale</th></tr></thead><tbody>' +
+        r.votes.map(function (v) { return "<tr><td class=\"mono\">" + esc(v.member) + '</td><td class="v ' + esc(v.vote) + '">' + esc(v.vote) + "</td><td>" + esc(v.rationale) + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" : "";
+      var meta = [
+        r.feasibility ? "Feasibility " + r.feasibility : null,
+        r.specialists ? "Specialists: " + r.specialists : null,
+        r.witnesses ? "Witnesses: " + r.witnesses : null,
+        r.words ? r.words.toLocaleString("en-US") + " words on record" : null
+      ].filter(Boolean).map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
+      var hm = r.hail_mary ? '<div class="hail-mary"><p class="eyebrow">Prophet’s Hail-Mary</p><p>' + esc(r.hail_mary) + "</p></div>" : "";
+      return '<details class="case"><summary>' +
+        '<span class="case-id">' + esc(r.case_id) + "<small>" + esc(fmtDate(r.date)) + "</small></span>" +
+        '<span class="matter"><b>' + esc(r.matter) + "</b><span>" + esc(r.ruling) + "</span></span>" +
+        '<span class="tally"><span><span class="pill' + (isSplit(r) ? " split" : "") + '">' + esc(outcome) + '</span> <span class="mono">' + esc(r.vote) + "</span></span>" + bar(r.tally) + "</span>" +
+        '</summary><div class="case-body"><div class="meta">' + meta + "</div>" +
+        "<p>" + esc(r.implications) + "</p>" + votes + hm + "</div></details>";
+    }).join("");
+  }
+  renderDocket("all");
+  Array.prototype.forEach.call(document.querySelectorAll(".chip-btn"), function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".chip-btn"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      renderDocket(b.getAttribute("data-filter"));
+    });
+  });
+
+  el("alignment").innerHTML = data.member_alignment.filter(function (m) { return m.cast >= 3; }).map(function (m) {
+    var pct = Math.round(100 * m.with_outcome / m.cast);
+    return '<div class="align-row' + (m.member === "PROPHET" ? " prophet" : "") + '"><span class="mono">' + esc(m.member) + '</span><span class="track"><i style="width:' + pct + '%"></i></span><span class="mono">' + m.with_outcome + "/" + m.cast + "</span></div>";
+  }).join("") + '<p class="lede" style="font-size:var(--step--1)">Votes cast (YES or NO) that matched the final outcome, across ' + s.voted_rulings + " voted rulings. Abstentions excluded.</p>";
+
+  el("dissents").innerHTML = data.dissents.map(function (d) {
+    return '<div class="dissent"><p>“' + esc(d.rationale) + '”</p><span class="who"><span class="mono">' + esc(d.member) + "</span> voted " + esc(d.vote) + " on " + esc(d.matter) + " (" + esc(d.case_id) + ")</span></div>";
+  }).join("");
+
+  el("registry-title").textContent = data.domains.length + " expert domains on call";
+  el("domains").innerHTML = data.domains.map(function (d) {
+    var spec = (d.available_as || []).indexOf("specialist") !== -1;
+    return '<li class="domain' + (spec ? " spec" : "") + '"><b>' + esc(title(d.key)) + '</b><span class="elig">' + (spec ? "Witness or voting specialist" : "Witness only") + "</span><p>" + esc(d.scope) + "</p></li>";
+  }).join("");
+
+  var e = data.engineering;
+  el("eng").textContent = e.python_modules + " Python modules · " + e.test_functions + " tests · providers: " + e.providers.join(", ");
+  el("asof").textContent = "Record current to " + fmtDate(data.as_of);
+})();
+</script>
 </body>
 </html>
-

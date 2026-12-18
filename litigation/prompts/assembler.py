@@ -244,7 +244,7 @@ def _standard_instructions() -> list:
         "**SME Invocation:** If domain expertise needed: /summon [domain]-expert (witness) or /seat [domain]-specialist (Judge only, F3+).",
         "**Recusal:** Record RECUSED (not ABSTAIN) if a personality recuses.",
         "**Tie-breaking:** Prophet loses first, then Specialists (by recency), then Judge.",
-        "**Spectators:** Optional live commentary (Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn, Uncle Ruckus) between phases.",
+        "**Spectators:** Optional live commentary (Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn) between phases.",
         "",
         "Produce the full deliberation transcript in markdown.",
     ]

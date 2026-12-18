@@ -6,7 +6,7 @@
 **Presiding:** The Honorable Lucius J. Morningstar  
 **Seated Specialists:** MORNINGSTAR::AI_ML (voting), MORNINGSTAR::SECURITY (voting)  
 **Expert Witnesses:** DevOps Expert, Ethics Expert, Incident Response Expert  
-**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn; Uncle Ruckus
+**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn
 
 ---
 
@@ -33,9 +33,6 @@ This is classified as **F5** due to existential operational risk, irreversible b
 
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Production. Mutations. Agents with fingers on the deploy button. Someone’s about to say “trust but verify” like it’s a new idea. Watch Security and AI_ML fight over who owns the kill switch. Place your bets: Counsel wants liability clarity; Engineer wants a fast path; Debugger wants three more null checks on reality. 🃏💋
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Look, if your agent can `kubectl apply` at 3am with nobody awake, you don’t have an agent—you have a liability with an API key. HITL ain’t romance; it’s a merge gate with a pulse. ⌨️
 
 ---
 
@@ -115,9 +112,6 @@ Treat agent prod credentials as standing privileged access. Default deny. Short-
 Do not merely require a human click. Require a **dual-plane autonomic judiciary**: every production mutation is proposed by a Builder Agent and must be independently ratified by a separate Sentinel Agent with a *different* model family, different tool permissions, and no shared memory—plus a human for irreversible classes. Machine-speed peer review, human finality for blood-on-the-floor classes. That is how you stop both rubber-stamps and solo rogue autonomy.
 
 ---
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Prophet wants AI to police AI, then a human to police both. Nested courts all the way down. Cute. Expensive. Maybe correct. ⌨️
 
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Dual-plane Sentinel? That’s either brilliant containment or a latency monster wearing a robe. The gallery leans forward. 🃏💋
@@ -222,9 +216,6 @@ The court has ruled. Autonomy is not absolution. The Scribe shall record this as
 
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Seven–zero. No blood on the carpet—only on the hypothetical dashboard. The gallery exits buzzing. Next matter better be geopolitics; this one was almost… responsible. 🃏💋
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Default deny. Plan hash. Kill switch. Named human. That’s a court that remembers outages have surnames. ⌨️
 
 ---
 

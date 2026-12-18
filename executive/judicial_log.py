@@ -7,7 +7,6 @@ Schema: timestamp, matter, ruling_hash, source, entry_hash, prev_hash.
 
 import hashlib
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, Union

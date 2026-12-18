@@ -21,7 +21,7 @@ When starting a session that depends on prior state:
 When generating responses that depend on framework content:
 
 ```
-When citing procedures, rules, or personalities, reference the source (e.g. core/procedures.md, courtroom/RULES.md, core/personalities.md). Ensure procedural compliance and cite rule or source where appropriate.
+When citing procedures, rules, or personalities, reference the source (e.g. framework/core/procedures.md, courtroom/RULES.md, framework/core/personalities.md). Ensure procedural compliance and cite rule or source where appropriate.
 ```
 
 ---

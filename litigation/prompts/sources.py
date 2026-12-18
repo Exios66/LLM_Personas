@@ -1,11 +1,30 @@
 """Source paths for MORNINGSTAR framework content."""
 
+import os
 from pathlib import Path
 
 
 def repo_root() -> Path:
-    """Project root (parent of litigation/)."""
-    return Path(__file__).resolve().parent.parent.parent
+    """Repository root holding framework/ (core, checklists, templates) and courtroom/.
+
+    Resolution order: ``MORNINGSTAR_ROOT`` env var; the source checkout this
+    package lives in; the current directory. An installed wheel ships only the
+    Python packages, so without a checkout or ``MORNINGSTAR_ROOT`` the framework
+    documents cannot be found and the loader raises instead of silently
+    building an incomplete prompt.
+    """
+    env = os.environ.get("MORNINGSTAR_ROOT")
+    if env:
+        return Path(env).expanduser().resolve()
+    checkout = Path(__file__).resolve().parent.parent.parent
+    for candidate in (checkout, Path.cwd()):
+        if (candidate / "framework" / "core" / "MFAF.md").is_file():
+            return candidate
+    raise FileNotFoundError(
+        "MORNINGSTAR framework files not found (looked for framework/core/MFAF.md next to the "
+        "package and in the current directory). Run from a repository checkout or "
+        "set MORNINGSTAR_ROOT to it."
+    )
 
 
 def agents_path(name: str) -> Path:
@@ -19,7 +38,7 @@ def agents_path(name: str) -> Path:
 
 def core_path(name: str) -> Path:
     """Path to core document."""
-    return repo_root() / "core" / f"{name}.md"
+    return repo_root() / "framework" / "core" / f"{name}.md"
 
 
 def courtroom_path(name: str) -> Path:
@@ -29,12 +48,12 @@ def courtroom_path(name: str) -> Path:
 
 def checklist_path(name: str) -> Path:
     """Path to checklist."""
-    return repo_root() / "checklists" / f"{name}.md"
+    return repo_root() / "framework" / "checklists" / f"{name}.md"
 
 
 def template_path(name: str) -> Path:
     """Path to template."""
-    return repo_root() / "templates" / f"{name}.md"
+    return repo_root() / "framework" / "templates" / f"{name}.md"
 
 
 def state_path() -> Path:

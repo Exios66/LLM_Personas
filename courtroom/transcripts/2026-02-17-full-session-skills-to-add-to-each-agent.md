@@ -61,11 +61,6 @@ We should not only add a skills index. We should **version skills**. Each skill 
 
 ---
 
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Versioned skills index. One file, one place. Agent files just point at it. That's maintainable. I'm with the Prophet on the index; the version thing is nice-to-have. ⌨️
-
----
-
 ## PHASE 4: CROSS-EXAMINATION
 
 **MORNINGSTAR::DEBUGGER → MORNINGSTAR::PROPHET:**  
