@@ -1,6 +1,6 @@
 ## Morningstar Courtroom Backend
 
-Optional Node/Express backend that the Dracula-styled `index.html` can call instead of hitting OpenRouter directly from the browser.
+Optional Node/Express backend that the browser UI ([`../index.html`](../index.html)) can call instead of hitting OpenRouter directly from the browser.
 
 ### Features
 
@@ -30,7 +30,7 @@ Node 18+ is required (for built-in `fetch`).
 ### Running locally
 
 ```bash
-cd backend
+cd web/backend
 npm install
 OPENROUTER_API_KEY=sk-or-v1-... npm start
 ```
@@ -39,7 +39,7 @@ The service will listen on `http://localhost:8787` by default.
 
 ### Frontend integration
 
-In the Dracula `index.html`:
+In the browser UI (`web/index.html`):
 
 - Select **“Via backend proxy”** in the “Model routing” dropdown.
 - Set the backend URL field to your deployment base, e.g.:

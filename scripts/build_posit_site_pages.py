@@ -175,11 +175,11 @@ def stage_apps() -> None:
     APPS.mkdir(parents=True)
 
     # Live courtroom UI (stable path; Quarto index.qmd must not own root index.html)
-    live_src = ROOT / "courtroom" / "live"
+    live_src = ROOT / "web"
     apps_court = APPS / "live-courtroom"
     if apps_court.exists():
         shutil.rmtree(apps_court)
-    shutil.copytree(live_src, apps_court)
+    shutil.copytree(live_src, apps_court, ignore=shutil.ignore_patterns("backend"))
 
     # Portal viewer
     portal_src = ROOT / "courtroom" / "portal"

@@ -136,7 +136,7 @@ See [Quick Start](site/guide/quick-start.md), [Procedures](site/guide/procedures
 | [Live Courtroom](site/apps/live-courtroom/index.html) | Full browser deliberation workflow (phases, votes, export) |
 | [Transcript Portal](site/apps/portal/viewer.html) | Browse and read certified transcripts |
 
-Optional Node OpenRouter proxy: `backend/server.js` (see repository README). Portal launcher locally: `./courtroom/portal/launch.sh`.
+Optional Node OpenRouter proxy: `web/backend/server.js` (see repository README). Portal launcher locally: `./courtroom/portal/launch.sh`.
 
 ## Metrics snapshot
 
