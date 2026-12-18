@@ -181,14 +181,14 @@ See [posit/README.md](posit/README.md) and [posit/Getstarted.md](posit/Getstarte
 |------|---------|-------------------|
 | [`courtroom/RULES.md`](courtroom/RULES.md) | The Law — formal courtroom procedures | Procedural questions, voting rules |
 | [`courtroom/BEST_PRACTICES.md`](courtroom/BEST_PRACTICES.md) | The Wisdom — practical guidance | When rules don't cover a situation |
-| [`core/personalities.md`](framework/core/personalities.md) | Personality definitions | Understanding court members |
-| [`core/procedures.md`](framework/core/procedures.md) | Step-by-step protocols | How to run deliberations |
-| [`core/MFAF.md`](framework/core/MFAF.md) | Feasibility Assessment Framework (F0–F5, risk vectors) | Classifying matters, risk assessment |
-| [`core/sme-framework.md`](framework/core/sme-framework.md) | Subject Matter Expert framework | Involving domain experts |
-| [`core/state-schema.md`](framework/core/state-schema.md) | State validation rules | Validating session state |
-| [`core/case-format.md`](framework/core/case-format.md) | Case naming & numbering — `YYYY-CATC-NNN-DDD`, `YYYY-MM-DD-[slug].md`, `YYYYMMDD_HHMMSS_special_interest_[subject].md` | Transcript headers, filenames, precedent indexing |
-| [`core/error-recovery.md`](framework/core/error-recovery.md) | Recovery protocols | When things go wrong |
-| [`core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md) | Inter-agent handoff rules | MORNINGSTAR ↔ LIL_JEFF |
+| [`framework/core/personalities.md`](framework/core/personalities.md) | Personality definitions | Understanding court members |
+| [`framework/core/procedures.md`](framework/core/procedures.md) | Step-by-step protocols | How to run deliberations |
+| [`framework/core/MFAF.md`](framework/core/MFAF.md) | Feasibility Assessment Framework (F0–F5, risk vectors) | Classifying matters, risk assessment |
+| [`framework/core/sme-framework.md`](framework/core/sme-framework.md) | Subject Matter Expert framework | Involving domain experts |
+| [`framework/core/state-schema.md`](framework/core/state-schema.md) | State validation rules | Validating session state |
+| [`framework/core/case-format.md`](framework/core/case-format.md) | Case naming & numbering — `YYYY-CATC-NNN-DDD`, `YYYY-MM-DD-[slug].md`, `YYYYMMDD_HHMMSS_special_interest_[subject].md` | Transcript headers, filenames, precedent indexing |
+| [`framework/core/error-recovery.md`](framework/core/error-recovery.md) | Recovery protocols | When things go wrong |
+| [`framework/core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md) | Inter-agent handoff rules | MORNINGSTAR ↔ LIL_JEFF |
 | [`courtroom/domains/README.md`](courtroom/domains/README.md) | Domain expert registry usage | Summoning SMEs, adding domains |
 | [`courtroom/domains/experts.yaml`](courtroom/domains/experts.yaml) | Canonical domain definitions | Heuristics, scope, Witness/Specialist |
 
@@ -236,11 +236,11 @@ The transcript portal lives under **`courtroom/portal/`**.
 
 | File | Purpose | When to Reference |
 |------|---------|-------------------|
-| [`templates/session-start.md`](framework/templates/session-start.md) | Session initialization template | Starting new sessions |
-| [`templates/special-interest-hearing.md`](framework/templates/special-interest-hearing.md) | Special Interest Hearing (investigative, no vote) | Testimony collection, fact-finding |
-| [`templates/contempt-hearing.md`](framework/templates/contempt-hearing.md) | Contempt & Prosecution Hearing | Adversarial proceedings, sanctions |
-| [`templates/module-template.md`](framework/templates/module-template.md) | Module structure template | Creating new modules |
-| [`templates/project-dashboard.md`](framework/templates/project-dashboard.md) | Project tracking template | Managing projects |
+| [`framework/templates/session-start.md`](framework/templates/session-start.md) | Session initialization template | Starting new sessions |
+| [`framework/templates/special-interest-hearing.md`](framework/templates/special-interest-hearing.md) | Special Interest Hearing (investigative, no vote) | Testimony collection, fact-finding |
+| [`framework/templates/contempt-hearing.md`](framework/templates/contempt-hearing.md) | Contempt & Prosecution Hearing | Adversarial proceedings, sanctions |
+| [`framework/templates/module-template.md`](framework/templates/module-template.md) | Module structure template | Creating new modules |
+| [`framework/templates/project-dashboard.md`](framework/templates/project-dashboard.md) | Project tracking template | Managing projects |
 
 ### GitHub Wiki (Equivalent Docs)
 
@@ -288,7 +288,7 @@ All other `wiki/*.md` files are one-topic-per-page equivalents of this documenta
 |--------|------|
 | **SCRIBE** | Records decisions, maintains state |
 
-See [`core/personalities.md`](framework/core/personalities.md) for complete personality definitions including decision heuristics and failure modes.
+See [`framework/core/personalities.md`](framework/core/personalities.md) for complete personality definitions including decision heuristics and failure modes.
 
 ---
 
@@ -354,7 +354,7 @@ See [Domains & Experts](#domains--experts) and [`courtroom/domains/README.md`](c
 | **Special Interest Hearing** | Investigative; establish facts, collect testimony | Findings + record (no vote) |
 | **Contempt Hearing** | Adversarial; respondent charged with contempt or prosecuted | Vote + ruling + sanctions (or findings only) |
 
-To convene a Special Interest Hearing, request an investigative proceeding on a matter (e.g. incident root cause, conflicting accounts). See [`templates/special-interest-hearing.md`](framework/templates/special-interest-hearing.md) and [`core/procedures.md`](framework/core/procedures.md). For Contempt proceedings, see [`templates/contempt-hearing.md`](framework/templates/contempt-hearing.md).
+To convene a Special Interest Hearing, request an investigative proceeding on a matter (e.g. incident root cause, conflicting accounts). See [`framework/templates/special-interest-hearing.md`](framework/templates/special-interest-hearing.md) and [`framework/core/procedures.md`](framework/core/procedures.md). For Contempt proceedings, see [`framework/templates/contempt-hearing.md`](framework/templates/contempt-hearing.md).
 
 **Spectators:** Optional live commentators (Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn, Uncle Ruckus) may provide psychohistorical, satirical, or technical analysis. See [`courtroom/spectators.md`](courtroom/spectators.md).
 
@@ -371,7 +371,7 @@ When deliberations need expertise beyond the core court (e.g. security, complian
 
 **Domains (Witness and/or Specialist):** `security`, `database`, `compliance`, `infrastructure`, `performance`, `accessibility`, `i18n`, `cryptography`, `api_design`, `testing`, `data_privacy`, `observability`, `resilience`, `incident_response`, `devops`, `documentation`, `design_systems`, `frontend`, `mobile`, `ai_ml`, `data_engineering`, `cost`, `sustainability`, `ethics`, `qa_automation`. **Advisory only (Witness):** `ux`, `legal`. Full list: [`courtroom/domains/experts.yaml`](courtroom/domains/experts.yaml).
 
-Protocol and tie-breaking rules: [`core/sme-framework.md`](framework/core/sme-framework.md).
+Protocol and tie-breaking rules: [`framework/core/sme-framework.md`](framework/core/sme-framework.md).
 
 ---
 
@@ -628,7 +628,7 @@ When matters require implementation, MORNINGSTAR hands off to LIL_JEFF—a devel
 - Modular architecture — single responsibility, clear boundaries
 - Self-documenting names — code explains itself
 
-See [`core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md) for formal handoff procedures between MORNINGSTAR and LIL_JEFF.
+See [`framework/core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md) for formal handoff procedures between MORNINGSTAR and LIL_JEFF.
 
 ---
 
@@ -664,7 +664,7 @@ The Aegis Protocol is the Central Authority mechanism (Authority Level 10) for s
 
 **Scenario Library:** Security breaches, ethical dilemmas, system failures, strategic decision-making, unexpected variables (Black Swan), rogue agent containment (Cyber Psychosis), meta-deliberation (transcript review)
 
-**Invocation:** Use the **aegis-protocol** subagent (`/aegis`) for security analysis, containment protocols, ethical dilemmas, crisis management, or meta-deliberation. Canonical refs: [`aegis_core/README.md`](archive/companions/aegis_core/README.md), [`core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md), [`checklists/aegis-protocol.md`](framework/checklists/aegis-protocol.md).
+**Invocation:** Use the **aegis-protocol** subagent (`/aegis`) for security analysis, containment protocols, ethical dilemmas, crisis management, or meta-deliberation. Canonical refs: [`aegis_core/README.md`](archive/companions/aegis_core/README.md), [`framework/core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md), [`framework/checklists/aegis-protocol.md`](framework/checklists/aegis-protocol.md).
 
 ---
 

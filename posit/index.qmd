@@ -14,7 +14,7 @@ abstract: |
   Debugger, Prophet, and Counsel — argue under the Honorable Lucius J. Morningstar, vote,
   and produce documented rulings with explicit rationales and acknowledged risks. This Posit
   Connect Cloud site publishes the full repository corpus: court law, SME registry, certified
-  transcripts, litigation tooling, companion agents (LIL_JEFF, OCTAVIUS, AEGIS), metrics, and
+  transcripts, litigation tooling, metrics, and
   interactive browser applications.
 keywords:
   - MORNINGSTAR
@@ -60,7 +60,7 @@ import pandas as pd
 
 root = Path("..").resolve()
 stats = [
-    ("Wiki pages", len(list((root / "wiki").glob("*.md"))), "wiki/"),
+    ("Manual pages", len(list((root / "docs").glob("*.md"))), "docs/"),
     ("Core law documents", len(list((root / "framework" / "core").glob("*.md"))), "framework/core/"),
     ("Certified transcripts", len(list((root / "courtroom/transcripts").glob("*.md"))), "courtroom/transcripts/"),
     ("Agent definitions", len(list((root / "agents").glob("*.md"))), "agents/"),
@@ -104,9 +104,8 @@ df
 
 - **Presiding:** The Honorable Lucius J. Morningstar (tie-breaker) with advisory consultant Edward Cullen (non-voting apparition).
 - **Non-voting:** SCRIBE maintains transcripts, state, and the changelog.
-- **Companions:** LIL_JEFF (code), OCTAVIUS (R/Quarto), AEGIS (central authority / security).
 
-Full profiles: [Court Personalities](site/core/personalities.md) · [The Court](site/guide/the-court.md) · [Companion Personas](site/guide/companion-personas.md)
+Full profiles: [Court Personalities](site/core/personalities.md) · [The Court](site/guide/the-court.md)
 
 ## How a session works
 
@@ -116,7 +115,7 @@ Full profiles: [Court Personalities](site/core/personalities.md) · [The Court](
 4. **Vote & rule** — YES / NO / ABSTAIN / RECUSED; certified ruling with Decision, Rationale, Risk, Dissent.
 5. **Record** — Scribe updates state, changelog, precedents; transcripts land in `courtroom/transcripts/`.
 
-See [Quick Start](site/guide/quick-start.md), [Procedures](site/guide/procedures.md), and [Command Reference](site/guide/command-reference.md).
+See [Quick Start](site/guide/quick-start.md), [Procedures](site/core/procedures.md), and [Command Reference](site/guide/command-reference.md).
 
 ## Site map
 

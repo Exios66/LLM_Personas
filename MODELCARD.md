@@ -433,7 +433,7 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 │                                                         │
 │  PORTAL: ./courtroom/portal/launch.sh                   │
 │  RUNNER: ./litigation/launch.sh                         │
-│  DOCS:   docs/ONBOARDING.md                             │
+│  DOCS:   docs/onboarding.md                             │
 └─────────────────────────────────────────────────────────┘
 ```
 

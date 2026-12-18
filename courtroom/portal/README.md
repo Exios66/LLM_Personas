@@ -271,7 +271,7 @@ Ensure `.md` files exist in `courtroom/transcripts/`:
 ls courtroom/transcripts/*.md
 ```
 
-Supported names per [core/case-format.md](../../framework/core/case-format.md): Standard `YYYY-MM-DD-[matter-slug].md` or Special Interest `YYYYMMDD_HHMMSS_special_interest_[subject].md` (legacy `YYYYMMDD_HHMMSS_topic.md` grandfathered).
+Supported names per [framework/core/case-format.md](../../framework/core/case-format.md): Standard `YYYY-MM-DD-[matter-slug].md` or Special Interest `YYYYMMDD_HHMMSS_special_interest_[subject].md` (legacy `YYYYMMDD_HHMMSS_topic.md` grandfathered).
 
 ### Transcript discovery (manifest)
 
@@ -293,7 +293,7 @@ Clear browser cache or hard refresh:
 
 - **[courtroom/RULES.md](../RULES.md)** — Courtroom procedures
 - **[courtroom/transcripts/](../transcripts/)** — Transcript directory
-- **[core/personalities.md](../../framework/core/personalities.md)** — Personality definitions
+- **[framework/core/personalities.md](../../framework/core/personalities.md)** — Personality definitions
 
 ---
 

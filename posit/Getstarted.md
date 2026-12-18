@@ -22,7 +22,7 @@ pip install pandas   # used by index.qmd corpus stats on render
 3. Present a matter with tradeoffs; receive a ruled decision.
 4. Checkpoint with `/update`; close with `/end`.
 
-Details: [Quick Start](site/guide/quick-start.md) · [Onboarding](site/guide/onboarding.md) · [Runbook](site/guide/runbook.md).
+Details: [Getting Started](site/guide/quick-start.md) · [Commands](site/guide/command-reference.md) · [Runbook](site/guide/runbook.md).
 
 ## 3. Browser apps (local)
 

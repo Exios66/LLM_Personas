@@ -24,7 +24,7 @@ SCALE_DOCS = [
     "README.md",
     "MODELCARD.md",
     "framework/checklists/judge-morningstar.md",
-    "wiki/Command-Reference.md",
+    "docs/the-court.md",
 ]
 # Every label ever used for a feasibility level, including the retired MFAF ones.
 LABEL_WORDS = set(CANONICAL.values()) | {
