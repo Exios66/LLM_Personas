@@ -6,7 +6,7 @@
 **Presiding:** The Honorable Lucius J. Morningstar  
 **Hearing Type:** Special Interest Hearing (Investigative — No Vote)  
 **Expert Witnesses:** Security Expert; Incident Response Expert; Legal Advisor (advisory); Ethics Expert; Resilience Expert  
-**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn; Uncle Ruckus
+**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn
 
 ---
 
@@ -93,11 +93,6 @@ Moral hazard peaks when operators can say “the agent exceeded its mandate.” 
 Geopolitical agentic cyber risk is a resilience problem: assume some agents will be turned against their operators; assume supply-chain prompts and tools are hostile. Design for graceful degradation, segmented privileges, and rapid revocation. National systems that couple AI agents directly to critical controls without air-gapped human gates invite cascading failure.
 
 **Confidence:** HIGH. **Basis:** Resilience engineering; critical infrastructure interdependence. **Caveats:** Resilience costs collide with efficiency politics.
-
----
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ So the expert chorus says: faster attacks, blurrier fingerprints, worse excuses, and your critical infrastructure shouldn’t take orders from a chatty daemon. Copy that. ⌨️
 
 ---
 
@@ -225,9 +220,6 @@ LOAC/jus ad bellum analogues, countermeasures doctrine, sovereignty/non-interven
 
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Special Interest done right: exhibits, cross, findings, no cosplay unanimity. The gallery files out knowing the next war might arrive with a changelog. 🃏💋
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Segment the agents. Log the tools. Kill the switch. Don’t ship digital mercenaries and call it DX. Hearing adjourned in my book. ⌨️
 
 ---
 

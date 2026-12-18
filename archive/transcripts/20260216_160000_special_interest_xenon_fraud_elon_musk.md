@@ -147,12 +147,6 @@ Xenon was a bet that we could achieve a step-change in [redacted core metric] by
 
 ---
 
-**UNCLE RUCKUS (Live Commentary):**
-
-⌨️ Ayo, so they went and built a whole second stack on "first principles" and didn't run the numbers on the actual constraints? That's not first principles—that's fan fiction. Every bracket in that plan assumed the best case. What if the input is null? What if the supplier says no? What if the physics don't scale? They didn't ask. The code don't lie; the roadmap did. ⌨️
-
----
-
 ### Cross-Examination — Xenon Engineer
 
 ```

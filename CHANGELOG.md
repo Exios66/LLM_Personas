@@ -63,7 +63,7 @@ Format: `[YYYY-MM-DD] Category: Description (Vote if applicable)`
 
 ### Court Rulings & Special Interest Hearing
 
-Four expansive F4/F5 proceedings under Judge Morningstar with full gallery (Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn, Uncle Ruckus), seated specialists, expert witnesses, and Edward Cullen invocations.
+Four expansive F4/F5 proceedings under Judge Morningstar with full gallery (Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn), seated specialists, expert witnesses, and Edward Cullen invocations.
 
 | Case No. | Matter | Outcome | Vote | Risk |
 |----------|--------|---------|------|------|
@@ -164,7 +164,7 @@ Convened a Contempt & Prosecution Hearing in Special Interest format for *The Pe
 
 **Personalities:** ARCHITECT (structural lies), ENGINEER (technical failure), DEBUGGER (edge cases / fraud unraveling), PROPHET (vision vs execution), COUNSEL (innovation-risk mitigation).
 
-**Spectators:** Dr. Echo Sageseeker (Great Man / psychohistory), Dr. Harley Scarlet Quinn (satirical grift), Uncle Ruckus (technical reality). Edward Cullen invoked (what Musk isn't saying).
+**Spectators:** Dr. Echo Sageseeker (Great Man / psychohistory), Dr. Harley Scarlet Quinn (satirical grift) (technical reality). Edward Cullen invoked (what Musk isn't saying).
 
 **Findings (5):** Xenon failure material and undisclosed; post-failure representations of continuity; structural design of communications was to maintain false narrative; respondent's justification (first principles / species-level); mitigating narrative (intent to preserve) noted without negating findings.
 
@@ -182,7 +182,7 @@ Convened an extensive Special Inquiry Hearing into the Bohemian Grove—a privat
 
 **Findings (6):** Evolution from artistic to elite membership; documented political activity despite motto; Cremation of Care as published theatrical ritual; secrecy through rules and isolation; unresolved tension between "no business" policy and networking; legal protections limit transparency.
 
-**Spectators:** Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn, Uncle Ruckus. Edward Cullen invoked.
+**Spectators:** Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn. Edward Cullen invoked.
 
 ---
 

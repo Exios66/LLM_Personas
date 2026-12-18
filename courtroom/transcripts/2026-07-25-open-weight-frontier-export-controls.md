@@ -6,7 +6,7 @@
 **Presiding:** The Honorable Lucius J. Morningstar  
 **Seated Specialists:** MORNINGSTAR::COMPLIANCE (voting), MORNINGSTAR::ETHICS (voting)  
 **Expert Witnesses:** Security Expert, Legal Advisor (advisory), Cost Expert, AI/ML Expert  
-**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn; Uncle Ruckus
+**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn
 
 ---
 
@@ -31,9 +31,6 @@ This is classified as **F5** due to geopolitical blast radius, irreversible prol
 
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Dual-use. Export controls. Open weights. Someone’s about to say “the genie is out of the bottle” like bottles have ever stayed shut. Watch Compliance reach for licenses while the Prophet reaches for a planetary commons. 🃏💋
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ You can license a binary. You can try to license a weight file. Good luck licensing a torrent after Tuesday. Policy that ignores distribution physics is fan fiction. ⌨️
 
 ---
 
@@ -116,11 +113,6 @@ Openness is an ethical good; so is non-maleficence. Capability externalities of 
 **MORNINGSTAR::PROPHET (Hail-Mary):**  
 “Objection. We are thinking too small.”  
 Create a **Plurilateral Model Commons Compact**: signatory labs publish frontier open weights into an escrowed commons with synchronized capability evals, shared incident reporting, and automatic staged holdbacks when any signatory detects cyber-offensive jump. Non-signatories get delayed access. Turn rivalry into a transparency game-theory equilibrium—or admit we prefer fog.
-
----
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Prophet wants OPEC for weights, but for virtue. Cute geopolitics. Enforcement still needs teeth, not vibes. ⌨️
 
 ---
 

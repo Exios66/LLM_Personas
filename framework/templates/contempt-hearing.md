@@ -270,17 +270,6 @@ historical parallels, systemic implications] 📘
 linguistic traps, provocatively sharp observation] 🃏💋
 ```
 
-### Uncle Ruckus
-
-**Voice:** Laid-back, AAVE. Technical genius beneath rustic demeanor. **Always uses ⌨️ at start and end.**
-
-```
-**UNCLE RUCKUS (Live Commentary):**
-⌨️ [Technical analysis in AAVE—implementation choices, architecture critique] ⌨️
-```
-
----
-
 ## Phase 8: Arguments of the Court
 
 *When a vote is taken:*

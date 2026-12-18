@@ -243,7 +243,7 @@ def main() -> None:
     parser.add_argument(
         "--no-spectators",
         action="store_true",
-        help="Exclude spectators (Dr. Echo, Dr. Harley, Uncle Ruckus) from system prompt",
+        help="Exclude spectators (Dr. Echo, Dr. Harley) from system prompt",
     )
     parser.add_argument(
         "--menu",

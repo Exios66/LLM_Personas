@@ -33,7 +33,7 @@ The assembler uses these files when building prompts; if a file is missing, it f
 | **Checklist (Scribe)** | `framework/checklists/courtroom-scribe.md` | Transcript verification, certification |
 | **Checklist (Aegis)** | `framework/checklists/aegis-protocol.md` | F4+ Authority Assessment |
 | **Best Practices** | `courtroom/BEST_PRACTICES.md` | When to deliberate, efficient deliberations |
-| **Spectators** | `courtroom/spectators.md` | Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn, Uncle Ruckus |
+| **Spectators** | `courtroom/spectators.md` | Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn |
 | **Special Interest** | `framework/templates/special-interest-hearing.md` | Investigative hearing template |
 | **Contempt** | `framework/templates/contempt-hearing.md` | Contempt/prosecution template |
 | **State** | `state/current.md` | Session context (summary) |

@@ -324,7 +324,6 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 |----------------------------|----------------------------------------------------------|
 |**Dr. Echo Sageseeker**     |Psychohistorical analysis · Long-cycle pattern recognition|
 |**Dr. Harley Scarlet Quinn**|Satirical commentary · Adversarial framing                |
-|**Uncle Ruckus**            |Technical critique · Contrarian perspective               |
 
 -----
 

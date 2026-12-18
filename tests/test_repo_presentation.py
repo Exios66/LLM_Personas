@@ -110,3 +110,20 @@ def test_case_study_record_row_matches_export() -> None:
     expected = (f"{record['documents']} ({kinds['deliberation']} deliberations, "
                 f"{kinds['special_inquiry']} special inquir")
     assert expected in study
+
+
+REMOVED_PERSONA = "Uncle " + "Ruckus"  # split so this file does not match itself
+
+
+def test_removed_spectator_persona_appears_nowhere_in_the_repository() -> None:
+    out = subprocess.run(["git", "grep", "-nIi", REMOVED_PERSONA.split()[1], "--", ".", ":!tests/test_repo_presentation.py"],
+                         cwd=ROOT, capture_output=True, text=True).stdout
+    assert out == "", out[:2000]
+
+
+@pytest.mark.parametrize("feasibility", ["F3", "F5"])
+def test_runner_prompt_has_no_removed_spectator(feasibility: str) -> None:
+    from litigation.prompts.assembler import build_deliberation_prompts
+
+    system, user = build_deliberation_prompts("Pick a queue", feasibility)
+    assert REMOVED_PERSONA.split()[1].lower() not in (system + user).lower()

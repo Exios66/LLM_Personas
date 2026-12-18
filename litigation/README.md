@@ -207,7 +207,7 @@ Then open http://127.0.0.1:8765/ in a browser. Styling matches the courtroom por
 - **Rules** (`courtroom/RULES.md`)
 - **MFAF** (`framework/core/MFAF.md`) — Feasibility Assessment Framework
 - **Domain Experts** (`courtroom/domains/experts.yaml`) — Security, Database, Compliance, Infrastructure, Performance, Accessibility, i18n, Cryptography, API Design, Testing, Data Privacy, Observability, Resilience, Incident Response, DevOps, Documentation, Design Systems, Frontend, Mobile, AI/ML, Data Engineering, Cost, Sustainability, Ethics, QA Automation; advisory: UX, Legal
-- **Spectators** (`courtroom/spectators.md`) — Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn, Uncle Ruckus
+- **Spectators** (`courtroom/spectators.md`) — Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn
 - **Checklists** — Judge, Scribe, Aegis (F4+)
 - **Best practices** (`courtroom/BEST_PRACTICES.md`)
 - **Templates** — Special Interest Hearing, Contempt Hearing
@@ -226,7 +226,7 @@ See `litigation/prompts/README.md` for the full source map.
 ### Options
 
 - `--menu` — Show interactive menu (even when matter is provided)
-- `--no-spectators` — Exclude spectator commentary (Dr. Echo, Dr. Harley, Uncle Ruckus) from system prompt
+- `--no-spectators` — Exclude spectator commentary (Dr. Echo, Dr. Harley) from system prompt
 - `--no-save` — Do not save transcript
 - `--save-to litigation|courtroom` — Save to `litigation/transcripts/` (default) or `courtroom/transcripts/`
 

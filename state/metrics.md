@@ -297,7 +297,7 @@ This document tracks cumulative statistics across all MORNINGSTAR sessions. Upda
 1. **F5 concentration rising** — Jul 25 docket was majority existential (agentic + geopolitics + cyber).
 2. **SME utilization normalized** — F4+ Specialist Pilot actively used (6 specialist seatings).
 3. **Cross-precedent chaining** — FEAT/DEL/SEC matters explicitly cite each other within one session.
-4. **Spectator-rich records** — Echo, Harley, Uncle Ruckus present across all four Jul 25 proceedings.
+4. **Spectator-rich records** — Echo, Harley present across all four Jul 25 proceedings.
 
 ### Health Indicators
 
