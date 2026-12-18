@@ -101,7 +101,7 @@ For human-readable display and precedent indexing:
 | Proceeding Type | Format | Example |
 |-----------------|--------|---------|
 | Standard / Expedited | `In Re: [Subject] — [Concise Action]` | In Re: Framework Enhancements — Ratification of Slate 1 |
-| Special Interest | `Special Inquiry: [Subject] — [Focus]` | Special Inquiry: Bohemian Grove — Structure, Influence |
+| Special Interest | `Special Inquiry: [Subject] — [Focus]` | Special Inquiry: Checkout Outage — Timeline, Root Cause |
 | Contempt | `In Re: [Respondent] — Alleged Contempt` or `DOJ vs. [Respondent]` | In Re: Xenon — Alleged Contempt of Court |
 | Handoff | `Docket: [Case ID] — [Phase/Action]` | Docket: 2026-ARCH-002 — Implementation Handoff |
 

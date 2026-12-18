@@ -22,3 +22,8 @@ inquiries into political and public-affairs topics, a taxation debate, two death
 a LIL_JEFF audit handoff. None of them is among the 13 rulings in the court record
 ([`portfolio/data/morningstar.json`](../portfolio/data/morningstar.json)), so moving them changed no ruling,
 vote or dissent.
+
+## `state-backups/`
+
+Two snapshots of `state/current.md` (February and July 2026) that record the archived hearings above. The
+procedure in `framework/core/procedures.md` recreates `state/backups/` when a new backup is taken.

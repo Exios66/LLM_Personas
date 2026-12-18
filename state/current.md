@@ -79,7 +79,6 @@ Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching
 <!-- Critical information the court must remember across interactions -->
 
 - **2026-07-25 Hot-Button Docket:** Four expansive proceedings with spectators (Echo, Harley), SMEs, and expert witnesses. Binding stack: APMS + SCG + AFAP + SEC-003 findings.
-- Xenon Fraud Hearing (2026-CONT-002): Special Interest Hearing held for *The People vs. Elon Musk*; 3 witnesses; 5 findings.
 - Security posture (2026-SEC-001): No working-tree secrets detected by common patterns; primary risks process-driven.
 - Aegis Protocol (2026-ARCH-002): 15 enhancements adopted; handoff to LIL_JEFF.
 - Edward pattern: favor reducing operator memory load; design for tired rubber-stamp humans (Jul 25).

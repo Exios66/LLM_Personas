@@ -443,11 +443,11 @@ To maintain judicial dignity and operational clarity, all transcript titles (the
 
 #### 8.5.2 Special Interest Hearings (Investigative)
 *   **Format:** `Special Inquiry: [Subject] — [Specific Focus]`
-*   *Example:* `Special Inquiry: Bohemian Grove — Structure, Influence, Secrecy`
+*   *Example:* `Special Inquiry: Checkout Outage — Timeline, Root Cause, Accountability`
 
 #### 8.5.3 Contempt & Prosecution Hearings (Adversarial)
 *   **Format:** `The Department of Existential Justice vs. [Respondent]`
-*   *Example:* `The Department of Existential Justice vs. Elon Musk`
+*   *Example:* `The Department of Existential Justice vs. The Flaky Integration Test`
 
 #### 8.5.4 Handoffs & Administrative Records
 *   **Format:** `Docket: [Subject] — [Phase/Action]`

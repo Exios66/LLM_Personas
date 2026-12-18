@@ -304,7 +304,7 @@ YYYYMMDD_HHMMSS_special_interest_[subject_slug].md
 ```
 
 Examples:
-- `20260214_153000_special_interest_epstein_disclosure.md`
+- `20260214_153000_special_interest_checkout_outage.md`
 - `20260214_170000_special_interest_authentication_breach.md`
 - `20260214_183000_special_interest_data_leak_investigation.md`
 
