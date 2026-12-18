@@ -12,7 +12,7 @@ cd LLM_Personas
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pip install pandas   # used by index.qmd corpus stats on render
+pip install -r posit/requirements.txt   # pandas and Jupyter, for rendering index.qmd
 ```
 
 ## 2. Use the court (Cursor / agents)

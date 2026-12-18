@@ -1,4 +1,4 @@
 {
   "globs": ["**/*.md", "**/*.markdown"],
-  "ignores": ["node_modules", ".git"]
+  "ignores": ["node_modules", ".git", "posit/site", "posit/_site", ".venv"]
 }

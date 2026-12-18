@@ -17,6 +17,26 @@ Format: `[YYYY-MM-DD] Category: Description (Vote if applicable)`
 
 ---
 
+## [2026-12-18] - Repository Restructure & README Rewrite
+
+### Changed
+
+- **README** rewritten for the portfolio: about 680 lines down to 129, with the reference material moved to `docs/`.
+- **Layout**: `core/`, `checklists/`, `templates/`, `reference_files/` and `references/` merged into `framework/`; the browser UI (`courtroom/live/`) and proxy (`backend/`) moved to `web/`; `requirements-posit.txt` moved to `posit/requirements.txt`. The prompt source map (`litigation/prompts/sources.py`) and every link follow.
+- **Docs**: `docs/` is the single manual (`README.md`, `onboarding.md`, `the-court.md`, `commands.md`, glossary, runbook, edge cases); dated working notes moved to `docs/notes/`.
+- **Posit site**: `posit/site/` is generated at publish time and no longer committed. Repository links on published pages now point at the published page or at GitHub (unresolved-link warnings in the render: 41 → 2).
+- **pyproject.toml**: author, description, case-study homepage and source URL.
+
+### Removed
+
+- `wiki/` (an in-repo copy of the GitHub wiki), `architecture-overview.md`, the root `index.html` (a copy of the live UI), the empty `octavius_summaries/` and a saved third-party web page in `docs/`.
+
+### Archived
+
+- Companion personas LIL_JEFF, OCTAVIUS and Aegis, and nine transcripts outside the court's purpose, moved to `archive/`. The court record keeps all 13 rulings; the Aegis checklist the runner loads at F4+ stays in `framework/checklists/`.
+
+---
+
 ## [2026-11-29] - Hardening Pass & Portfolio Artifacts
 
 ### Fixed

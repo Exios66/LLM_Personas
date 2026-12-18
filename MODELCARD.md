@@ -49,15 +49,6 @@ The system is designed to work as a **Cursor AI agent**, a **local LLM workflow*
 │  │  Effort Bands   │   │  Specialist  │   │                   │   │
 │  └─────────────────┘   └──────────────┘   └───────────────────┘   │
 │                                                                     │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │              COMPANION AGENT ECOSYSTEM                      │   │
-│  │                                                             │   │
-│  │  LIL_JEFF (CodeFarm)  │  OCTAVIUS (R/Quarto)  │  AEGIS     │   │
-│  │  CodeFarmer           │  Apollo               │  Protocol  │   │
-│  │  Programmatron        │  Kronos               │  (Central  │   │
-│  │  CritiBot             │  Morningstar          │  Authority)│   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                                                                     │
 │  ┌───────────────────────────────────────────────────────────────┐ │
 │  │  LITIGATION RUNNER — Local/Free LLM Support                   │ │
 │  │  Ollama · LM Studio · OpenRouter                              │ │
@@ -198,52 +189,12 @@ Template: [`framework/templates/contempt-hearing.md`](framework/templates/contem
 
 -----
 
-## Companion Agent Ecosystem
+## Companion Personas (archived)
 
-### LIL_JEFF — CodeFarm
-
-A three-persona implementation agent ecosystem that activates on MORNINGSTAR handoff. Specializes in complete, production-ready code delivery.
-
-|Persona          |Function                                                   |
-|-----------------|-----------------------------------------------------------|
-|**CodeFarmer**   |Architectural planning · Sprint management · Module scoping|
-|**Programmatron**|Code authorship · Pattern implementation · Refactoring     |
-|**CritiBot**     |Code review · Security scanning · Test coverage analysis   |
-
-**Protocol:** All code is complete on delivery — no placeholders, no stubs, no TODOs in production paths. Handoff governed by [`framework/core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md).
-
------
-
-### OCTAVIUS — The Triumvirate (R/Quarto Data Science)
-
-A specialized triad for statistical computing, reproducible research, and data science workflows in R and Quarto.
-
-|Member         |Function                                                            |
-|---------------|--------------------------------------------------------------------|
-|**APOLLO**     |R code authorship · Quarto document creation · tidyverse/tidymodels |
-|**KRONOS**     |QA review · Time tracking · CRITICAL error flagging                 |
-|**MORNINGSTAR**|Final verification · Scientific integrity review · Executive Summary|
-
-**Protocol:** All code delivered in runnable Quarto chunks with proper YAML frontmatter. KRONOS CRITICAL issues block session completion. Every session produces a timestamped Executive Summary in `octavius_summaries/`.
-
------
-
-### Aegis Protocol — Central Authority (Level 10)
-
-The highest-authority intervention mechanism. Reserved for security incidents, rogue agent containment, ethical dilemmas, crisis management, and meta-deliberation (reviewing MORNINGSTAR’s own processes).
-
-**Authority Structure:**
-
-```
-Supreme Overseer: Lucius Morningstar
-  └─ MORNINGSTAR (Judicial Branch — escalation target for Aegis)
-       └─ Aegis Protocol (Authority Level 10)
-            ├─ The Sage — Primary Agent
-            ├─ The Chronicler — Secondary Agent
-            └─ The Watcher — Tertiary Agent
-```
-
-**Scenario Library:** Security breaches · Ethical dilemmas · System failures · Black Swan events · Rogue agent containment (Cyber Psychosis) · Meta-deliberation on transcript integrity
+Three side personas grew up next to the court: LIL_JEFF (implementation handoffs), OCTAVIUS (R and Quarto data
+science) and Aegis Protocol (security and crisis authority). They were moved to
+[`archive/companions/`](archive/companions/) in December 2026 and are not maintained. The Aegis checklist the
+runner adds to F4 and F5 prompts stays in [`framework/checklists/`](framework/checklists/aegis-protocol.md).
 
 -----
 
@@ -383,9 +334,7 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 |-----------------------------------------------------------|--------|---------------------------------------------|
 |[`judge-morningstar.md`](framework/checklists/judge-morningstar.md)|Judge   |Deliberation flow · Session lifecycle        |
 |[`courtroom-scribe.md`](framework/checklists/courtroom-scribe.md)  |SCRIBE  |Transcript certification · State management  |
-|[`octavius.md`](./archive/companions/checklists/octavius.md)                  |OCTAVIUS|R/Quarto workflow · Triumvirate coordination |
 |[`aegis-protocol.md`](framework/checklists/aegis-protocol.md)      |Aegis   |Security invocation · Containment protocols  |
-|[`critibot-review.md`](./archive/companions/checklists/critibot-review.md)    |CritiBot|Code review standards · Coverage requirements|
 
 -----
 
@@ -393,16 +342,12 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 
 |Metric                |Value                                     |
 |----------------------|------------------------------------------|
-|Total Commits         |58                                        |
-|Open Issues           |9                                         |
-|Forks                 |1                                         |
-|Stars                 |1                                         |
-|Active Agents         |4 (MORNINGSTAR, LIL_JEFF, OCTAVIUS, AEGIS)|
+|Active Agents         |1 (MORNINGSTAR)                           |
 |SME Domains Registered|27                                        |
 |Feasibility Levels    |6 (F0–F5)                                 |
 |Proceeding Types      |4                                         |
-|Template Files        |5                                         |
-|Checklist Files       |5                                         |
+|Template Files        |6                                         |
+|Checklist Files       |3                                         |
 
 -----
 
@@ -416,7 +361,6 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 │  /morningstar   Initialize session                      │
 │  /update        Checkpoint state                        │
 │  /end           Close session + finalize records        │
-│  /aegis         Invoke Aegis Protocol                   │
 │                                                         │
 │  SME COMMANDS                                           │
 │  /summon X-expert     Expert Witness (0 votes)          │

@@ -22,6 +22,7 @@ Quarto website for the MORNINGSTAR / LLM_Personas corpus, modeled on the JackJBu
 From the **repository root**:
 
 ```bash
+pip install -r posit/requirements.txt          # render dependencies (pandas, Jupyter)
 python scripts/build_posit_site_pages.py
 cd posit && quarto render
 python scripts/publish_posit_morningstar.py --skip-render
