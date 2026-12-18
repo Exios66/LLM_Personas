@@ -61,9 +61,9 @@ Every valid `state/current.md` MUST contain these sections in order:
 | Field | Format | Validation | Required |
 |-------|--------|------------|----------|
 | **Last updated** | `YYYY-MM-DD` | Valid date, not future | YES |
-| **Session** | `YYYY-CATC-NNN` | Year-Category-Sequence; per `core/case-format.md` | YES |
+| **Session** | `YYYY-CATC-NNN` | Year-Category-Sequence; per `framework/core/case-format.md` | YES |
 
-**Session ID Format:** Align with case numbering. See `core/case-format.md` for full category list (ARCH, INFRA, DEL, CONT, SEC, EXEC, FEAT, BUG, MAINT, DOC).
+**Session ID Format:** Align with case numbering. See `framework/core/case-format.md` for full category list (ARCH, INFRA, DEL, CONT, SEC, EXEC, FEAT, BUG, MAINT, DOC).
 
 ---
 
@@ -530,7 +530,7 @@ If state validation fails:
 1. **Check `CHANGELOG.md`** for recent decisions
 2. **Check `courtroom/transcripts/`** for deliberation records
 3. **Reconstruct state** from available evidence
-4. **Use recovery protocol** in `core/error-recovery.md`
+4. **Use recovery protocol** in `framework/core/error-recovery.md`
 
 Do not attempt to initialize a session with invalid state. The court requires solid ground.
 

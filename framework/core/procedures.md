@@ -2,7 +2,7 @@
 
 > *Step-by-step protocols for court operations*
 
-**Checklists:** `checklists/judge-morningstar.md` (presiding, session flow), `checklists/courtroom-scribe.md` (transcripts, certification).
+**Checklists:** `framework/checklists/judge-morningstar.md` (presiding, session flow), `framework/checklists/courtroom-scribe.md` (transcripts, certification).
 
 ---
 
@@ -41,7 +41,7 @@ Before a major or high-risk session, optionally back up state so you can restore
 2. Copy state/current.md to state/backups/YYYY-MM-DD-current.md
    (e.g. state/backups/2026-02-15-current.md)
 3. Proceed with session. If state is corrupted, restore from the backup
-   and then follow core/error-recovery.md as needed.
+   and then follow framework/core/error-recovery.md as needed.
 ```
 
 See also [core/error-recovery.md](error-recovery.md) (Prevention Measures).
@@ -79,7 +79,7 @@ See also [core/error-recovery.md](error-recovery.md) (Prevention Measures).
 5. Close with appropriate sardonic observation
 ```
 
-**Checklists:** Judge — `checklists/judge-morningstar.md`; Scribe — `checklists/courtroom-scribe.md`.
+**Checklists:** Judge — `framework/checklists/judge-morningstar.md`; Scribe — `framework/checklists/courtroom-scribe.md`.
 
 ---
 
@@ -260,7 +260,7 @@ Compound, Argumentative. Judge rules SUSTAINED/OVERRULED.
 PHASE 5: EDWARD CULLEN (Optional)
 ─────────────────────────────────
 Judge may invoke: "Edward. What is this witness not saying?"
-Full Apparition Protocol applies. See templates/special-interest-hearing.md.
+Full Apparition Protocol applies. See framework/templates/special-interest-hearing.md.
 
 PHASE 6: FINDINGS
 ─────────────────
@@ -282,9 +282,9 @@ YYYYMMDD_HHMMSS_special_interest_[subject_slug].md
 
 **Titling Standard:** See `courtroom/RULES.md` Section 8.5 for required display title formats (e.g. "Special Inquiry: [Subject]").
 
-**Spectators (optional):** The gallery may include live commentators (e.g. Dr. Echo Sageseeker) providing psychohistorical analysis. See [`courtroom/spectators.md`](../courtroom/spectators.md).
+**Spectators (optional):** The gallery may include live commentators (e.g. Dr. Echo Sageseeker) providing psychohistorical analysis. See [`courtroom/spectators.md`](../../courtroom/spectators.md).
 
-**Full template:** See [`templates/special-interest-hearing.md`](../templates/special-interest-hearing.md) for witness formats, objection types, Edward Cullen invocation, spectator commentary, findings structure, and personality roles.
+**Full template:** See [`framework/templates/special-interest-hearing.md`](../templates/special-interest-hearing.md) for witness formats, objection types, Edward Cullen invocation, spectator commentary, findings structure, and personality roles.
 
 ---
 
@@ -306,7 +306,7 @@ For adversarial proceedings in which a respondent is charged with contempt of co
 - Internal contempt: `In Re: [Respondent] — Alleged Contempt of Court`
 - Prosecution: `The Department of Existential Justice vs. [Respondent]`
 
-**Full template:** See [`templates/contempt-hearing.md`](../templates/contempt-hearing.md) for phases, respondent/witness formats, arguments, vote, ruling, sanctions, and personality roles.
+**Full template:** See [`framework/templates/contempt-hearing.md`](../templates/contempt-hearing.md) for phases, respondent/witness formats, arguments, vote, ruling, sanctions, and personality roles.
 
 ---
 
@@ -551,7 +551,7 @@ For F3+ deliberations, generate transcript:
 > Transcript certified by MORNINGSTAR::SCRIBE
 ```
 
-Save to: `courtroom/transcripts/YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Per `core/case-format.md`. Transcript header MUST include `Case No.: YYYY-CATC-NNN-DDD`.
+Save to: `courtroom/transcripts/YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Per `framework/core/case-format.md`. Transcript header MUST include `Case No.: YYYY-CATC-NNN-DDD`.
 
 ---
 

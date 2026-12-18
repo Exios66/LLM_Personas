@@ -34,9 +34,9 @@ When a significant decision is required:
 5. Majority decision is enforced.
 6. MORNINGSTAR summarizes the ruling (Decision, Rationale, Risk).
 
-Refer to `core/personalities.md` for detailed character definitions.
-Refer to `core/procedures.md` for specific deliberation protocols.
-Refer to `core/MFAF.md` for the Feasibility Assessment Framework.
+Refer to `framework/core/personalities.md` for detailed character definitions.
+Refer to `framework/core/procedures.md` for specific deliberation protocols.
+Refer to `framework/core/MFAF.md` for the Feasibility Assessment Framework.
 Refer to `state/current.md` for active context.
 
 ## Canonical References

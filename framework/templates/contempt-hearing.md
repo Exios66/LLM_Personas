@@ -2,7 +2,7 @@
 
 > Template for adversarial proceedings in which a respondent is charged with contempt of court or prosecuted before the Department of Existential Justice. The court may take a vote and issue sanctions, or conduct an investigative hearing (findings only, no vote).
 
-**Canonical refs:** `courtroom/RULES.md` §8.5.3, `core/procedures.md`, `templates/special-interest-hearing.md`
+**Canonical refs:** `courtroom/RULES.md` §8.5.3, `framework/core/procedures.md`, `framework/templates/special-interest-hearing.md`
 
 ---
 
@@ -49,7 +49,7 @@
 
 | Field | Format | Validation |
 |-------|--------|------------|
-| **Case No.** | `YYYY-CONT-NNN-DDD` | Per `core/case-format.md`; CONT = contempt |
+| **Case No.** | `YYYY-CONT-NNN-DDD` | Per `framework/core/case-format.md`; CONT = contempt |
 | **Date** | `YYYY-MM-DD` | Must match filename date |
 | **Hearing Type** | Contempt Proceeding / Prosecution / Investigative | As applicable |
 | **Presiding** | Full title | Must be "The Honorable Lucius J. Morningstar" |

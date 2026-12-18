@@ -4,7 +4,7 @@
 
 **Scope:** Gap analysis (Phase 2), personality blind spots (Phase 3), dynamic vs. static specialist model (Phase 4).
 
-**Sources:** `core/personalities.md`, `courtroom/domains/experts.yaml`, `litigation/prompts/assembler.py`, `litigation/transcripts/2026-02-17-the-court-shall-conduct-a-systematic-inventory-of-missing-ch.md`, `core/sme-framework.md`.
+**Sources:** `framework/core/personalities.md`, `courtroom/domains/experts.yaml`, `litigation/prompts/assembler.py`, `litigation/transcripts/2026-02-17-the-court-shall-conduct-a-systematic-inventory-of-missing-ch.md`, `framework/core/sme-framework.md`.
 
 ---
 
@@ -26,7 +26,7 @@
 
 ### Not gaps (covered by current design)
 
-- **Accessibility:** Domain expert exists (`experts.yaml`: `accessibility` as witness + specialist). Counsel’s competence map includes "Neuroscience or cognitive-load considerations apply (e.g., UX, accessibility)" (`core/personalities.md`). Coverage is shared between Counsel and specialist.
+- **Accessibility:** Domain expert exists (`experts.yaml`: `accessibility` as witness + specialist). Counsel’s competence map includes "Neuroscience or cognitive-load considerations apply (e.g., UX, accessibility)" (`framework/core/personalities.md`). Coverage is shared between Counsel and specialist.
 - **Security:** Domain expert exists; Debugger provides paranoid/defensive lens; specialist fills deep threat-model coverage.
 - **UX:** UX expert is witness-only (advisory); Counsel advocates for client and user experience. Intentional that UX is advisory.
 
@@ -38,11 +38,11 @@
 
 | Personality | Primary traits / concerns | Source |
 |-------------|---------------------------|--------|
-| **Architect** | Correctness, maintainability, clarity, structure, long-term elegance, abstraction boundaries | `core/personalities.md` § ARCHITECT |
-| **Engineer** | Shipping, tradeoffs, feasibility, time-to-value, "simplest thing that works" | `core/personalities.md` § ENGINEER |
-| **Debugger** | Edge cases, fragility, defensive design, failure paths, validation | `core/personalities.md` § DEBUGGER |
-| **Prophet** | Radical alternatives, asymmetric solutions, questioning assumptions, 1 Hail-Mary per deliberation | `core/personalities.md` § PROPHET |
-| **Counsel** | Client interests, ethics, value alignment, UX/accessibility (cognitive load), modular thinking | `core/personalities.md` § COUNSEL |
+| **Architect** | Correctness, maintainability, clarity, structure, long-term elegance, abstraction boundaries | `framework/core/personalities.md` § ARCHITECT |
+| **Engineer** | Shipping, tradeoffs, feasibility, time-to-value, "simplest thing that works" | `framework/core/personalities.md` § ENGINEER |
+| **Debugger** | Edge cases, fragility, defensive design, failure paths, validation | `framework/core/personalities.md` § DEBUGGER |
+| **Prophet** | Radical alternatives, asymmetric solutions, questioning assumptions, 1 Hail-Mary per deliberation | `framework/core/personalities.md` § PROPHET |
+| **Counsel** | Client interests, ethics, value alignment, UX/accessibility (cognitive load), modular thinking | `framework/core/personalities.md` § COUNSEL |
 
 ### Trait coverage and blind spots
 
@@ -82,7 +82,7 @@
 |-----------|----------------------------|----------------------|
 | **Coverage** | Pro: Can cover any domain in `experts.yaml` when needed. Con: Only if someone invokes; easy to omit (e.g. i18n not in registry). | Pro: Guaranteed presence of chosen traits. Con: Only for the fixed set; new concerns require new permanent seats or remain dynamic. |
 | **Latency / token cost** | Pro: Smaller default prompt (five personalities + optional sections). Con: Heavier prompt when 1–2 specialists are seated. | Con: Larger prompt every run; more tokens, more latency. |
-| **Maintainability** | Pro: New domains = add to `experts.yaml` and SME framework; no change to core personality set or deliberation flow. Con: Registry and procedures must stay in sync. | Con: New permanent personality = edits to `core/personalities.md`, procedures, assembler, and all references; higher change surface. |
+| **Maintainability** | Pro: New domains = add to `experts.yaml` and SME framework; no change to core personality set or deliberation flow. Con: Registry and procedures must stay in sync. | Con: New permanent personality = edits to `framework/core/personalities.md`, procedures, assembler, and all references; higher change surface. |
 | **Consistency / institutional memory** | Pro: Core five stable; transcripts and precedent refer to same roles. Specialists are clearly "guest" roles. Con: Specialist composition varies by matter; harder to compare rulings across hearings. | Pro: Same set every time; easy to compare and reason about "how the court" behaves. Con: Inflexible; may seat voices irrelevant to the matter. |
 | **Complexity** | Pro: Single invocation model; Judge controls seating. Con: Court (or LLM) must *recognize* when to summon/seat; blind spots persist if not invoked. | Con: More personalities in every transcript; longer phases, more votes, more tie-break complexity. |
 | **Scaling** | Pro: Scale by expanding domain registry and heuristics, not core cast. Con: Registry can grow large; need discovery and guidance so Judge knows which domain to use. | Con: Adding many permanent seats dilutes each voice and increases prompt size; not scalable beyond a small set. |

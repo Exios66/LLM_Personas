@@ -21,7 +21,7 @@ Each entry:
 | Scenario | Behavior / limitation | Workaround / note |
 |----------|------------------------|--------------------|
 | Opening `portal/viewer.html` via `file://` | Browser may block `fetch()` of local transcript files (CORS). List may be empty or only show hardcoded `KNOWN_TRANSCRIPTS`. | Serve the project over HTTP (e.g. `python3 -m http.server 8080`) and open `http://localhost:8080/portal/viewer.html`; or use `./portal/launch.sh` to open exported HTML. |
-| Transcript filename not `YYYY-MM-DD-*` or `YYYYMMDD_HHMMSS_*` | Launch script and generate.py may show "Unknown" date or parse title incorrectly. | Per [core/case-format.md](../core/case-format.md): Standard `YYYY-MM-DD-[matter-slug].md`; Special Interest `YYYYMMDD_HHMMSS_special_interest_[subject].md`. See [portal/README.md](../courtroom/portal/README.md). |
+| Transcript filename not `YYYY-MM-DD-*` or `YYYYMMDD_HHMMSS_*` | Launch script and generate.py may show "Unknown" date or parse title incorrectly. | Per [core/case-format.md](../framework/core/case-format.md): Standard `YYYY-MM-DD-[matter-slug].md`; Special Interest `YYYYMMDD_HHMMSS_special_interest_[subject].md`. See [portal/README.md](../courtroom/portal/README.md). |
 | No `.html` in `courtroom/transcripts/` for a given `.md` | Launch script will call `portal/export_transcript.py` to generate HTML on demand. | Requires Python 3. If export fails, run the export command manually (see RUNBOOK). |
 | `portal/launch.sh` not executable | Shell reports "permission denied." | Run `chmod +x portal/launch.sh` once. |
 
@@ -31,7 +31,7 @@ Each entry:
 
 | Scenario | Behavior / limitation | Workaround / note |
 |----------|------------------------|--------------------|
-| `state/current.md` missing | MORNINGSTAR may open with "no state" or assume empty context. | Create from template in [templates/session-start.md](../templates/session-start.md) or [core/state-schema.md](../core/state-schema.md). |
+| `state/current.md` missing | MORNINGSTAR may open with "no state" or assume empty context. | Create from template in [templates/session-start.md](../framework/templates/session-start.md) or [core/state-schema.md](../framework/core/state-schema.md). |
 | State file invalid (e.g. missing required section) | Validation per state-schema may fail; recovery procedures apply. | Run validation checklist before major sessions; backup state (see procedures). |
 | Multiple sessions / users editing state | No locking. Last writer wins; risk of overwrite. | By design: single-operator assumption. Backup before major edits. |
 
@@ -42,7 +42,7 @@ Each entry:
 | Scenario | Behavior / limitation | Workaround / note |
 |----------|------------------------|--------------------|
 | Task is mixed (e.g. decide API shape + implement in R) | Deliberation stays with MORNINGSTAR; R implementation goes to OCTAVIUS. Hand off in two steps. | Specify in handoff: "Implement the agreed design in R per OCTAVIUS." |
-| LIL_JEFF given R/Quarto task | LIL_JEFF may implement in R but OCTAVIUS is the designated R/Quarto agent with THE_RULES and summaries. | Prefer invoking octavius for R/Quarto work. See [core/inter-agent-protocol.md](../core/inter-agent-protocol.md). |
+| LIL_JEFF given R/Quarto task | LIL_JEFF may implement in R but OCTAVIUS is the designated R/Quarto agent with THE_RULES and summaries. | Prefer invoking octavius for R/Quarto work. See [core/inter-agent-protocol.md](../framework/core/inter-agent-protocol.md). |
 
 ---
 

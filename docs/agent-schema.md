@@ -63,4 +63,4 @@ These remain N/A unless Cursor gains equivalent configuration surfaces.
 - **Handoff:** `courtroom/transcripts/HANDOFF-2026-ARCH-001.md`
 - **Precedent:** 2026-ARCH-001-001 (BINDING)
 - **CrewAI:** [Customizing Agents — Key attributes](https://docs.crewai.com/how-to/Customizing-Agents/#key-attributes-for-customization)
-- **Protocol:** `core/inter-agent-protocol.md` (handoff and `allow_delegation`)
+- **Protocol:** `framework/core/inter-agent-protocol.md` (handoff and `allow_delegation`)

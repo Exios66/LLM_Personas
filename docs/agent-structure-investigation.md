@@ -28,7 +28,7 @@
 | **Cache** | Whether agent uses cache for tool usage | **N/A.** Not exposed in Cursor subagent model. |
 | **Max RPM** | Max requests per minute | **N/A.** Cursor/platform concern, not per-agent in our repo. |
 | **Verbose** | Detailed logging of agent actions | **N/A.** Not configurable in our agent files. |
-| **Allow Delegation** | Whether agent can delegate to other agents | **High (concept).** We have handoff rules in `core/inter-agent-protocol.md`. Could add `allow_delegation` as a documented trait (e.g. MORNINGSTAR may hand off to LIL_JEFF; LIL_JEFF may suggest OCTAVIUS). |
+| **Allow Delegation** | Whether agent can delegate to other agents | **High (concept).** We have handoff rules in `framework/core/inter-agent-protocol.md`. Could add `allow_delegation` as a documented trait (e.g. MORNINGSTAR may hand off to LIL_JEFF; LIL_JEFF may suggest OCTAVIUS). |
 | **Max Iter** | Max iterations per task | **N/A.** Not exposed in Cursor. |
 | **Max Execution Time** | Max time to complete a task | **N/A.** Not exposed in Cursor. |
 | **System Template** | System format for the agent | **Medium.** Our body *is* the system content; we could document a standard structure (e.g. Core Directives, Procedures, References) as the "template." |
@@ -59,7 +59,7 @@
 
 ### 3.4 Template standardization
 
-- **System template:** Document in `docs/` or `core/` a recommended structure for agent body (e.g. Identity → Directives → Procedures → References). Do not require it for existing agents; use for new agents and gradual refactors.
+- **System template:** Document in `docs/` or `framework/core/` a recommended structure for agent body (e.g. Identity → Directives → Procedures → References). Do not require it for existing agents; use for new agents and gradual refactors.
 
 ---
 
@@ -75,7 +75,7 @@
 
 1. **Schema/doc:** Add `docs/agent-schema.md` (or a section in Repository Map / ONBOARDING) describing optional frontmatter: `role`, `goal`, `backstory`, `allow_delegation`, and optional `response_format`.
 2. **Implement:** Extend `.cursor/agents/morningstar.md`, `lil-jeff.md`, `octavius.md` with the new optional fields; keep body as-is or add one-line backstory references where useful.
-3. **Protocol:** In `core/inter-agent-protocol.md`, add a one-line note that agent frontmatter may include `allow_delegation` for clarity.
+3. **Protocol:** In `framework/core/inter-agent-protocol.md`, add a one-line note that agent frontmatter may include `allow_delegation` for clarity.
 4. **Changelog:** Record adoption and hand off implementation to LIL_JEFF per project norms.
 
 ---

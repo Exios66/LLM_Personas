@@ -108,5 +108,5 @@ We take security seriously and appreciate responsible disclosure.
 ## References
 
 - Internal security hearing: `courtroom/transcripts/20260216_133000_special_interest_internal_security_aegis.md`
-- Error recovery: `core/error-recovery.md`
+- Error recovery: `framework/core/error-recovery.md`
 - Runbook: `docs/RUNBOOK.md`

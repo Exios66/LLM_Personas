@@ -20,10 +20,10 @@ CANONICAL = {
 }
 SCALE_DOCS = [
     "courtroom/RULES.md",
-    "core/MFAF.md",
+    "framework/core/MFAF.md",
     "README.md",
     "MODELCARD.md",
-    "checklists/judge-morningstar.md",
+    "framework/checklists/judge-morningstar.md",
     "wiki/Command-Reference.md",
 ]
 # Every label ever used for a feasibility level, including the retired MFAF ones.
@@ -45,7 +45,7 @@ def test_feasibility_labels_agree_across_documents() -> None:
 
 
 def test_mfaf_infrastructural_category_uses_fx_tag() -> None:
-    text = (REPO_ROOT / "core" / "MFAF.md").read_text(encoding="utf-8")
+    text = (REPO_ROOT / "framework" / "core" / "MFAF.md").read_text(encoding="utf-8")
     assert "| **FX** | Infrastructural" in text
     assert "| **F0** | Infrastructural" not in text
 

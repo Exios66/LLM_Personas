@@ -9,7 +9,7 @@
 | Symptom | Action | Doc |
 |---------|--------|-----|
 | Portal won’t launch or "permission denied" | `chmod +x courtroom/portal/launch.sh`; run from project root | [courtroom/portal/README.md](../courtroom/portal/README.md) |
-| No transcripts found | Ensure `.md` files exist in `courtroom/transcripts/` with naming per [core/case-format.md](../core/case-format.md): `YYYY-MM-DD-[matter-slug].md` or `YYYYMMDD_HHMMSS_special_interest_[subject].md` | [courtroom/portal/README.md](../courtroom/portal/README.md) |
+| No transcripts found | Ensure `.md` files exist in `courtroom/transcripts/` with naming per [core/case-format.md](../framework/core/case-format.md): `YYYY-MM-DD-[matter-slug].md` or `YYYYMMDD_HHMMSS_special_interest_[subject].md` | [courtroom/portal/README.md](../courtroom/portal/README.md) |
 | Viewer doesn’t list my transcript | Add the filename to `KNOWN_TRANSCRIPTS` in `courtroom/portal/viewer.html`, or use `./courtroom/portal/launch.sh` (discovers from directory) | [courtroom/portal/README.md](../courtroom/portal/README.md) |
 | Export to HTML fails | Run manually: `python3 courtroom/portal/export_transcript.py courtroom/transcripts/<file>.md -o courtroom/portal/exports/<file>.html` | [courtroom/portal/README.md](../courtroom/portal/README.md) |
 
@@ -19,10 +19,10 @@
 
 | Symptom | Action | Doc |
 |---------|--------|-----|
-| State file missing or corrupted | Restore from backup if you have one; otherwise follow recovery levels 1–4 | [core/error-recovery.md](../core/error-recovery.md) |
-| Need to roll back a bad decision | Follow rollback protocol: document, revert state, update changelog | [core/error-recovery.md](../core/error-recovery.md) |
-| Not sure if state is valid | Check against required sections and fields | [core/state-schema.md](../core/state-schema.md) |
-| Want to checkpoint before a big session | Copy `state/current.md` to e.g. `state/backups/YYYY-MM-DD-current.md` | [core/procedures.md](../core/procedures.md) (State backup) |
+| State file missing or corrupted | Restore from backup if you have one; otherwise follow recovery levels 1–4 | [core/error-recovery.md](../framework/core/error-recovery.md) |
+| Need to roll back a bad decision | Follow rollback protocol: document, revert state, update changelog | [core/error-recovery.md](../framework/core/error-recovery.md) |
+| Not sure if state is valid | Check against required sections and fields | [core/state-schema.md](../framework/core/state-schema.md) |
+| Want to checkpoint before a big session | Copy `state/current.md` to e.g. `state/backups/YYYY-MM-DD-current.md` | [core/procedures.md](../framework/core/procedures.md) (State backup) |
 
 ---
 
@@ -30,10 +30,10 @@
 
 | Symptom | Action | Doc |
 |---------|--------|-----|
-| When should I convene vs not? | Use Dissolution Protocol: F0, pure implementation, already decided → don’t convene | [core/procedures.md](../core/procedures.md#when-not-to-convene-dissolution-protocol) |
-| How do I summon an expert? | `/summon <domain>-expert` (Witness) or `/seat <domain>-specialist` (Judge only, F3+) | [courtroom/domains/README.md](../courtroom/domains/README.md), [core/sme-framework.md](../core/sme-framework.md) |
-| Which agent for R/Quarto? | Use **octavius** subagent. For general code, use **lil-jeff**. For decisions, use **morningstar**. | [core/inter-agent-protocol.md](../core/inter-agent-protocol.md) |
-| How to cite a prior ruling? | Use Case ID per [core/case-format.md](../core/case-format.md): `Per 2026-DEL-004-001` or `See Case 2026-DEL-004-001` | [courtroom/precedents.md](../courtroom/precedents.md#citation-format) |
+| When should I convene vs not? | Use Dissolution Protocol: F0, pure implementation, already decided → don’t convene | [core/procedures.md](../framework/core/procedures.md#when-not-to-convene-dissolution-protocol) |
+| How do I summon an expert? | `/summon <domain>-expert` (Witness) or `/seat <domain>-specialist` (Judge only, F3+) | [courtroom/domains/README.md](../courtroom/domains/README.md), [core/sme-framework.md](../framework/core/sme-framework.md) |
+| Which agent for R/Quarto? | Use **octavius** subagent. For general code, use **lil-jeff**. For decisions, use **morningstar**. | [core/inter-agent-protocol.md](../framework/core/inter-agent-protocol.md) |
+| How to cite a prior ruling? | Use Case ID per [core/case-format.md](../framework/core/case-format.md): `Per 2026-DEL-004-001` or `See Case 2026-DEL-004-001` | [courtroom/precedents.md](../courtroom/precedents.md#citation-format) |
 
 ---
 

@@ -61,12 +61,12 @@ import pandas as pd
 root = Path("..").resolve()
 stats = [
     ("Wiki pages", len(list((root / "wiki").glob("*.md"))), "wiki/"),
-    ("Core law documents", len(list((root / "core").glob("*.md"))), "core/"),
+    ("Core law documents", len(list((root / "framework" / "core").glob("*.md"))), "framework/core/"),
     ("Certified transcripts", len(list((root / "courtroom/transcripts").glob("*.md"))), "courtroom/transcripts/"),
     ("Agent definitions", len(list((root / "agents").glob("*.md"))), "agents/"),
     ("Agent skills", len(list((root / "agents/skills").glob("*.md"))), "agents/skills/"),
-    ("Checklists", len(list((root / "checklists").glob("*.md"))), "checklists/"),
-    ("Templates", len(list((root / "templates").glob("*.md"))), "templates/"),
+    ("Checklists", len(list((root / "framework" / "checklists").glob("*.md"))), "framework/checklists/"),
+    ("Templates", len(list((root / "framework" / "templates").glob("*.md"))), "framework/templates/"),
     ("Pytest modules", len(list((root / "tests").glob("test_*.py"))), "tests/"),
 ]
 df = pd.DataFrame(stats, columns=["Corpus", "Count", "Path"])

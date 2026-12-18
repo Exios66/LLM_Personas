@@ -2,7 +2,7 @@
 
 Routine checklist for MORNINGSTAR::SCRIBE. Use during and after deliberations to ensure complete, certified records. The Scribe converts outcomes into markdown for state and changelog; voting power 0.
 
-**Canonical refs:** `courtroom/RULES.md`, `core/procedures.md`, `core/personalities.md`, `core/case-format.md`
+**Canonical refs:** `courtroom/RULES.md`, `framework/core/procedures.md`, `framework/core/personalities.md`, `framework/core/case-format.md`
 
 ---
 
@@ -24,7 +24,7 @@ Before certifying any F3+ transcript, verify:
 
 ### Header Fields
 
-- [ ] Case number follows format `YYYY-CATC-NNN-DDD` (see `core/case-format.md`)
+- [ ] Case number follows format `YYYY-CATC-NNN-DDD` (see `framework/core/case-format.md`)
 - [ ] Header uses `Case No.:` (not Matter ID)
 - [ ] Date matches filename
 - [ ] Feasibility level is F3+
@@ -65,7 +65,7 @@ Before certifying any F3+ transcript, verify:
 - [ ] **Archive transcript** — F3+ deliberations to `courtroom/transcripts/` (or `litigation/transcripts/` per save location)
 - [ ] **Checkpoint state** — Update `state/current.md` with session outcomes
 - [ ] **Precedent entry** — Add to `courtroom/precedents.md` if new binding precedent
-- [ ] **Update project dashboard** — Refresh `templates/project-dashboard.md` with current metrics (deliberation counts, transcripts, agent assets); sync from `state/metrics.md` and transcript directories
+- [ ] **Update project dashboard** — Refresh `framework/templates/project-dashboard.md` with current metrics (deliberation counts, transcripts, agent assets); sync from `state/metrics.md` and transcript directories
 - [ ] **Transcript directory hygiene** — Verify transcripts are filed in correct location; filenames follow format; no uncertified drafts left in wrong folders; manifest/index current if applicable
 
 ---
@@ -99,7 +99,7 @@ For investigative hearings:
 
 | Proceeding Type | Format |
 |-----------------|--------|
-| Standard/Expedited | Per `core/case-format.md`: `YYYY-MM-DD-[matter-slug].md` |
+| Standard/Expedited | Per `framework/core/case-format.md`: `YYYY-MM-DD-[matter-slug].md` |
 | Special Interest | `YYYYMMDD_HHMMSS_special_interest_[subject_slug].md` |
 
 ---

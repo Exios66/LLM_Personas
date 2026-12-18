@@ -190,7 +190,7 @@ Use this template when recording F3+ deliberations for `courtroom/transcripts/`.
 
 ### Transcript Template
 
-Save as `courtroom/transcripts/YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Per `core/case-format.md`.
+Save as `courtroom/transcripts/YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Per `framework/core/case-format.md`.
 
 ```markdown
 # Transcript: [Brief Matter Title]
@@ -327,7 +327,7 @@ Save as `courtroom/transcripts/YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYM
 
 ### Case Number Convention
 
-Per `core/case-format.md`: `YYYY-CATC-NNN-DDD`. CATC = category (ARCH, INFRA, DEL, CONT, SEC, EXEC, FEAT, BUG, MAINT, DOC). NNN = matter sequence; DDD = deliberation sequence within matter.
+Per `framework/core/case-format.md`: `YYYY-CATC-NNN-DDD`. CATC = category (ARCH, INFRA, DEL, CONT, SEC, EXEC, FEAT, BUG, MAINT, DOC). NNN = matter sequence; DDD = deliberation sequence within matter.
 
 **Example:** `2026-DEL-004-001` (First deliberation of matter 2026-DEL-004)
 
@@ -339,7 +339,7 @@ Use when the court convenes an **investigative hearing**—testimony collection 
 
 **Invocation:** User or Judge requests a Special Interest Hearing on a matter requiring investigation (incidents, conflicting accounts, root cause analysis).
 
-**Full template:** [`templates/special-interest-hearing.md`](special-interest-hearing.md)
+**Full template:** [`framework/templates/special-interest-hearing.md`](special-interest-hearing.md)
 
 ### Proceeding Types (Courtroom Quiver)
 
@@ -484,7 +484,7 @@ Add to `CHANGELOG.md`:
    ```
    /morningstar
    ```
-   If state is corrupted, see `core/error-recovery.md`
+   If state is corrupted, see `framework/core/error-recovery.md`
 
 2. **If starting fresh:**
    - Copy Session Initialization Template to `state/current.md`
@@ -495,7 +495,7 @@ Add to `CHANGELOG.md`:
 
 ### Recording a Deliberation
 
-1. **During deliberation:** Follow standard procedure (see `core/procedures.md`)
+1. **During deliberation:** Follow standard procedure (see `framework/core/procedures.md`)
 
 2. **After vote:** Capture all arguments and rationales
 
@@ -513,7 +513,7 @@ Add to `CHANGELOG.md`:
 
 1. **Finalize pending work**
 
-2. **Run closure checklist:** See `checklists/judge-morningstar.md` and `checklists/courtroom-scribe.md`
+2. **Run closure checklist:** See `framework/checklists/judge-morningstar.md` and `framework/checklists/courtroom-scribe.md`
    - [ ] All deliberations recorded
    - [ ] CHANGELOG.md updated
    - [ ] Transcripts archived (F3+)

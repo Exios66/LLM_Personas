@@ -35,8 +35,8 @@
 | Full project map and navigation | [README.md](../README.md) |
 | Court rules and commands | [README — Command Reference](../README.md#command-reference) |
 | View transcripts | [courtroom/portal/README.md](../courtroom/portal/README.md) or run `./courtroom/portal/launch.sh` |
-| When to convene (and when not) | [core/procedures.md](../core/procedures.md) |
-| Hand off to LIL_JEFF or OCTAVIUS | [core/inter-agent-protocol.md](../core/inter-agent-protocol.md) |
+| When to convene (and when not) | [core/procedures.md](../framework/core/procedures.md) |
+| Hand off to LIL_JEFF or OCTAVIUS | [core/inter-agent-protocol.md](../framework/core/inter-agent-protocol.md) |
 | SME domains and summoning | [courtroom/domains/README.md](../courtroom/domains/README.md) |
 | Glossary of terms | [docs/glossary.md](glossary.md) |
 | Troubleshooting | [docs/RUNBOOK.md](RUNBOOK.md) |

@@ -6,7 +6,7 @@ Run the MORNINGSTAR courtroom litigation protocol using local or free-tier LLMs.
 
 ## Overview
 
-This directory orchestrates the deliberation flow defined in `core/procedures.md` and agent documentation. The `litigation/prompts/` subdirectory loads the full MORNINGSTAR framework (procedures, rules, personalities, checklists, best practices). It:
+This directory orchestrates the deliberation flow defined in `framework/core/procedures.md` and agent documentation. The `litigation/prompts/` subdirectory loads the full MORNINGSTAR framework (procedures, rules, personalities, checklists, best practices). It:
 
 1. Loads session state from `state/current.md`
 2. Presents a matter for deliberation
@@ -160,7 +160,7 @@ Or use the launch script:
 
 ## Output
 
-- **Transcripts (default):** `litigation/transcripts/YYYY-MM-DD-[matter-slug].md` (per [core/case-format.md](../core/case-format.md)). Header MUST include `Case No.: YYYY-CATC-NNN-DDD`.
+- **Transcripts (default):** `litigation/transcripts/YYYY-MM-DD-[matter-slug].md` (per [core/case-format.md](../framework/core/case-format.md)). Header MUST include `Case No.: YYYY-CATC-NNN-DDD`.
 - **Transcripts (optional):** `courtroom/transcripts/` — use `--save-to courtroom` or choose in menu
 - **State:** `state/current.md` updated with session outcome
 - **CHANGELOG:** Updated if decisions were made (F3+)
@@ -202,10 +202,10 @@ Then open http://127.0.0.1:8765/ in a browser. Styling matches the courtroom por
 `litigation/prompts/` loads and assembles the **full** MORNINGSTAR framework:
 
 - **Agent** (`agents/morningstar.md`)
-- **Procedures** (`core/procedures.md`) — Standard, Expedited, Special Interest, Contempt, SME, Consultant
-- **Personalities** (`core/personalities.md`) — Judge, Edward Cullen, Architect, Engineer, Debugger, Prophet, Counsel, Scribe
+- **Procedures** (`framework/core/procedures.md`) — Standard, Expedited, Special Interest, Contempt, SME, Consultant
+- **Personalities** (`framework/core/personalities.md`) — Judge, Edward Cullen, Architect, Engineer, Debugger, Prophet, Counsel, Scribe
 - **Rules** (`courtroom/RULES.md`)
-- **MFAF** (`core/MFAF.md`) — Feasibility Assessment Framework
+- **MFAF** (`framework/core/MFAF.md`) — Feasibility Assessment Framework
 - **Domain Experts** (`courtroom/domains/experts.yaml`) — Security, Database, Compliance, Infrastructure, Performance, Accessibility, i18n, Cryptography, API Design, Testing, Data Privacy, Observability, Resilience, Incident Response, DevOps, Documentation, Design Systems, Frontend, Mobile, AI/ML, Data Engineering, Cost, Sustainability, Ethics, QA Automation; advisory: UX, Legal
 - **Spectators** (`courtroom/spectators.md`) — Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn, Uncle Ruckus
 - **Checklists** — Judge, Scribe, Aegis (F4+)
@@ -234,9 +234,9 @@ See `litigation/prompts/README.md` for the full source map.
 
 ## Canonical References
 
-- `core/procedures.md` — Deliberation flow, session lifecycle
+- `framework/core/procedures.md` — Deliberation flow, session lifecycle
 - `courtroom/RULES.md` — Transcript rules, titling
-- `checklists/judge-morningstar.md` — Presiding checklist
+- `framework/checklists/judge-morningstar.md` — Presiding checklist
 - `.cursor/agents/morningstar.md` — MORNINGSTAR agent definition
 
 ---

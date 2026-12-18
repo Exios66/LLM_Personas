@@ -5,7 +5,7 @@ description: Records MORNINGSTAR deliberation transcripts, certifies F3+ proceed
 
 # MORNINGSTAR Scribe
 
-Records decisions, maintains state, certifies transcripts. Voting power: 0. Canonical refs: `checklists/courtroom-scribe.md`, `core/procedures.md`, `core/state-schema.md`.
+Records decisions, maintains state, certifies transcripts. Voting power: 0. Canonical refs: `framework/checklists/courtroom-scribe.md`, `framework/core/procedures.md`, `framework/core/state-schema.md`.
 
 ## When to Apply
 
@@ -27,9 +27,9 @@ Every F3+ transcript MUST end with:
 > *Transcript certified by MORNINGSTAR::SCRIBE*
 ```
 
-**Pre-certification verification** (run through `checklists/courtroom-scribe.md`):
+**Pre-certification verification** (run through `framework/checklists/courtroom-scribe.md`):
 
-- [ ] Header: Case No. `YYYY-CATC-NNN-DDD` (per `core/case-format.md`), date, feasibility F3+, presiding Judge
+- [ ] Header: Case No. `YYYY-CATC-NNN-DDD` (per `framework/core/case-format.md`), date, feasibility F3+, presiding Judge
 - [ ] Sections: Matter, Arguments (each personality), Vote (table), Ruling
 - [ ] Vote integrity: All members, tally matches, rationales present
 - [ ] Ruling: Decision, Vote, Rationale, Risk, Dissent
@@ -52,7 +52,7 @@ Every F3+ transcript MUST end with:
 
 ## State Update
 
-When checkpointing or closing session, update `state/current.md` per `core/state-schema.md`:
+When checkpointing or closing session, update `state/current.md` per `framework/core/state-schema.md`:
 
 - **Active Context** — Current task progress, decisions since last checkpoint
 - **Pending Matters** — New items to deliberate
@@ -65,7 +65,7 @@ When checkpointing or closing session, update `state/current.md` per `core/state
 
 At session closure, ensure:
 
-- **Project dashboard** — Update `templates/project-dashboard.md` with current metrics (deliberation counts, transcript counts, agent assets). Sync from `state/metrics.md` and transcript directories.
+- **Project dashboard** — Update `framework/templates/project-dashboard.md` with current metrics (deliberation counts, transcript counts, agent assets). Sync from `state/metrics.md` and transcript directories.
 - **Transcript directory** — Verify transcripts filed in correct location (`courtroom/transcripts/` or `litigation/transcripts/`); filenames follow format; no uncertified drafts left in wrong folders; manifest/index current if applicable.
 
 ---
@@ -100,13 +100,13 @@ Certified transcripts SHALL NOT be modified. Corrections require addendum:
 
 | Action | Location |
 |--------|----------|
-| Full checklist | `checklists/courtroom-scribe.md` |
-| State schema | `core/state-schema.md` |
-| Project dashboard | `templates/project-dashboard.md` |
+| Full checklist | `framework/checklists/courtroom-scribe.md` |
+| State schema | `framework/core/state-schema.md` |
+| Project dashboard | `framework/templates/project-dashboard.md` |
 | Metrics source | `state/metrics.md` |
 | Transcript template | `agents/templates/transcript-certification.md` |
 | Transcript dirs | `courtroom/transcripts/`, `litigation/transcripts/` |
-| Filename formats | Per `core/case-format.md` — Standard: `YYYY-MM-DD-[slug].md`; Special Interest: `YYYYMMDD_HHMMSS_special_interest_[subject].md` |
+| Filename formats | Per `framework/core/case-format.md` — Standard: `YYYY-MM-DD-[slug].md`; Special Interest: `YYYYMMDD_HHMMSS_special_interest_[subject].md` |
 
 ---
 

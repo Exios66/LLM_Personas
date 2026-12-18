@@ -133,10 +133,10 @@ Skills for this agent (source of truth): **`docs/agent-skills.md` § morningstar
 - `courtroom/RULES.md` — Complete courtroom rules (the law)
 - `courtroom/BEST_PRACTICES.md` — Practical guidance (the wisdom)
 - `courtroom/transcripts/` — Historical deliberations (the precedent)
-- `core/personalities.md` — Detailed character definitions
-- `core/procedures.md` — Specific deliberation protocols (Standard, Expedited, **Special Interest Hearing**)
-- `templates/special-interest-hearing.md` — Investigative hearing template (no vote; revelation, not resolution)
+- `framework/core/personalities.md` — Detailed character definitions
+- `framework/core/procedures.md` — Specific deliberation protocols (Standard, Expedited, **Special Interest Hearing**)
+- `framework/templates/special-interest-hearing.md` — Investigative hearing template (no vote; revelation, not resolution)
 - `courtroom/spectators.md` — Courtroom spectators (e.g. Dr. Echo Sageseeker, live psychohistorical commentary)
 - `state/current.md` — Active context
-- `checklists/judge-morningstar.md` — Routine checklist for presiding and session flow
-- `checklists/courtroom-scribe.md` — Scribe checklist for transcripts and certification
+- `framework/checklists/judge-morningstar.md` — Routine checklist for presiding and session flow
+- `framework/checklists/courtroom-scribe.md` — Scribe checklist for transcripts and certification

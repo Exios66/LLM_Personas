@@ -30,7 +30,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 TRANSCRIPTS = ROOT / "courtroom" / "transcripts"
 PRECEDENTS = ROOT / "courtroom" / "precedents.md"
-PERSONALITIES = ROOT / "core" / "personalities.md"
+PERSONALITIES = ROOT / "framework" / "core" / "personalities.md"
 EXPERTS = ROOT / "courtroom" / "domains" / "experts.yaml"
 RULES = ROOT / "courtroom" / "RULES.md"
 HEARING_PROMPTS = ROOT / "litigation" / "prompts" / "user"

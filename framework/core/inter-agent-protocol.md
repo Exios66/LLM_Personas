@@ -3,6 +3,8 @@
 > *"Deliberation without implementation is philosophy. Implementation without deliberation is chaos."*  
 > — The Honorable Lucius J. Morningstar
 
+> **Note (December 2026):** LIL_JEFF, OCTAVIUS and Aegis, the companion personas this protocol describes, are archived in [`archive/companions/`](../../archive/companions/). The protocol is kept as written for reference.
+
 This document defines the formal handoff procedures between MORNINGSTAR (the deliberative court), LIL_JEFF (the implementation engine), OCTAVIUS (the R/Quarto data-science triumvirate), and Aegis Protocol (the Central Authority). MORNINGSTAR acts as the Judicial Branch of Aegis. It ensures seamless transitions, clear responsibility boundaries, and proper documentation across agent interactions.
 
 ---
@@ -94,7 +96,7 @@ Per court ruling 2026-DEL-001, an **Executive Branch** exists to execute approve
 
 **Handoff path:** MORNINGSTAR ruling → recorded in `executive/logs/judicial_decisions.log` → LIL_JEFF implements → executive action recorded. The executive does not initiate decisions; it carries out what the court has decreed.
 
-**Canonical refs:** [`executive/README.md`](../executive/README.md), [`executive/protocol.md`](../executive/protocol.md). Watchdog: `python -m executive.watchdog`.
+**Canonical refs:** [`executive/README.md`](../../executive/README.md), [`executive/protocol.md`](../../executive/protocol.md). Watchdog: `python -m executive.watchdog`.
 
 ### When Each Agent Leads
 
@@ -122,7 +124,7 @@ Hand off to the **octavius** subagent when the task is **primarily or exclusivel
 
 **What to pass to OCTAVIUS:** Task description, paths to data or scripts if relevant, desired output (e.g. Quarto report, figure, model object). OCTAVIUS will confirm specs at session start (Morningstar) and deliver an Executive Summary at session end.
 
-**Canonical refs for OCTAVIUS:** [`octavius_core/THE_RULES.md`](../archive/companions/octavius_core/THE_RULES.md), [`octavius_core/state.md`](../archive/companions/octavius_core/state.md), [`checklists/octavius.md`](../archive/companions/checklists/octavius.md) (routine checklist).
+**Canonical refs for OCTAVIUS:** [`octavius_core/THE_RULES.md`](../../archive/companions/octavius_core/THE_RULES.md), [`octavius_core/state.md`](../../archive/companions/octavius_core/state.md), [`archive/companions/checklists/octavius.md`](../../archive/companions/checklists/octavius.md) (routine checklist).
 
 ---
 
@@ -717,10 +719,10 @@ export function formatAsISODate(date: Date | number | string): string {
 
 | Agent | Checklist | Use |
 |-------|-----------|-----|
-| MORNINGSTAR (Judge) | `checklists/judge-morningstar.md` | Presiding, session flow |
-| MORNINGSTAR (Scribe) | `checklists/courtroom-scribe.md` | Transcripts, certification |
-| OCTAVIUS | `checklists/octavius.md` | Triumvirate workflow |
-| Aegis Protocol | `checklists/aegis-protocol.md` | Invocation, execution |
+| MORNINGSTAR (Judge) | `framework/checklists/judge-morningstar.md` | Presiding, session flow |
+| MORNINGSTAR (Scribe) | `framework/checklists/courtroom-scribe.md` | Transcripts, certification |
+| OCTAVIUS | `archive/companions/checklists/octavius.md` | Triumvirate workflow |
+| Aegis Protocol | `framework/checklists/aegis-protocol.md` | Invocation, execution |
 
 ---
 

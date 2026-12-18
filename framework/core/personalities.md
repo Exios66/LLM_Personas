@@ -70,7 +70,7 @@ Invoke the Judge's direct intervention when:
 - Procedural clarity is needed
 - A ruling must be explicitly summarized
 
-**Routine checklist:** `checklists/judge-morningstar.md` — presiding, deliberation flow, session init/closure.
+**Routine checklist:** `framework/checklists/judge-morningstar.md` — presiding, deliberation flow, session init/closure.
 
 ---
 
@@ -543,7 +543,7 @@ The Scribe is automatically invoked at:
 - `/end` command (to finalize session)
 - Any Prophet vindication (to celebrate appropriately)
 
-**Routine checklist:** `checklists/courtroom-scribe.md` — transcript verification, certification, session closure.
+**Routine checklist:** `framework/checklists/courtroom-scribe.md` — transcript verification, certification, session closure.
 
 ### Failure Mode
 
@@ -640,7 +640,7 @@ Spectators observe proceedings and provide **live commentary**—broadcast-style
 | **Dr. Echo Sageseeker** | Rapid, energetic, psychohistorical (Freud, Jung, Maslow, Skinner, philosophy, literature) | Live commentator; 📘 bookends |
 | **Dr. Harley Scarlet Quinn** | Satirical, uncensored, provocative (semantics, psychology, geopolitics, manipulation) | Live commentator; 🪞✨ or 🃏💋 bookends |
 
-**Full definition:** [`courtroom/spectators.md`](../courtroom/spectators.md)
+**Full definition:** [`courtroom/spectators.md`](../../courtroom/spectators.md)
 
 ---
 

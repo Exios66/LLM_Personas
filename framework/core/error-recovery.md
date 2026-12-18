@@ -63,7 +63,7 @@ Risk: Low
 └─────────────────────────────────────────────────────────────────┘
 
 1. Identify the corrupted section
-2. Reference templates/session-start.md for correct structure
+2. Reference framework/templates/session-start.md for correct structure
 3. Reconstruct section from:
    a. CHANGELOG.md (for decisions)
    b. courtroom/transcripts/ (for deliberation details)
@@ -89,7 +89,7 @@ Risk: Medium
    mv state/current.md state/corrupted-YYYY-MM-DD.md
 
 2. Create fresh state from template:
-   cp templates/session-start.md state/current.md
+   cp framework/templates/session-start.md state/current.md
 
 3. Reconstruct from authoritative sources:
    
@@ -345,7 +345,7 @@ If a transcript is corrupted or missing:
 3. Reconstruct transcript with available information
 4. Mark as [RECONSTRUCTED] in header:
 
-   **Case No.:** [YYYY-CATC-NNN-DDD] [RECONSTRUCTED]  (per `core/case-format.md`)
+   **Case No.:** [YYYY-CATC-NNN-DDD] [RECONSTRUCTED]  (per `framework/core/case-format.md`)
 
 5. Document sources used in reconstruction
 6. Note reduced precedential weight

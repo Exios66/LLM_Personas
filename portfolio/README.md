@@ -28,7 +28,7 @@ replaces the contents of `<script id="morningstar-data">`.
 | `rulings[]` | `courtroom/precedents.md` master index, joined to the transcript carrying the same Case No. (legacy short IDs accepted only when unique) |
 | `rulings[].votes` | The transcript vote table that reproduces the recorded tally (Judge ×2 in bench trials); `votes_match_tally` reports the check |
 | `rulings[].hail_mary` | The Prophet's Hail-Mary phase, trimmed |
-| `court[]` | `core/personalities.md` identity tables |
+| `court[]` | `framework/core/personalities.md` identity tables |
 | `domains[]` | `courtroom/domains/experts.yaml` |
 | `framework.feasibility_scale` | `courtroom/RULES.md` §1.3 |
 | `dissents[]`, `member_alignment[]`, `stats` | Derived from the above |

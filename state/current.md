@@ -9,7 +9,7 @@
 
 ### F4+ Specialist Pilot (in effect)
 
-Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching data, locale, or regulatory scope, the Judge shall consider seating at least one relevant specialist. **Pilot review:** originally due 2026-05-18; verified *not yet held* on 2026-11-29 and **rescheduled to 2026-12-18**. Evidence brief: `docs/f4-specialist-pilot-review-brief.md` (issue #128). See `docs/morningstar-inventory-phase2-4.md` and `core/procedures.md` (§ Matter Triage, § F4+ Specialist Pilot).
+Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching data, locale, or regulatory scope, the Judge shall consider seating at least one relevant specialist. **Pilot review:** originally due 2026-05-18; verified *not yet held* on 2026-11-29 and **rescheduled to 2026-12-18**. Evidence brief: `docs/f4-specialist-pilot-review-brief.md` (issue #128). See `docs/morningstar-inventory-phase2-4.md` and `framework/core/procedures.md` (§ Matter Triage, § F4+ Specialist Pilot).
 
 **Jul 25 application:** Pilot actively used — AI_ML, Security, Compliance, Ethics, Documentation specialists seated across the hot-button docket.
 
@@ -164,7 +164,7 @@ Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching
 
 <!-- Freeform notes for the Scribe to reference -->
 
-**2026-07-25 Hot-Button Docket complete.** Court Reporter sync required for precedents, metrics, dashboard, manifest, Posit site, and GitHub Pages. Header parser in `courtroom/reporter.py` and `generate_manifest.py` updated to accept canonical `**Case No.:**` / `**Date:**` forms per `core/case-format.md`.
+**2026-07-25 Hot-Button Docket complete.** Court Reporter sync required for precedents, metrics, dashboard, manifest, Posit site, and GitHub Pages. Header parser in `courtroom/reporter.py` and `generate_manifest.py` updated to accept canonical `**Case No.:**` / `**Date:**` forms per `framework/core/case-format.md`.
 
 ---
 

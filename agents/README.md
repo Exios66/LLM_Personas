@@ -13,7 +13,7 @@ Root folder for agent definitions and agent-related assets used by the LLM Perso
 | **`tools/`** | Tool specifications and references for agent-invokable tools (APIs, scripts, MCP tools). |
 | **`workflows/`** | Executable multi-agent workflows (e.g. Research Report: research → fact-check → write → format → Gmail). |
 | **`reports/`** | Output directory for workflow reports (e.g. `RPT_XXXX_YYYYMMDD_HHMMSS.html`). |
-| **`core/`** | Shared agent primitives: conventions, shared prompts, and cross-agent reference material. Distinct from repo root `core/` (MORNINGSTAR framework). |
+| **`core/`** | Shared agent primitives: conventions, shared prompts, and cross-agent reference material. Distinct from repo root `framework/core/` (MORNINGSTAR framework). |
 | **`prompts/`** | Agent-specific prompt fragments, system-prompt building blocks, and reusable prompt templates. |
 
 ## Agent Definitions (root)
@@ -27,6 +27,6 @@ Consumers (e.g. litigation runner) resolve agent content via `agents/{name}.md` 
 
 ## Canonical References
 
-- `core/` (repo root) — MORNINGSTAR procedures, personalities, MFAF.
+- `framework/core/` (repo root) — MORNINGSTAR procedures, personalities, MFAF.
 - `courtroom/` — Court rules, domains, spectators, transcripts.
 - `litigation/prompts/sources.py` — Source map for litigation runner (includes `agents_path()`).

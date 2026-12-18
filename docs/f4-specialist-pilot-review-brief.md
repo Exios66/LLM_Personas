@@ -17,7 +17,7 @@ Prophet's motion:
 > performance, or data-privacy when added); a review of this pilot shall be
 > scheduled within 90 days.
 
-Defined in `core/procedures.md` § F4+ Specialist Pilot.
+Defined in `framework/core/procedures.md` § F4+ Specialist Pilot.
 
 ## Evidence on the record
 

@@ -2,7 +2,7 @@
 
 Routine checklist for The Honorable Lucius J. Morningstar. Use when presiding over deliberations, session initialization, or closure. The Judge moderates debate, enforces rules, breaks ties only if necessary.
 
-**Canonical refs:** `.cursor/agents/morningstar.md`, `courtroom/RULES.md`, `core/procedures.md`
+**Canonical refs:** `.cursor/agents/morningstar.md`, `courtroom/RULES.md`, `framework/core/procedures.md`
 
 ---
 

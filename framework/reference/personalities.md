@@ -464,4 +464,4 @@ Specialists follow the same structure as core personalities:
 - **Failure tracking** in `state/sme-failures.md` enables learning
 - **External source flagging** marks non-deterministic information
 
-For complete SME protocol, see `core/sme-framework.md`.
+For complete SME protocol, see `framework/core/sme-framework.md`.

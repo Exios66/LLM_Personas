@@ -17,15 +17,15 @@
 
 | Module | Status | Owner | Dependencies | Notes |
 |--------|--------|-------|--------------|-------|
-| `core/` | ✅ Complete | — | None | Personalities, procedures, MFAF, SME framework, state-schema, error-recovery |
+| `framework/core/` | ✅ Complete | — | None | Personalities, procedures, MFAF, SME framework, state-schema, error-recovery |
 | `courtroom/` | ✅ Complete | — | core | RULES, precedents, domains, transcripts, portal |
 | `litigation/` | ✅ Complete | — | core, courtroom | Runner (Ollama, LM Studio, OpenRouter) |
 | `agents/` | ✅ Complete | — | core, litigation | Definitions, skills, protocols, workflows, tools |
 | `state/` | ✅ Complete | — | core | current.md, metrics.md, backups |
 | `octavius_core/` | ✅ Complete | — | core | R/Quarto Triumvirate (Apollo, Kronos, Morningstar) |
 | `aegis_core/` | ✅ Complete | — | core | Central Authority (Sage, Watcher, Chronicler) |
-| `checklists/` | ✅ Complete | — | core | judge-morningstar, courtroom-scribe, octavius, aegis-protocol, critibot-review |
-| `templates/` | ✅ Complete | — | core | session-start, hearings, module-template, project-dashboard |
+| `framework/checklists/` | ✅ Complete | — | core | judge-morningstar, courtroom-scribe, octavius, aegis-protocol, critibot-review |
+| `framework/templates/` | ✅ Complete | — | core | session-start, hearings, module-template, project-dashboard |
 | `docs/` | ✅ Complete | — | — | ONBOARDING, glossary, RUNBOOK, agent-schema, edge-cases |
 | `wiki/` | ✅ Complete | — | docs | GitHub Wiki–ready equivalents |
 

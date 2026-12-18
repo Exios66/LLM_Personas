@@ -188,13 +188,13 @@ A compressed form for time-sensitive F2 matters. Abbreviated argument period; sa
 
 An **investigative proceeding** with no vote. Used for incident root-cause analysis, conflicting factual accounts, or fact-finding missions where the goal is testimony collection rather than a decision. Produces a findings record.
 
-Template: [`templates/special-interest-hearing.md`](./templates/special-interest-hearing.md)
+Template: [`framework/templates/special-interest-hearing.md`](framework/templates/special-interest-hearing.md)
 
 ### Contempt & Prosecution Hearing
 
 An **adversarial proceeding** where a respondent (agent, position, or decision) is formally charged. May result in sanctions, overturned rulings, or formal admonishment. Produces a ruling with potential sanctions or findings only.
 
-Template: [`templates/contempt-hearing.md`](./templates/contempt-hearing.md)
+Template: [`framework/templates/contempt-hearing.md`](framework/templates/contempt-hearing.md)
 
 -----
 
@@ -210,7 +210,7 @@ A three-persona implementation agent ecosystem that activates on MORNINGSTAR han
 |**Programmatron**|Code authorship · Pattern implementation · Refactoring     |
 |**CritiBot**     |Code review · Security scanning · Test coverage analysis   |
 
-**Protocol:** All code is complete on delivery — no placeholders, no stubs, no TODOs in production paths. Handoff governed by [`core/inter-agent-protocol.md`](./core/inter-agent-protocol.md).
+**Protocol:** All code is complete on delivery — no placeholders, no stubs, no TODOs in production paths. Handoff governed by [`framework/core/inter-agent-protocol.md`](framework/core/inter-agent-protocol.md).
 
 -----
 
@@ -296,11 +296,11 @@ SESSION START
 
 ### Session State (`state/current.md`)
 
-The live session state document. Read at every `/morningstar` invocation. Updated at `/update` and `/end`. Validated against the schema in [`core/state-schema.md`](./core/state-schema.md).
+The live session state document. Read at every `/morningstar` invocation. Updated at `/update` and `/end`. Validated against the schema in [`framework/core/state-schema.md`](framework/core/state-schema.md).
 
 ### Transcripts (`courtroom/transcripts/`)
 
-Deliberation records for F3+ matters. Naming and Case No. format per [`core/case-format.md`](./core/case-format.md): `YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Header must include `Case No.: YYYY-CATC-NNN-DDD`. Stored as both `.md` and exported `.html` for browser viewing. Accessible via `./courtroom/portal/launch.sh`.
+Deliberation records for F3+ matters. Naming and Case No. format per [`framework/core/case-format.md`](framework/core/case-format.md): `YYYY-MM-DD-[matter-slug].md` (Standard) or `YYYYMMDD_HHMMSS_special_interest_[subject].md` (Special Interest). Header must include `Case No.: YYYY-CATC-NNN-DDD`. Stored as both `.md` and exported `.html` for browser viewing. Accessible via `./courtroom/portal/launch.sh`.
 
 ### Metrics (`state/metrics.md`)
 
@@ -343,11 +343,11 @@ python run.py "Should we use PostgreSQL or MongoDB for this use case?"
 
 The runner compiles and injects the full MORNINGSTAR framework into a single prompt:
 
-- `core/procedures.md` — deliberation protocols
+- `framework/core/procedures.md` — deliberation protocols
 - `courtroom/RULES.md` — voting rules and jurisdiction
-- `core/MFAF.md` — feasibility classification
+- `framework/core/MFAF.md` — feasibility classification
 - `courtroom/domains/experts.yaml` — all SME domain definitions
-- `checklists/` — judge and scribe checklists
+- `framework/checklists/` — judge and scribe checklists
 - `courtroom/spectators.md` — optional commentator personas
 
 ### Transcript Viewer
@@ -381,10 +381,10 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 
 |Checklist                                                  |Owner   |Purpose                                      |
 |-----------------------------------------------------------|--------|---------------------------------------------|
-|[`judge-morningstar.md`](./checklists/judge-morningstar.md)|Judge   |Deliberation flow · Session lifecycle        |
-|[`courtroom-scribe.md`](./checklists/courtroom-scribe.md)  |SCRIBE  |Transcript certification · State management  |
+|[`judge-morningstar.md`](framework/checklists/judge-morningstar.md)|Judge   |Deliberation flow · Session lifecycle        |
+|[`courtroom-scribe.md`](framework/checklists/courtroom-scribe.md)  |SCRIBE  |Transcript certification · State management  |
 |[`octavius.md`](./archive/companions/checklists/octavius.md)                  |OCTAVIUS|R/Quarto workflow · Triumvirate coordination |
-|[`aegis-protocol.md`](./checklists/aegis-protocol.md)      |Aegis   |Security invocation · Containment protocols  |
+|[`aegis-protocol.md`](framework/checklists/aegis-protocol.md)      |Aegis   |Security invocation · Containment protocols  |
 |[`critibot-review.md`](./archive/companions/checklists/critibot-review.md)    |CritiBot|Code review standards · Coverage requirements|
 
 -----
@@ -443,10 +443,10 @@ Optional live commentators who may provide psychohistorical, satirical, or techn
 
 This repository is designed for **internal use and personal adaptation**. If you fork this framework for your own projects:
 
-1. Update personality definitions in `core/personalities.md` to match your team’s cognitive profiles
+1. Update personality definitions in `framework/core/personalities.md` to match your team’s cognitive profiles
 1. Customize the SME domain registry in `courtroom/domains/experts.yaml`
 1. Seed `courtroom/precedents.md` with decisions relevant to your context
-1. Adjust MFAF thresholds in `core/MFAF.md` to reflect your risk tolerance
+1. Adjust MFAF thresholds in `framework/core/MFAF.md` to reflect your risk tolerance
 1. Configure `litigation/config.yaml` with your preferred LLM provider
 
 The framework is intentionally domain-agnostic. It has been applied to software architecture decisions, but the deliberative structure works equally well for strategic planning, research design, policy analysis, and any domain where structured multi-perspective reasoning produces better outcomes than single-model querying.

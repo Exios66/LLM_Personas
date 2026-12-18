@@ -149,6 +149,6 @@ The secret must be shared only with authorized signers (court-authorized entitie
 
 | Reference | Path |
 |-----------|------|
-| Inter-agent protocol | `core/inter-agent-protocol.md` |
+| Inter-agent protocol | `framework/core/inter-agent-protocol.md` |
 | Ruling transcript | `litigation/transcripts/2026-02-19-the-addition-of-an-executive-branch-into-the-larger-architec.md` |
 | Handoff | `courtroom/transcripts/HANDOFF-2026-EXEC-001.md` |

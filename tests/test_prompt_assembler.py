@@ -28,4 +28,4 @@ def test_repo_root_honours_env_and_errors_when_missing(tmp_path, monkeypatch) ->
     monkeypatch.setenv("MORNINGSTAR_ROOT", str(tmp_path))
     assert sources.repo_root() == tmp_path.resolve()
     monkeypatch.delenv("MORNINGSTAR_ROOT")
-    assert (sources.repo_root() / "core" / "MFAF.md").is_file()
+    assert (sources.repo_root() / "framework" / "core" / "MFAF.md").is_file()

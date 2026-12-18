@@ -5,7 +5,7 @@ Agent-specific prompt fragments, system-prompt building blocks, and reusable pro
 ## Purpose
 
 - **Fragments** — Short sections (e.g. role intro, citation rule, SME reminder) that can be concatenated into a larger prompt.
-- **Building blocks** — Structured blocks (headers + bullets) for inclusion in `agents/*.md` or in runners (e.g. litigation `litigation/prompts/assembler.py` loads from repo `core/` and `courtroom/`, not this folder; this folder is for agent-authoring and other consumers).
+- **Building blocks** — Structured blocks (headers + bullets) for inclusion in `agents/*.md` or in runners (e.g. litigation `litigation/prompts/assembler.py` loads from repo `framework/core/` and `courtroom/`, not this folder; this folder is for agent-authoring and other consumers).
 - **Templates** — Fill-in placeholders for matter, feasibility, or hearing type.
 
 ## Naming
@@ -15,5 +15,5 @@ Agent-specific prompt fragments, system-prompt building blocks, and reusable pro
 
 ## Relation to Repo
 
-- **`litigation/prompts/`** — Loads MORNINGSTAR framework from repo paths (`core/`, `courtroom/`, etc.) and assembles runner prompts. It does not read from `agents/prompts/` by default.
+- **`litigation/prompts/`** — Loads MORNINGSTAR framework from repo paths (`framework/core/`, `courtroom/`, etc.) and assembles runner prompts. It does not read from `agents/prompts/` by default.
 - **`agents/core/shared-prompts.md`** — Cross-agent shared fragments; duplicate here only if you need an agent-specific variant.

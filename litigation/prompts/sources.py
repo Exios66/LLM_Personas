@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def repo_root() -> Path:
-    """Framework root holding core/, courtroom/, checklists/ and templates/.
+    """Repository root holding framework/ (core, checklists, templates) and courtroom/.
 
     Resolution order: ``MORNINGSTAR_ROOT`` env var; the source checkout this
     package lives in; the current directory. An installed wheel ships only the
@@ -18,10 +18,10 @@ def repo_root() -> Path:
         return Path(env).expanduser().resolve()
     checkout = Path(__file__).resolve().parent.parent.parent
     for candidate in (checkout, Path.cwd()):
-        if (candidate / "core" / "MFAF.md").is_file():
+        if (candidate / "framework" / "core" / "MFAF.md").is_file():
             return candidate
     raise FileNotFoundError(
-        "MORNINGSTAR framework files not found (looked for core/MFAF.md next to the "
+        "MORNINGSTAR framework files not found (looked for framework/core/MFAF.md next to the "
         "package and in the current directory). Run from a repository checkout or "
         "set MORNINGSTAR_ROOT to it."
     )
@@ -38,7 +38,7 @@ def agents_path(name: str) -> Path:
 
 def core_path(name: str) -> Path:
     """Path to core document."""
-    return repo_root() / "core" / f"{name}.md"
+    return repo_root() / "framework" / "core" / f"{name}.md"
 
 
 def courtroom_path(name: str) -> Path:
@@ -48,12 +48,12 @@ def courtroom_path(name: str) -> Path:
 
 def checklist_path(name: str) -> Path:
     """Path to checklist."""
-    return repo_root() / "checklists" / f"{name}.md"
+    return repo_root() / "framework" / "checklists" / f"{name}.md"
 
 
 def template_path(name: str) -> Path:
     """Path to template."""
-    return repo_root() / "templates" / f"{name}.md"
+    return repo_root() / "framework" / "templates" / f"{name}.md"
 
 
 def state_path() -> Path:

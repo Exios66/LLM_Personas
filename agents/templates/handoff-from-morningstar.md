@@ -1,6 +1,6 @@
 # Handoff block: MORNINGSTAR → LIL_JEFF
 
-Use when MORNINGSTAR hands off implementation to LIL_JEFF after a ruling. Full protocol: **`core/inter-agent-protocol.md`**, **`agents/protocols/inter-agent-handoff.md`**.
+Use when MORNINGSTAR hands off implementation to LIL_JEFF after a ruling. Full protocol: **`framework/core/inter-agent-protocol.md`**, **`agents/protocols/inter-agent-handoff.md`**.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐

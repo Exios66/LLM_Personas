@@ -1,6 +1,6 @@
 # MORNINGSTAR Court Reporter
 
-Ensures all courtroom documentation sources are properly integrated and updated. **Authenticates transcripts** per [core/case-format.md](../core/case-format.md). **Renames non-conforming uncertified transcripts** to canonical format. **Verifies winddown checklist** completion. Designed to run **every 3 hours** (or on demand).
+Ensures all courtroom documentation sources are properly integrated and updated. **Authenticates transcripts** per [core/case-format.md](../framework/core/case-format.md). **Renames non-conforming uncertified transcripts** to canonical format. **Verifies winddown checklist** completion. Designed to run **every 3 hours** (or on demand).
 
 ---
 
@@ -23,13 +23,13 @@ python courtroom/reporter.py --rename     # Also rename non-conforming uncertifi
 python courtroom/reporter.py --rename -y  # Non-interactive rename
 ```
 
-The script authenticates filenames per `core/case-format.md`, validates headers (Case No., Date), and flags `[CHECK FORMAT]`, `[HEADER INCOMPLETE]`, `[Matter ID—prefer Case No.]`, or `→ rename to:` for non-conforming files. **Certified legacy transcripts are never renamed** (grandfather rule).
+The script authenticates filenames per `framework/core/case-format.md`, validates headers (Case No., Date), and flags `[CHECK FORMAT]`, `[HEADER INCOMPLETE]`, `[Matter ID—prefer Case No.]`, or `→ rename to:` for non-conforming files. **Certified legacy transcripts are never renamed** (grandfather rule).
 
 ---
 
 ## Winddown Checklist Verification
 
-Before finishing, the Court Reporter **must verify** all Session Closure items from [checklists/courtroom-scribe.md](../checklists/courtroom-scribe.md):
+Before finishing, the Court Reporter **must verify** all Session Closure items from [checklists/courtroom-scribe.md](../framework/checklists/courtroom-scribe.md):
 
 - CHANGELOG updated with decisions
 - All transcripts archived in correct location
@@ -66,7 +66,7 @@ Create `~/Library/LaunchAgents/com.morningstar.court-reporter.plist` with `Start
 
 ## Transcript & Case Format
 
-Transcript filenames and Case No. format are defined in [core/case-format.md](../core/case-format.md): Standard `YYYY-MM-DD-[matter-slug].md`; Special Interest `YYYYMMDD_HHMMSS_special_interest_[subject].md`; Case No. `YYYY-CATC-NNN-DDD` in header. The reporter checks filename format (Standard, Special Interest); Case No. is extracted by `generate_manifest.py` for display.
+Transcript filenames and Case No. format are defined in [core/case-format.md](../framework/core/case-format.md): Standard `YYYY-MM-DD-[matter-slug].md`; Special Interest `YYYYMMDD_HHMMSS_special_interest_[subject].md`; Case No. `YYYY-CATC-NNN-DDD` in header. The reporter checks filename format (Standard, Special Interest); Case No. is extracted by `generate_manifest.py` for display.
 
 ---
 

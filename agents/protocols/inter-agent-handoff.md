@@ -1,6 +1,6 @@
 # Inter-Agent Handoff Protocol
 
-> **Full protocol:** `core/inter-agent-protocol.md`  
+> **Full protocol:** `framework/core/inter-agent-protocol.md`  
 > This document is a summary and quick reference for handoff format and response format.
 
 ## Who hands off to whom
@@ -66,4 +66,4 @@ When blocked or scope change:
 - Pass: task description, data/script paths, desired output (e.g. Quarto report).
 - OCTAVIUS confirms specs at start, delivers Executive Summary at end to `octavius_summaries/`.
 
-For full detail, handoff examples, and error handling, see **`core/inter-agent-protocol.md`**.
+For full detail, handoff examples, and error handling, see **`framework/core/inter-agent-protocol.md`**.
