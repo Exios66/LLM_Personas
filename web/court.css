@@ -1,0 +1,299 @@
+/*
+ * MORNINGSTAR court theme, shared by the live hearing UI and its HTML exports.
+ *
+ * The same identity as the published court record: cool record paper and court ink,
+ * verdigris for yes, seal red for no, and Venus gold kept for the Judge and the Prophet.
+ * Light by default, with a pre-dawn dark theme from prefers-color-scheme.
+ *
+ * The older Dracula variable names (--purple, --cyan, --comment, ...) are kept as aliases
+ * so existing component styles pick up the new palette without being rewritten.
+ */
+
+:root {
+    --paper: #F5F7FA;
+    --sheet: #FFFFFF;
+    --tint: #EDF1F6;
+    --ink: #16233F;
+    --ink-2: #33415F;
+    --muted: #5B6680;
+    --rule: #D6DCE6;
+    --venus: #B8811C;
+    --yes: #2B7A62;
+    --no: #B5392F;
+    --abstain: #8A6A12;
+    --focus: #2F5FD0;
+
+    /* One hue per persona, used only for thin markers and names. */
+    --persona-judge: var(--venus);
+    --persona-architect: #3A64A8;
+    --persona-engineer: var(--yes);
+    --persona-debugger: #8A4F9E;
+    --persona-prophet: var(--venus);
+    --persona-counsel: #6B5B2E;
+    --persona-scribe: var(--muted);
+
+    --serif: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #0E1830;
+        --sheet: #15213D;
+        --tint: #1B2847;
+        --ink: #E6EBF3;
+        --ink-2: #C4CDDD;
+        --muted: #9AA6BF;
+        --rule: #2A3858;
+        --venus: #E2B04A;
+        --yes: #5CC29F;
+        --no: #EE7B70;
+        --abstain: #E2C46A;
+        --focus: #8FB0FF;
+        --persona-architect: #86A8E6;
+        --persona-debugger: #C59AD6;
+        --persona-counsel: #D7C38D;
+        color-scheme: dark;
+    }
+}
+
+/* Aliases for the component styles written against the Dracula names. */
+:root {
+    --bg: var(--paper);
+    --bg-lighter: var(--sheet);
+    --bg-light: var(--tint);
+    --fg: var(--ink);
+    --comment: var(--muted);
+    --selection: var(--tint);
+    --border: var(--rule);
+    --border-accent: var(--ink);
+    --purple: var(--ink);
+    --cyan: var(--ink);
+    --pink: var(--ink-2);
+    --green: var(--yes);
+    --red: var(--no);
+    --yellow: var(--abstain);
+    --orange: var(--persona-debugger);
+    --link: var(--ink);
+    --link-hover: var(--ink-2);
+    --box-border: var(--rule);
+    --box-bg: var(--tint);
+    --color-morningstar: var(--persona-judge);
+    --color-architect: var(--persona-architect);
+    --color-engineer: var(--persona-engineer);
+    --color-debugger: var(--persona-debugger);
+    --color-prophet: var(--persona-prophet);
+    --color-scribe: var(--persona-scribe);
+}
+
+/* Base */
+
+* { box-sizing: border-box; }
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--sans);
+    font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 1.75rem 0 0.75rem;
+    text-wrap: balance;
+}
+h1 { font-size: 2rem; font-weight: 400; }
+h2 { font-size: 1.5rem; font-weight: 400; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.05rem; }
+
+p { margin: 0.9rem 0; }
+
+a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-color: currentColor; }
+
+strong, b { font-weight: 600; }
+em, i { font-style: italic; }
+
+code {
+    background: var(--tint);
+    color: var(--ink);
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+    font: 0.88em var(--mono);
+}
+
+pre {
+    background: var(--tint);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1rem;
+    overflow-x: auto;
+    font: 0.85rem/1.55 var(--mono);
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+.court-box {
+    background: var(--tint);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ink);
+    font-family: var(--mono);
+    white-space: pre;
+    overflow-x: auto;
+}
+.court-box-header { font-weight: 700; }
+
+/* Personas: a name in its own hue, never decoration. */
+
+.personality-morningstar, [data-personality="morningstar"], .p-morningstar { color: var(--persona-judge); }
+.personality-architect, [data-personality="architect"], .p-architect { color: var(--persona-architect); }
+.personality-engineer, [data-personality="engineer"], .p-engineer { color: var(--persona-engineer); }
+.personality-debugger, [data-personality="debugger"], .p-debugger { color: var(--persona-debugger); }
+.personality-prophet, [data-personality="prophet"], .p-prophet { color: var(--persona-prophet); }
+.personality-scribe, [data-personality="scribe"], .p-scribe { color: var(--persona-scribe); }
+.p-morningstar, .p-architect, .p-engineer, .p-debugger, .p-prophet, .p-scribe { font-weight: 600; }
+
+/* Votes and rulings */
+
+.vote-yes { color: var(--yes); font-weight: 600; }
+.vote-no { color: var(--no); font-weight: 600; }
+.vote-abstain { color: var(--abstain); font-weight: 600; }
+.vote-recused { color: var(--muted); font-style: italic; }
+
+.vote-tally {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+.vote-result {
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.ruling {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--venus);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+.ruling-header { font: 700 1.25rem/1.25 var(--serif); margin-bottom: 1rem; }
+.ruling-decision { font-weight: 600; margin: 0.5rem 0; }
+.ruling-rationale { margin: 0.5rem 0; }
+.ruling-risk { color: var(--no); margin: 0.5rem 0; }
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.92em;
+}
+th, td {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+}
+th { color: var(--muted); font-weight: 600; }
+tbody tr:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+
+blockquote {
+    border-left: 3px solid var(--rule);
+    margin: 1rem 0;
+    padding: 0.25rem 1rem;
+    color: var(--ink-2);
+    font: italic 1.02rem/1.55 var(--serif);
+}
+blockquote p { margin: 0.5rem 0; }
+
+ul, ol { margin: 1rem 0; padding-left: 1.6rem; }
+li { margin: 0.35rem 0; }
+li::marker { color: var(--muted); }
+
+hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+/* Transcripts and exports */
+
+.transcript-header {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.transcript-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.9em;
+}
+.transcript-meta strong { color: var(--ink); }
+.transcript-title { font: 400 1.5rem/1.2 var(--serif); margin-bottom: 1rem; }
+.transcript-begin, .transcript-end {
+    text-align: center;
+    color: var(--muted);
+    font: italic 0.95rem var(--serif);
+    margin: 2rem 0;
+    padding: 0.5rem;
+    border-top: 1px dashed var(--rule);
+    border-bottom: 1px dashed var(--rule);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem max(1.25rem, env(safe-area-inset-left, 0px)) 3rem max(1.25rem, env(safe-area-inset-right, 0px));
+}
+
+body.container > pre {
+    background: var(--sheet);
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+}
+
+.export-meta {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+    body { background: #fff; color: #000; }
+    .btn, #global-toolbar, #mobile-view-toggle, #llm-console { display: none !important; }
+}
