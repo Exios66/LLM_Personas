@@ -152,51 +152,9 @@ Convened a full bench trial to adopt the **15 most important expert domains** to
 
 ---
 
-## [2026-02-16] - Contempt & Prosecution Hearing: The People vs. Elon Musk (Xenon Fraud)
+## [2026-02-16] - Three Special Interest Hearings (since archived)
 
-### Special Interest Hearing (MORNINGSTAR)
-
-Convened a Contempt & Prosecution Hearing in Special Interest format for *The People vs. Elon Musk (regarding the Xenon Fraud)*. Investigative proceeding (no vote); purpose: establish factual record surrounding the Xenon approach failure and alleged investor fraud; contempt of the court of public opinion and investor trust.
-
-**Transcript:** `courtroom/transcripts/20260216_160000_special_interest_xenon_fraud_elon_musk.md`
-
-**Witnesses (3):** Forensic Accountant (fraud / disclosure), Xenon Engineer (technical impossibility of Xenon approach), Elon Musk (hostile witness; first principles / species-level justification).
-
-**Personalities:** ARCHITECT (structural lies), ENGINEER (technical failure), DEBUGGER (edge cases / fraud unraveling), PROPHET (vision vs execution), COUNSEL (innovation-risk mitigation).
-
-**Spectators:** Dr. Echo Sageseeker (Great Man / psychohistory), Dr. Harley Scarlet Quinn (satirical grift) (technical reality). Edward Cullen invoked (what Musk isn't saying).
-
-**Findings (5):** Xenon failure material and undisclosed; post-failure representations of continuity; structural design of communications was to maintain false narrative; respondent's justification (first principles / species-level); mitigating narrative (intent to preserve) noted without negating findings.
-
----
-
-## [2026-02-16] - Special Inquiry Hearing: Bohemian Grove
-
-### Special Inquiry (MORNINGSTAR)
-
-Convened an extensive Special Inquiry Hearing into the Bohemian Grove—a private 2,700-acre retreat owned by the Bohemian Club in Northern California. Investigative proceeding (no vote); purpose: establish factual record.
-
-**Transcript:** `courtroom/transcripts/20260216_120000_special_interest_special-inquiry-bohemian-grove.md`
-
-**Witnesses (9):** Professor Ashworth (history), Dr. Voss (sociology), Mr. Chenoweth (former staff), Dr. Marsh (ritual studies), Senator Hargrove (political activity), Ms. Torres (journalism), Mr. Whitfield (club defense), Dr. Webb (power structure), Professor Vance (constitutional law).
-
-**Findings (6):** Evolution from artistic to elite membership; documented political activity despite motto; Cremation of Care as published theatrical ritual; secrecy through rules and isolation; unresolved tension between "no business" policy and networking; legal protections limit transparency.
-
-**Spectators:** Dr. Echo Sageseeker, Dr. Harley Scarlet Quinn. Edward Cullen invoked.
-
----
-
-## [2026-02-16] - Special Interest Hearing: Internal Security (Aegis-Integrated)
-
-### Special Interest Hearing (MORNINGSTAR + AEGIS PROTOCOL)
-
-Convened an internal security hearing assessing secret leakage risk, operational sensitivity of transcripts/state/agents, portal export surfaces, prompt-injection hazards, and supply-chain volatility. Investigative proceeding (no vote); purpose: establish record + recommendations.
-
-**Transcript:** `courtroom/transcripts/20260216_133000_special_interest_internal_security_aegis.md`
-
-**Aegis:** Full Sage/Watcher/Chronicler Authority Assessment included (with Black Swan chaos injection stress-test).
-
-**Findings (5):** No working-tree secrets detected by common patterns; sensitive operational artifacts exist by design; tracked `portal/exports/` weakens containment boundary; exporter path is plausible untrusted-input→HTML vector; dominant risk is process/tooling gates rather than current detected secrets.
+Three investigative hearings (no vote) tested the special-interest format on subjects outside the court's purpose. Their transcripts were moved to `archive/transcripts/` on 2026-12-18 and are not part of the court record.
 
 ---
 
