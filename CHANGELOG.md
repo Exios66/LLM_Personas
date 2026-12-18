@@ -26,6 +26,13 @@ Format: `[YYYY-MM-DD] Category: Description (Vote if applicable)`
 - **Docs**: `docs/` is the single manual (`README.md`, `onboarding.md`, `the-court.md`, `commands.md`, glossary, runbook, edge cases); dated working notes moved to `docs/notes/`.
 - **Posit site**: `posit/site/` is generated at publish time and no longer committed. Repository links on published pages now point at the published page or at GitHub (unresolved-link warnings in the render: 41 → 2).
 - **pyproject.toml**: author, description, case-study homepage and source URL.
+- **Visual identity**: one look across the court record page, the live UI and the README. Record paper and court ink, verdigris for yes, seal red for no, Venus gold for the Judge and the Prophet; Libre Caslon and Public Sans. The live UI's `dracula.css` is replaced by `web/court.css` (light and dark).
+- **Court record page** (`portfolio/index.html`, the GitHub Pages landing page) rebuilt around a vote ledger: every vote on record, one row per ruling and one column per seat, with each ruling's votes and reasons below.
+- **Vote ledger image**: `scripts/build_portfolio_data.py` also writes `portfolio/vote-ledger.svg`, shown in the README; `--check` covers it.
+
+### Fixed
+
+- **Live UI transcript preview**: double-escaped regular expressions wrapped every character in bold and left `\n` in exported Markdown; tables now render as tables.
 
 ### Removed
 

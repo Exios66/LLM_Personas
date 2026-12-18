@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Morningstar Courtroom – Live Session</title>
-  <!-- Dracula base theme from existing portal -->
-  <link rel="stylesheet" href="dracula.css">
+  <title>MORNINGSTAR – live hearing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23B8811C' d='M16 1c.9 8.6 6.4 14.1 15 15-8.6.9-14.1 6.4-15 15-.9-8.6-6.4-14.1-15-15 8.6-.9 14.1-6.4 15-15z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="court.css">
   <style>
     /* Layout */
     body {
@@ -17,24 +20,45 @@
     }
 
     #app-header {
-      text-align: center;
-      padding: 1.5rem 0 1rem;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding: 0.5rem 0 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
     }
 
     #app-header-title {
-      font-size: 2.2rem;
-      color: var(--purple);
-      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
       margin: 0;
+      font: 700 1rem/1 var(--sans);
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+
+    #app-header-title svg {
+      width: 22px;
+      height: 22px;
+      color: var(--venus);
+      flex: none;
+    }
+
+    #app-header-title span {
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--muted);
+      margin-left: 0.35rem;
     }
 
     #app-header-subtitle {
-      color: var(--comment);
-      font-style: italic;
-      margin-top: 0.35rem;
-      font-size: 0.95rem;
+      color: var(--muted);
+      font: italic 0.98rem/1.4 var(--serif);
+      margin: 0;
+      max-width: 52ch;
     }
 
     .app-layout {
@@ -118,7 +142,8 @@
     /* Sections */
     .session-section {
       background: var(--bg-lighter);
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 1rem 1.25rem 1.25rem;
       margin-bottom: 1rem;
     }
@@ -131,15 +156,13 @@
     }
 
     .section-title {
-      font-size: 1.1rem;
-      color: var(--cyan);
+      font: 700 1.15rem/1.25 var(--serif);
+      color: var(--ink);
       margin: 0;
     }
 
     .section-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.72rem;
       color: var(--comment);
       border: 1px solid var(--border);
       padding: 0.15rem 0.4rem;
@@ -292,8 +315,8 @@
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--pink);
-      border-color: var(--pink);
+      background: var(--ink-2);
+      border-color: var(--ink-2);
     }
 
     .btn-secondary {
@@ -369,7 +392,7 @@
     }
 
     .personality-card-counsel {
-      border-left-color: var(--yellow);
+      border-left-color: var(--persona-counsel);
     }
 
     /* Autonomy toggle */
@@ -415,8 +438,8 @@
     }
 
     #transcript-preview-title {
-      font-size: 0.9rem;
-      color: var(--cyan);
+      font: 700 1rem/1.2 var(--serif);
+      color: var(--ink);
     }
 
     #transcript-preview-actions {
@@ -432,6 +455,13 @@
       padding: 0.5rem 0.6rem;
       border: 1px solid var(--border);
     }
+
+    #transcript-content h1 { font-size: 1.3rem; margin: 0.5rem 0; }
+    #transcript-content h2 { font-size: 1.12rem; margin: 1.25rem 0 0.4rem; }
+    #transcript-content h3, #transcript-content h4 { font-size: 0.98rem; margin: 1rem 0 0.35rem; }
+    #transcript-content p { margin: 0.35rem 0; }
+    #transcript-content table { margin: 0.5rem 0; font-size: 0.78rem; }
+    #transcript-content th, #transcript-content td { padding: 0.35rem 0.5rem 0.35rem 0; }
 
     #transcript-content pre {
       background: var(--bg-light);
@@ -474,7 +504,7 @@
       padding: 0.35rem 0.4rem;
       border-radius: 4px;
       background: var(--bg-light);
-      font-family: 'Fira Code', monospace;
+      font-family: var(--mono);
       font-size: 0.7rem;
     }
 
@@ -592,7 +622,7 @@
 
     @media (max-width: 640px) {
       #app-header-title {
-        font-size: 1.7rem;
+        flex-wrap: wrap;
       }
 
       .session-section {
@@ -624,8 +654,8 @@
 <body>
   <div id="app" class="container">
     <header id="app-header">
-      <h1 id="app-header-title">MORNINGSTAR COURTROOM</h1>
-      <p id="app-header-subtitle">"The rules exist not to constrain, but to ensure that when we err, we err consistently."</p>
+      <h1 id="app-header-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 1c.9 8.6 6.4 14.1 15 15-8.6.9-14.1 6.4-15 15-.9-8.6-6.4-14.1-15-15 8.6-.9 14.1-6.4 15-15z"/></svg>MORNINGSTAR<span>Live hearing</span></h1>
+      <p id="app-header-subtitle">“The rules exist not to constrain, but to ensure that when we err, we err consistently.”</p>
     </header>
 
     <div id="global-toolbar">
@@ -1716,7 +1746,7 @@
       lines.push(`**Dissent:** ${caseState.ruling.dissent || ''}`);
       lines.push('');
       lines.push('> *Transcript certified by MORNINGSTAR::SCRIBE*');
-      return lines.join('\\n');
+      return lines.join('\n');
     }
 
     function updateTranscriptFromState() {
@@ -1738,7 +1768,7 @@
         .replace(/>/g, '&gt;');
 
       // Code blocks
-      html = html.replace(/```(\w*)\\n([\\s\\S]*?)```/g, (match, lang, code) => {
+      html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
         return `<pre><code>${code.trim()}</code></pre>`;
       });
 
@@ -1749,14 +1779,14 @@
       html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
 
       // Bold and italic
-      html = html.replace(/\\*\\*(.+?)\\*\\*/g, '<strong>$1</strong>');
-      html = html.replace(/\\*(.+?)\\*/g, '<em>$1</em>');
+      html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
 
       // Inline code
       html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
 
       // Links
-      html = html.replace(/\\[(.+?)\\]\\((.+?)\\)/g, '<a href="$2">$1</a>');
+      html = html.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 
       // Horizontal rules
       html = html.replace(/^---$/gm, '<hr>');
@@ -1765,47 +1795,52 @@
       html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
 
       // Tables
-      html = html.replace(/\|(.+)\|/g, (match) => {
-        const cells = match.split('|').filter(c => c.trim());
-        if (cells.every(c => /^[-:\\s]+$/.test(c))) {
+      html = html.replace(/^\|(.+)\|\s*$/gm, (match) => {
+        const cells = match.trim().slice(1, -1).split('|');
+        if (cells.every(c => /^[-:\s]+$/.test(c))) {
           return '';
         }
-        const tag = 'td';
-        return '<tr>' + cells.map(c => `<${tag}>${c.trim()}</${tag}>`).join('') + '</tr>';
+        return '<tr>' + cells.map(c => `<td>${c.trim()}</td>`).join('') + '</tr>';
+      });
+      // Wrap each run of rows in a table; its first row is the header.
+      html = html.replace(/(?:^<tr>.*<\/tr>\n*)+/gm, (rows) => {
+        const list = rows.trim().split(/\n+/);
+        list[0] = list[0].replace(/<(\/?)td>/g, '<$1th>');
+        return '<table>' + list.join('') + '</table>\n';
       });
       // List items
       html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
 
       // Paragraphs
-      const lines = html.split('\\n');
+      const lines = html.split('\n');
       html = lines.map(line => {
         if (line.trim() &&
-          !line.startsWith('<') &&
-          !line.match(/^\\s*$/)) {
+          !/^<\/?(h\d|table|tr|pre|code|blockquote|li|hr|ul|ol|p)\b/.test(line) &&
+          !line.match(/^\s*$/)) {
           return `<p>${line}</p>`;
         }
         return line;
-      }).join('\\n');
+      }).join('\n');
 
       return html;
     }
 
     function applyPersonalityStyling(html) {
       const patterns = {
-        morningstar: /\\b(MORNINGSTAR|Morningstar)\\b/g,
-        architect: /\\b(ARCHITECT|Architect)\\b/g,
-        engineer: /\\b(ENGINEER|Engineer)\\b/g,
-        debugger: /\\b(DEBUGGER|Debugger)\\b/g,
-        prophet: /\\b(PROPHET|Prophet)\\b/g,
-        scribe: /\\b(SCRIBE|Scribe)\\b/g
+        morningstar: /\b(MORNINGSTAR|Morningstar)\b/g,
+        architect: /\b(ARCHITECT|Architect)\b/g,
+        engineer: /\b(ENGINEER|Engineer)\b/g,
+        debugger: /\b(DEBUGGER|Debugger)\b/g,
+        prophet: /\b(PROPHET|Prophet)\b/g,
+        scribe: /\b(SCRIBE|Scribe)\b/g
       };
       for (const [personality, pattern] of Object.entries(patterns)) {
         html = html.replace(pattern, `<span class="p-${personality}">$1</span>`);
       }
-      html = html.replace(/\\bYES\\b/g, '<span class="vote-yes">YES</span>');
-      html = html.replace(/\\bNO\\b/g, '<span class="vote-no">NO</span>');
-      html = html.replace(/\\bABSTAIN\\b/g, '<span class="vote-abstain">ABSTAIN</span>');
-      html = html.replace(/\\bRECUSED\\b/g, '<span class="vote-abstain">RECUSED</span>');
+      html = html.replace(/\bYES\b/g, '<span class="vote-yes">YES</span>');
+      html = html.replace(/\bNO\b/g, '<span class="vote-no">NO</span>');
+      html = html.replace(/\bABSTAIN\b/g, '<span class="vote-abstain">ABSTAIN</span>');
+      html = html.replace(/\bRECUSED\b/g, '<span class="vote-abstain">RECUSED</span>');
       return html;
     }
 
@@ -1831,7 +1866,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${(caseState.caseTitle || 'Morningstar Courtroom').replace(/"/g, '')}</title>
-  <link rel="stylesheet" href="dracula.css">
+  <link rel="stylesheet" href="court.css">
 </head>
 <body class="container">
 <pre>${escaped}</pre>

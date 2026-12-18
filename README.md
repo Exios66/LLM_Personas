@@ -1,4 +1,9 @@
-# MORNINGSTAR
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+    <img src="docs/assets/banner-light.svg" width="880" alt="MORNINGSTAR: a court where one language model argues every side, casts every vote and writes the ruling.">
+  </picture>
+</h1>
 
 **A persona framework that makes a language model argue before it decides, and leaves a written ruling behind.**
 
@@ -7,7 +12,8 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab)](pyproject.toml)
 
 **Case study:** [exios66.github.io/resume/projects/llm-personas.html](https://exios66.github.io/resume/projects/llm-personas.html),
-with a technical report and an appendix of every ruling.
+with a technical report and an appendix of every ruling. **Court record:**
+[exios66.github.io/LLM_Personas](https://exios66.github.io/LLM_Personas/), every ruling, vote and dissent on one page.
 
 MORNINGSTAR runs an engineering decision as a courtroom hearing. A matter about architecture, implementation or
 debugging is rated for feasibility (F0 to F5); from F3 up it must be deliberated. Five voting personas (Architect,
@@ -55,6 +61,14 @@ A motion passes when yes votes exceed no votes; the judge votes only to break a 
 expedited deliberations there are special-interest hearings (findings, no vote) and contempt hearings. The full
 procedure is in [docs/the-court.md](docs/the-court.md).
 
+## Every vote on record
+
+<img src="portfolio/vote-ledger.svg" width="850" alt="A ledger of all 63 recorded votes: one row per ruling, oldest first, one column per seat. Most rows are unanimous yes. The contempt hearing was rejected 1-4-0, the Prophet dissented twice and abstained once, and the Debugger cast the only other dissent.">
+
+Each row is a ruling and each column a seat. The image is regenerated from the transcripts with the export
+(`python3 scripts/build_portfolio_data.py`), and `--check` fails if it falls out of date. The
+[court record page](https://exios66.github.io/LLM_Personas/) has the same ledger with every vote's reason.
+
 ## A real ruling
 
 The first ruling of the July 2026 docket, case `2026-FEAT-001-001` (F5), word for word from
@@ -100,7 +114,7 @@ docs/         the manual
 executive/    hash-chained ruling log, override proofs, watchdog (a library; the runner does not call it yet)
 framework/    personas, procedures, feasibility framework, checklists, templates
 litigation/   command-line runner: prompt assembler, providers, transcript viewer
-portfolio/    the court record exported as JSON, and a showcase page
+portfolio/    the court record exported as JSON, the vote ledger image, and the court record page
 posit/        Quarto site published to Posit Connect Cloud
 scripts/      export and publishing scripts
 state/        session state and metrics
