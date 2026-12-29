@@ -175,7 +175,7 @@ Each significant ruling should have a full entry in this format:
 **Vote:** X-Y-Z  
 **Status:** BINDING | PERSUASIVE | DISTINGUISHED | OVERRULED  
 **Tags:** #tag1 #tag2 #tag3  
-**Transcript:** [courtroom/transcripts/YYYY-MM-DD-slug.md](path) — Filename per [core/case-format.md](../core/case-format.md)
+**Transcript:** [courtroom/transcripts/YYYY-MM-DD-slug.md](path) — Filename per [framework/core/case-format.md](../framework/core/case-format.md)
 
 #### Matter
 

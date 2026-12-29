@@ -9,7 +9,7 @@
 
 ### F4+ Specialist Pilot (in effect)
 
-Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching data, locale, or regulatory scope, the Judge shall consider seating at least one relevant specialist. **Pilot review:** originally due 2026-05-18; verified *not yet held* on 2026-11-29 and **rescheduled to 2026-12-18**. Evidence brief: `docs/f4-specialist-pilot-review-brief.md` (issue #128). See `docs/morningstar-inventory-phase2-4.md` and `core/procedures.md` (§ Matter Triage, § F4+ Specialist Pilot).
+Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching data, locale, or regulatory scope, the Judge shall consider seating at least one relevant specialist. **Pilot review:** originally due 2026-05-18; verified *not yet held* on 2026-11-29 and **rescheduled to 2026-12-18**. Evidence brief: `docs/notes/f4-specialist-pilot-review-brief.md` (issue #128). See `docs/morningstar-inventory-phase2-4.md` and `framework/core/procedures.md` (§ Matter Triage, § F4+ Specialist Pilot).
 
 **Jul 25 application:** Pilot actively used — AI_ML, Security, Compliance, Ethics, Documentation specialists seated across the hot-button docket.
 
@@ -78,8 +78,7 @@ Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching
 ### Key Context
 <!-- Critical information the court must remember across interactions -->
 
-- **2026-07-25 Hot-Button Docket:** Four expansive proceedings with spectators (Echo, Harley, Uncle Ruckus), SMEs, and expert witnesses. Binding stack: APMS + SCG + AFAP + SEC-003 findings.
-- Xenon Fraud Hearing (2026-CONT-002): Special Interest Hearing held for *The People vs. Elon Musk*; 3 witnesses; 5 findings.
+- **2026-07-25 Hot-Button Docket:** Four expansive proceedings with spectators (Echo, Harley), SMEs, and expert witnesses. Binding stack: APMS + SCG + AFAP + SEC-003 findings.
 - Security posture (2026-SEC-001): No working-tree secrets detected by common patterns; primary risks process-driven.
 - Aegis Protocol (2026-ARCH-002): 15 enhancements adopted; handoff to LIL_JEFF.
 - Edward pattern: favor reducing operator memory load; design for tired rubber-stamp humans (Jul 25).
@@ -164,7 +163,7 @@ Per ruling 2026-02-17 (full deliberation gap analysis): for F4+ matters touching
 
 <!-- Freeform notes for the Scribe to reference -->
 
-**2026-07-25 Hot-Button Docket complete.** Court Reporter sync required for precedents, metrics, dashboard, manifest, Posit site, and GitHub Pages. Header parser in `courtroom/reporter.py` and `generate_manifest.py` updated to accept canonical `**Case No.:**` / `**Date:**` forms per `core/case-format.md`.
+**2026-07-25 Hot-Button Docket complete.** Court Reporter sync required for precedents, metrics, dashboard, manifest, Posit site, and GitHub Pages. Header parser in `courtroom/reporter.py` and `generate_manifest.py` updated to accept canonical `**Case No.:**` / `**Date:**` forms per `framework/core/case-format.md`.
 
 ---
 

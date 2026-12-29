@@ -2,7 +2,7 @@
 
 > *When expert input leads to poor outcomes, the court records it here for institutional learning.*
 
-This file is referenced by [`core/sme-framework.md`](../core/sme-framework.md). Add an entry whenever SME (Witness or Specialist) testimony or participation contributed to a suboptimal ruling, implementation, or outcome.
+This file is referenced by [`framework/core/sme-framework.md`](../framework/core/sme-framework.md). Add an entry whenever SME (Witness or Specialist) testimony or participation contributed to a suboptimal ruling, implementation, or outcome.
 
 ---
 

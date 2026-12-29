@@ -733,7 +733,7 @@
       ],
       "votes_match_tally": true,
       "hail_mary": "We should not only add a review date for dynamic assembly. We should add a pilot: one hearing type or one matter stream where the court must seat two specialists by rule—e.g. “All F4+ matters touching data or locale shall seat at least one of: compliance, i18n, performance, data-privacy (when added).” That forces the court to use the dynamic layer instead of defaulting to the core five.",
-      "words": 1904
+      "words": 1825
     },
     {
       "case_id": "2026-DEL-003-001",
@@ -798,7 +798,7 @@
       ],
       "votes_match_tally": true,
       "hail_mary": "We should not add 15 fixed domains. We should add five mandatory slots and ten rotating slots. The five mandatory new additions: data_privacy, observability, resilience, incident_response, ethics. The ten rotating: drawn from a larger pool (devops, cost, documentation, design_systems, frontend, mobile, ai_ml, data_engineering, sustainability, product, governance, qa_automation) and selected per deliberation by the Ju…",
-      "words": 2516
+      "words": 2434
     },
     {
       "case_id": "2026-DEL-004-001",
@@ -857,7 +857,7 @@
       ],
       "votes_match_tally": true,
       "hail_mary": "We should not only add a skills index. We should version skills. Each skill has a name, a source path, a \"when\" condition, and a version or date so that when we change a checklist or procedure, we know which agent skills are affected. Put in the index: \"Skill: State read/write. Source: state/current.md. When: session init and end.",
-      "words": 2184
+      "words": 2150
     },
     {
       "case_id": "2026-DOC-001-001",
@@ -978,7 +978,7 @@
       ],
       "votes_match_tally": true,
       "hail_mary": "Create a Plurilateral Model Commons Compact: signatory labs publish frontier open weights into an escrowed commons with synchronized capability evals, shared incident reporting, and automatic staged holdbacks when any signatory detects cyber-offensive jump. Non-signatories get delayed access. Turn rivalry into a transparency game-theory equilibrium—or admit we prefer fog.",
-      "words": 1855
+      "words": 1796
     },
     {
       "case_id": "2026-DEL-006-001",
@@ -1048,7 +1048,7 @@
       ],
       "votes_match_tally": true,
       "hail_mary": "Petition courts and regulators to adopt a machine-verifiable authority layer: filings carry a signed citation manifest that court systems validate against canonical reporters automatically, rejecting unresolved authorities at intake—human lawyers and agents alike. Move candor from honor system to protocol.",
-      "words": 1647
+      "words": 1603
     },
     {
       "case_id": "2026-FEAT-001-001",
@@ -1118,7 +1118,7 @@
       ],
       "votes_match_tally": true,
       "hail_mary": "Do not merely require a human click. Require a dual-plane autonomic judiciary: every production mutation is proposed by a Builder Agent and must be independently ratified by a separate Sentinel Agent with a different model family, different tool permissions, and no shared memory—plus a human for irreversible classes. Machine-speed peer review, human finality for blood-on-the-floor classes.",
-      "words": 2238
+      "words": 2146
     },
     {
       "case_id": "2026-SEC-003-001",
@@ -1147,7 +1147,7 @@
       "votes": [],
       "votes_match_tally": null,
       "hail_mary": null,
-      "words": 1799
+      "words": 1738
     }
   ],
   "dissents": [
@@ -1275,20 +1275,20 @@
     "votes_cast": 63,
     "domains": 27,
     "record": {
-      "documents": 29,
+      "documents": 20,
       "by_type": {
-        "deliberation": 18,
-        "special_inquiry": 6,
-        "handoff": 5
+        "deliberation": 15,
+        "special_inquiry": 1,
+        "handoff": 4
       },
-      "words": 52717
+      "words": 25879
     }
   },
   "engineering": {
-    "test_functions": 102,
-    "test_modules": 17,
+    "test_functions": 117,
+    "test_modules": 19,
     "python_modules": 33,
-    "python_loc": 5539,
+    "python_loc": 5660,
     "providers": [
       "Ollama",
       "LM Studio",

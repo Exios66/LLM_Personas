@@ -36,7 +36,7 @@ Executive output: Action record (what was done, when, proof if override)
 
 1. MORNINGSTAR completes deliberation and issues ruling
 2. Ruling is recorded in `executive/logs/judicial_decisions.log` (immutable)
-3. LIL_JEFF (or designated executor) implements per ruling
+3. The designated executor implements per ruling
 4. Executive action is logged; if override, proof is attached
 
 ### Handoff Document

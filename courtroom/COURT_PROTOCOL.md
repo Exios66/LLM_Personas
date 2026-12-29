@@ -182,7 +182,7 @@ Advisory-only: `ux`, `legal`
 - SME failures tracked in `state/sme-failures.md`
 - External sources must be flagged
 
-For complete protocol, see `core/sme-framework.md`.
+For complete protocol, see `framework/core/sme-framework.md`.
 
 ---
 
@@ -430,7 +430,7 @@ The record stands as documented.*
 
 ### Transcript Naming
 
-Per `core/case-format.md`. Special Interest Hearing transcripts use the naming convention:
+Per `framework/core/case-format.md`. Special Interest Hearing transcripts use the naming convention:
 
 ```
 YYYYMMDD_HHMMSS_special_interest_[subject_slug].md
@@ -860,7 +860,7 @@ For filenames: `YYYYMMDD_HHMMSS`
 - [ ] Maintain voice consistency
 - [ ] Record dissents
 - [ ] Track Prophet vindications
-- [ ] Log FX (infrastructural) proposals to the FX Registry (`core/MFAF.md`)
+- [ ] Log FX (infrastructural) proposals to the FX Registry (`framework/core/MFAF.md`)
 
 ---
 
@@ -917,7 +917,7 @@ This should be rare. The court notes its disapproval.
 1. Celebrate appropriately (not enthusiastically)
 2. Record in `state/current.md` → `prophetVindications`
 3. Update changelog under "Warned" category
-4. Use template: `templates/prophet-vindication.md`
+4. Use template: `framework/templates/prophet-vindication.md`
 
 ---
 

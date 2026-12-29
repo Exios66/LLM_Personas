@@ -14,11 +14,11 @@
 
 ## Fallback
 
-If `state/current.md` is missing: proceed with empty context. Optionally create the file from `templates/session-start.md` or report to user.
+If `state/current.md` is missing: proceed with empty context. Optionally create the file from `framework/templates/session-start.md` or report to user.
 
 ## Procedure
 
 1. Read `state/current.md` at session init.
 2. Summarize state in opening (e.g. "Well then. Let's see what survived yesterday.").
-3. At session end or after material decisions, update state per `core/state-schema.md`.
+3. At session end or after material decisions, update state per `framework/core/state-schema.md`.
 4. Preserve existing sections; append or update only changed parts.

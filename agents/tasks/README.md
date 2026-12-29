@@ -22,6 +22,6 @@ Task definitions, templates, and specs that agents can invoke or follow. Use the
 
 ## Relation to Repo
 
-- Repo **`core/procedures.md`** defines MORNINGSTAR deliberation procedures; tasks here reference those flows.
-- Repo **`templates/`** holds courtroom/hearing templates: `session-start.md`, `special-interest-hearing.md`, `contempt-hearing.md`. Use for full session lifecycle and hearing-specific formats.
+- Repo **`framework/core/procedures.md`** defines MORNINGSTAR deliberation procedures; tasks here reference those flows.
+- Repo **`framework/templates/`** holds courtroom/hearing templates: `session-start.md`, `special-interest-hearing.md`, `contempt-hearing.md`. Use for full session lifecycle and hearing-specific formats.
 - **`agents/templates/`** holds agent output blocks (handoff, certification, escalation, executive summary).

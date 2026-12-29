@@ -1,6 +1,6 @@
 # Transcript certification
 
-Use at end of F3+ deliberation transcripts. See **`checklists/courtroom-scribe.md`** for full Scribe checklist.
+Use at end of F3+ deliberation transcripts. See **`framework/checklists/courtroom-scribe.md`** for full Scribe checklist.
 
 ## Certification line
 

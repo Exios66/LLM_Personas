@@ -34,9 +34,6 @@ Let the record show this is classified F5 due to lasting impact on the court’s
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Fifteen. Not fourteen, not sixteen. *Fifteen.* Someone’s going to fight for slot fifteen like it’s the last lifeboat. Watch the Architect push for structure—resilience, observability, design_systems. The Engineer will want devops, cost, incident_response. Counsel will want ethics, data_privacy, sustainability. And the Judge gets to count twice. Place your bets on who the Judge sides with. 🃏💋
 
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Fifteen new domains means fifteen new entries in experts.yaml, fifteen more /summon and /seat options. Registry gets heavy. But if we’re gonna scale the court, we gotta name what we’re missing. data_privacy, observability, resilience, ai_ml—those are no-brainers. The rest is where the fight is. ⌨️
-
 ---
 
 ## PHASE 2: WITNESS TESTIMONY
@@ -99,11 +96,6 @@ The client’s interests and ethical boundaries demand consideration. I support 
 
 **MORNINGSTAR::PROPHET (Hail-Mary):**  
 We should not add 15 fixed domains. We should add **five mandatory slots** and **ten rotating slots**. The five mandatory new additions: data_privacy, observability, resilience, incident_response, ethics. The ten rotating: drawn from a larger pool (devops, cost, documentation, design_systems, frontend, mobile, ai_ml, data_engineering, sustainability, product, governance, qa_automation) and **selected per deliberation** by the Judge based on the matter. So we expand coverage without expanding every prompt. The court stays lean; the registry stays rich. Radical? Yes. Sustainable? Also yes.
-
----
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Prophet’s idea is “dynamic assembly” again—five fixed, ten on demand. Court already deferred that. But “five mandatory new” is a compromise. Might get one vote. ⌨️
 
 ---
 

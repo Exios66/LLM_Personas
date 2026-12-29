@@ -1,6 +1,6 @@
 # MORNINGSTAR Case Registry
 # Next available NNN per category per year. Scribe increments when assigning new case IDs.
-# Authority: Court ruling 2026-02-19 (Case Naming & Numbering). See core/case-format.md.
+# Authority: Court ruling 2026-02-19 (Case Naming & Numbering). See framework/core/case-format.md.
 
 year: 2026
 last_updated: "2026-07-25"

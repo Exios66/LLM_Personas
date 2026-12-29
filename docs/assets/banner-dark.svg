@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 168" width="880" height="168" role="img" aria-labelledby="t">
+<title id="t">MORNINGSTAR: a court where one language model argues every side, casts every vote and writes the ruling.</title>
+<g transform="translate(0 14) scale(1.5)"><path fill="#E2B04A" d="M16 1c.9 8.6 6.4 14.1 15 15-8.6.9-14.1 6.4-15 15-.9-8.6-6.4-14.1-15-15 8.6-.9 14.1-6.4 15-15z"/></g>
+<text x="64" y="44" fill="#E6EBF3" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="6">MORNINGSTAR</text>
+<text font-family="'Libre Caslon Text','Iowan Old Style',Georgia,'Times New Roman',serif" font-size="30" fill="#E6EBF3">
+<tspan x="0" y="108">A court where one language model argues every side,</tspan>
+<tspan x="0" y="148">casts every vote and writes the ruling.</tspan>
+</text>
+<text x="880" y="44" text-anchor="end" fill="#9AA6BF" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">A design exploration in prompt architecture</text>
+</svg>

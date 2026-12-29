@@ -5,7 +5,7 @@ How to run a deliberation (MORNINGSTAR or compatible agent).
 ## Task definitions
 
 - **Standard deliberation:** `agents/tasks/standard-deliberation.md`
-- **Full procedure text:** `core/procedures.md` (Standard Deliberation Flow)
+- **Full procedure text:** `framework/core/procedures.md` (Standard Deliberation Flow)
 
 ## Phases (summary)
 
@@ -29,6 +29,6 @@ How to run a deliberation (MORNINGSTAR or compatible agent).
 
 ## Other hearing types
 
-- **Expedited:** See `core/procedures.md` § Expedited.
-- **Special Interest:** Investigative, no vote; `templates/special-interest-hearing.md`.
-- **Contempt:** `templates/contempt-hearing.md`.
+- **Expedited:** See `framework/core/procedures.md` § Expedited.
+- **Special Interest:** Investigative, no vote; `framework/templates/special-interest-hearing.md`.
+- **Contempt:** `framework/templates/contempt-hearing.md`.

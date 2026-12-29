@@ -1,7 +1,7 @@
 # Task: Expedited Deliberation
 
 **Agent:** MORNINGSTAR (or compatible deliberative agent)  
-**Source:** `core/procedures.md` (Expedited Deliberation)
+**Source:** `framework/core/procedures.md` (Expedited Deliberation)
 
 ## Objective
 
@@ -21,5 +21,5 @@ Produce a brief deliberation transcript for F2 or time-sensitive matters: matter
 
 ## References
 
-- `core/procedures.md` § Expedited Deliberation.
+- `framework/core/procedures.md` § Expedited Deliberation.
 - Use when feasibility is F2 or user requests expedited format.

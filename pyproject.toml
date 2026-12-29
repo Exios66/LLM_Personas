@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "llm-personas"
 version = "0.0.4"
-description = "MORNINGSTAR: a deliberative AI courtroom framework for complex technical decisions."
+description = "MORNINGSTAR: a persona framework that makes a language model argue, vote and write a ruling before it decides."
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [
-  { name = "Exios", email = "noreply@example.com" },
+  { name = "Jack J. Burleson" },
 ]
 license = { text = "MIT" }
 classifiers = [
@@ -32,7 +32,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Exios66/LLM_Personas"
+Homepage = "https://exios66.github.io/resume/projects/llm-personas.html"
+Source = "https://github.com/Exios66/LLM_Personas"
 "Bug Tracker" = "https://github.com/Exios66/LLM_Personas/issues"
 
 [tool.setuptools]

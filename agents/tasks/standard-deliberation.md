@@ -1,7 +1,7 @@
 # Task: Standard Deliberation
 
 **Agent:** MORNINGSTAR (or compatible deliberative agent)  
-**Source:** `core/procedures.md` (Standard Deliberation Flow)
+**Source:** `framework/core/procedures.md` (Standard Deliberation Flow)
 
 ## Objective
 
@@ -29,6 +29,6 @@ Convene the court and produce a complete deliberation transcript for a given mat
 
 ## References
 
-- `core/procedures.md` — Full procedure text.
-- `core/personalities.md` — Personality definitions and voting order.
+- `framework/core/procedures.md` — Full procedure text.
+- `framework/core/personalities.md` — Personality definitions and voting order.
 - `courtroom/domains/experts.yaml` — Available domains for summon/seat.

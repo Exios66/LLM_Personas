@@ -58,3 +58,26 @@ def test_render_html_neutralises_script_breakouts() -> None:
     assert "<" not in body
     import json
     assert json.loads(body)["t"] == "</SCRIPT><script>alert(1)</script><!--"
+
+
+def test_vote_ledger_svg_draws_one_mark_per_recorded_vote() -> None:
+    import xml.etree.ElementTree as ET
+
+    data = bpd.build()
+    svg = bpd.render_ledger_svg(data)
+    root = ET.fromstring(svg)
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    assert root.find("s:title", ns) is not None and root.find("s:desc", ns) is not None
+    marks = [el for el in root.iter() if "mark" in (el.get("class") or "").split()]
+    assert len(marks) == sum(len(r["votes"]) for r in data["rulings"]) == data["stats"]["votes_cast"]
+    for kind in ("yes", "no", "abstain"):
+        want = sum(1 for r in data["rulings"] for v in r["votes"] if v["vote"].lower() == kind)
+        assert sum(1 for m in marks if kind in m.get("class", "").split()) == want
+
+
+def test_vote_ledger_svg_escapes_matter_text(monkeypatch) -> None:
+    import xml.etree.ElementTree as ET
+
+    data = bpd.build()
+    data["rulings"][0]["matter"] = 'Tags <b> & "quotes"'
+    ET.fromstring(bpd.render_ledger_svg(data))

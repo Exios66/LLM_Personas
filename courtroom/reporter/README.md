@@ -75,7 +75,7 @@ Load: `launchctl load ~/Library/LaunchAgents/com.morningstar.court-reporter.plis
 | `courtroom/portal/transcripts_manifest.json` | Regenerate |
 | `courtroom/precedents.md` | Add new entries (subagent) |
 | `state/metrics.md` | Sync from transcripts (subagent) |
-| `templates/project-dashboard.md` | Refresh (subagent) |
+| `framework/templates/project-dashboard.md` | Refresh (subagent) |
 | `state/current.md` | Validate (subagent) |
 | `CHANGELOG.md` | Verify (subagent) |
 

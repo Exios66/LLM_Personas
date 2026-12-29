@@ -311,7 +311,7 @@ At session end, the Scribe SHALL record:
 
 F3+ deliberations SHALL be preserved in `courtroom/transcripts/`:
 
-**Filename format:** Per `core/case-format.md` — Standard: `YYYY-MM-DD-[matter-slug].md`; Special Interest: `YYYYMMDD_HHMMSS_special_interest_[subject].md`; Handoff: `HANDOFF-YYYY-CATC-NNN.md`
+**Filename format:** Per `framework/core/case-format.md` — Standard: `YYYY-MM-DD-[matter-slug].md`; Special Interest: `YYYYMMDD_HHMMSS_special_interest_[subject].md`; Handoff: `HANDOFF-YYYY-CATC-NNN.md`
 
 ### 8.2 Transcript Contents
 
@@ -341,12 +341,12 @@ Every transcript MUST begin with these fields:
 
 | Field | Format | Validation |
 |-------|--------|------------|
-| **Case No.** | `YYYY-CATC-NNN-DDD` | Canonical format per `core/case-format.md` |
+| **Case No.** | `YYYY-CATC-NNN-DDD` | Canonical format per `framework/core/case-format.md` |
 | **Date** | `YYYY-MM-DD` | Must match filename date |
 | **Feasibility** | `F[3-5]` | Must be F3 or higher |
 | **Presiding** | Full title | Must be "The Honorable Lucius J. Morningstar" |
 
-**Case format authority:** `core/case-format.md`. Use `Case No.:` (not `Matter ID`). Category codes: ARCH, INFRA, DEL, CONT, SEC, EXEC, FEAT, BUG, MAINT, DOC.
+**Case format authority:** `framework/core/case-format.md`. Use `Case No.:` (not `Matter ID`). Category codes: ARCH, INFRA, DEL, CONT, SEC, EXEC, FEAT, BUG, MAINT, DOC.
 
 #### 8.4.2 Required Body Sections
 
@@ -400,9 +400,9 @@ Once certified:
 
 #### 8.4.6 Verification Checklist
 
-Before certification, the Scribe SHALL verify (see `checklists/courtroom-scribe.md` for full routine):
+Before certification, the Scribe SHALL verify (see `framework/checklists/courtroom-scribe.md` for full routine):
 
-- [ ] Case number follows format `YYYY-CATC-NNN-DDD` (see `core/case-format.md`)
+- [ ] Case number follows format `YYYY-CATC-NNN-DDD` (see `framework/core/case-format.md`)
 - [ ] Date matches filename
 - [ ] Feasibility level is F3+
 - [ ] All required sections present
@@ -443,11 +443,11 @@ To maintain judicial dignity and operational clarity, all transcript titles (the
 
 #### 8.5.2 Special Interest Hearings (Investigative)
 *   **Format:** `Special Inquiry: [Subject] — [Specific Focus]`
-*   *Example:* `Special Inquiry: Bohemian Grove — Structure, Influence, Secrecy`
+*   *Example:* `Special Inquiry: Checkout Outage — Timeline, Root Cause, Accountability`
 
 #### 8.5.3 Contempt & Prosecution Hearings (Adversarial)
 *   **Format:** `The Department of Existential Justice vs. [Respondent]`
-*   *Example:* `The Department of Existential Justice vs. Elon Musk`
+*   *Example:* `The Department of Existential Justice vs. The Flaky Integration Test`
 
 #### 8.5.4 Handoffs & Administrative Records
 *   **Format:** `Docket: [Subject] — [Phase/Action]`
@@ -520,7 +520,7 @@ Approved amendments SHALL be:
 | **Expedited Deliberation** | Time-sensitive F2 | Vote + ruling |
 | **Special Interest Hearing** | Investigative; establish facts | Findings + record (no vote) |
 
-Special Interest Hearings: See `core/procedures.md` and `templates/special-interest-hearing.md`.
+Special Interest Hearings: See `framework/core/procedures.md` and `framework/templates/special-interest-hearing.md`.
 
 ### Courtroom Spectators
 
@@ -528,7 +528,6 @@ Special Interest Hearings: See `core/procedures.md` and `templates/special-inter
 |-----------|------|-------|
 | **Dr. Echo Sageseeker** | Live psychohistorical commentator | NASCAR + Wall Street; 📘 bookends |
 | **Dr. Harley Scarlet Quinn** | Live satirical commentator | Uncensored, provocative; 🪞✨ or 🃏💋 bookends |
-| **Uncle Ruckus** | Technical commentator; code analyst | AAVE, laid-back; ⌨️ bookends |
 
 Spectators observe and comment; they do not vote or testify. See `courtroom/spectators.md`.
 

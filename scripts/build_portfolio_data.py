@@ -7,6 +7,7 @@ feasibility scale, and writes:
 
   portfolio/data/morningstar.json   machine-readable export for any site
   portfolio/index.html              the same data embedded in the showcase page
+  portfolio/vote-ledger.svg         every recorded vote as one image, for the README
 
 Output is deterministic (no wall-clock timestamps), so ``--check`` can verify in
 CI that the committed files match the current court record.
@@ -30,7 +31,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 TRANSCRIPTS = ROOT / "courtroom" / "transcripts"
 PRECEDENTS = ROOT / "courtroom" / "precedents.md"
-PERSONALITIES = ROOT / "core" / "personalities.md"
+PERSONALITIES = ROOT / "framework" / "core" / "personalities.md"
 EXPERTS = ROOT / "courtroom" / "domains" / "experts.yaml"
 RULES = ROOT / "courtroom" / "RULES.md"
 HEARING_PROMPTS = ROOT / "litigation" / "prompts" / "user"
@@ -39,12 +40,13 @@ TESTS = ROOT / "tests"
 OUT_DIR = ROOT / "portfolio"
 OUT_JSON = OUT_DIR / "data" / "morningstar.json"
 OUT_HTML = OUT_DIR / "index.html"
+OUT_SVG = OUT_DIR / "vote-ledger.svg"
 DATA_BEGIN = '<script id="morningstar-data" type="application/json">'
 DATA_END = "</script>"
 
 CASE_ID = r"\d{4}-[A-Z]+-\d{3}(?:-\d{3})?"
 # Header field holding the case ID: canonical "**Case No.:**", legacy "**Case No.**:"
-# and deprecated "**Matter ID:**" (grandfathered per core/case-format.md).
+# and deprecated "**Matter ID:**" (grandfathered per framework/core/case-format.md).
 CASE_FIELD = re.compile(
     r"\*\*(?:Case No\.|Matter ID)(?::\*\*|\*\*:)\s*(" + CASE_ID + r")"
 )
@@ -447,6 +449,114 @@ def render_html(data: dict, template: str) -> str:
     return template[:start] + payload + template[end:]
 
 
+def _xml(text: object) -> str:
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+
+def _fit(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[: limit - 1].rstrip(" -—:") + "…"
+
+
+def render_ledger_svg(data: dict) -> str:
+    """Draw every recorded vote as a ledger: one row per ruling, one column per seat.
+
+    Marks carry the class ``mark`` plus ``yes``, ``no`` or ``abstain``, and colours follow the
+    viewer's light or dark preference, so the same file reads on either GitHub theme.
+    """
+    standing = list(VOTING_MEMBERS)
+    left, seat_w, seated_w, tally_w = 336, 66, 88, 96
+    width = left + seat_w * len(standing) + seated_w + tally_w
+    head_h, row_h, legend_h = 44, 30, 46
+    rows = data["rulings"]
+    height = head_h + row_h * len(rows) + legend_h
+    xs = [left + seat_w * i + seat_w / 2 for i in range(len(standing))]
+    seated_x = left + seat_w * len(standing) + seated_w / 2
+    tally_x = width - 16
+
+    def mark(vote: str, cx: float, cy: float, extra: str = "") -> str:
+        kind = vote.lower()
+        cls = f"mark {kind}{(' ' + extra) if extra else ''}"
+        if kind == "yes":
+            return f'<circle class="{cls}" cx="{cx:g}" cy="{cy:g}" r="6.5"/>'
+        if kind == "no":
+            d = 5.5
+            return (f'<path class="{cls}" d="M{cx - d:g} {cy - d:g}L{cx + d:g} {cy + d:g}M{cx + d:g} {cy - d:g}'
+                    f'L{cx - d:g} {cy + d:g}"/>')
+        return f'<path class="{cls}" d="M{cx - 6:g} {cy:g}H{cx + 6:g}"/>'
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
+        f'height="{height}" role="img" aria-labelledby="t d">',
+        "<title id=\"t\">MORNINGSTAR vote ledger</title>",
+        f"<desc id=\"d\">Every vote on record: {data['stats']['voted_rulings']} voted rulings and "
+        f"{data['stats']['votes_cast']} votes, oldest ruling first. Filled circle is yes, cross is no, "
+        "dash is an abstention, a small dot means the seat was empty. One model cast every vote.</desc>",
+        "<style>",
+        "svg{--paper:#F5F7FA;--ink:#16233F;--muted:#5B6680;--rule:#D6DCE6;--yes:#2B7A62;--no:#B5392F;"
+        "--abstain:#8C94A8;--empty:#C9D0DC;--venus:#B8811C}",
+        "@media (prefers-color-scheme:dark){svg{--paper:#0E1830;--ink:#E6EBF3;--muted:#9AA6BF;--rule:#2A3858;"
+        "--yes:#5CC29F;--no:#EE7B70;--abstain:#8E99B3;--empty:#34446A;--venus:#E2B04A}}",
+        "text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:var(--ink);font-size:13px}",
+        ".bg{fill:var(--paper);stroke:var(--rule)}.rule{stroke:var(--rule)}.h{fill:var(--muted);font-weight:600;"
+        "font-size:12px}.sub{fill:var(--muted);font-size:11px}.t{font-weight:600}.rej{fill:var(--no);font-weight:600}",
+        ".yes{fill:var(--yes)}.judge{fill:var(--venus)}.no{stroke:var(--no);stroke-width:2.6;stroke-linecap:round;fill:none}",
+        ".abstain{stroke:var(--abstain);stroke-width:2.6;stroke-linecap:round}.empty{fill:var(--empty)}",
+        ".note{fill:var(--muted);font-style:italic;font-size:12px}",
+        "</style>",
+        f'<rect class="bg" x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10"/>',
+        f'<text class="h" x="16" y="27">Matter</text>',
+    ]
+    for x, name in zip(xs, standing):
+        out.append(f'<text class="h" x="{x:g}" y="27" text-anchor="middle">{name.title()}</text>')
+    out.append(f'<text class="h" x="{seated_x:g}" y="27" text-anchor="middle">Seated</text>')
+    out.append(f'<text class="h" x="{tally_x}" y="27" text-anchor="end">Tally</text>')
+    sx = left + seat_w * len(standing)
+    out.append(f'<path class="rule" d="M16 {head_h - 0.5}H{width - 16}M{sx} 12V{head_h + row_h * len(rows)}" '
+               'stroke-dasharray="0" fill="none"/>')
+
+    for i, r in enumerate(rows):
+        y0 = head_h + row_h * i
+        cy = y0 + row_h / 2
+        label = _fit(r["matter"], 44)
+        out.append(f'<text x="16" y="{cy + 4.5:g}">{_xml(label)}</text>')
+        if i:
+            out.append(f'<path class="rule" d="M16 {y0 - 0.5:g}H{width - 16}" opacity="0.55"/>')
+        tally = r.get("tally")
+        if not tally:
+            out.append(f'<text class="note" x="{(left + sx) / 2:g}" y="{cy + 4:g}" text-anchor="middle">'
+                       "Special inquiry: findings, no vote</text>")
+            out.append(f'<text class="sub" x="{tally_x}" y="{cy + 4:g}" text-anchor="end">Findings</text>')
+            continue
+        by_member = {v["member"]: v["vote"] for v in r["votes"]}
+        for x, name in zip(xs, standing):
+            vote = by_member.get(name)
+            out.append(mark(vote, x, cy) if vote else f'<circle class="empty" cx="{x:g}" cy="{cy:g}" r="2"/>')
+        extra = [v for v in r["votes"] if v["member"] not in standing]
+        for j, v in enumerate(extra):
+            cx = seated_x + (j - (len(extra) - 1) / 2) * 18
+            out.append(mark(v["vote"], cx, cy, "judge" if v["member"] == "JUDGE" else ""))
+        adopted = tally["yes"] > tally["no"]
+        out.append(f'<text class="t" x="{tally_x - 62}" y="{cy + 4.5:g}" text-anchor="end">'
+                   f'{tally["yes"]}–{tally["no"]}–{tally["abstain"]}</text>')
+        out.append(f'<text class="{"sub" if adopted else "rej"}" x="{tally_x}" y="{cy + 4.5:g}" '
+                   f'text-anchor="end">{"Adopted" if adopted else "Rejected"}</text>')
+
+    ly = head_h + row_h * len(rows) + 28
+    out.append(f'<path class="rule" d="M16 {ly - 28 + 0.5}H{width - 16}"/>')
+    lx = 16
+    for kind, text in (("yes", "Yes"), ("no", "No"), ("abstain", "Abstained"), ("judge", "Judge, counted twice")):
+        if kind == "judge":
+            out.append(f'<circle class="judge" cx="{lx + 6}" cy="{ly - 4}" r="6.5"/>')
+        else:
+            out.append(mark(kind.upper(), lx + 6, ly - 4).replace('class="mark ', 'class="key '))
+        out.append(f'<text class="sub" x="{lx + 18}" y="{ly}">{text}</text>')
+        lx += 34 + len(text) * 6.4
+    out.append(f'<text class="sub" x="{width - 16}" y="{ly}" text-anchor="end">One model cast every vote.</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Build MORNINGSTAR portfolio data.")
     parser.add_argument("--check", action="store_true", help="Fail if committed outputs are stale")
@@ -455,11 +565,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     data = build()
     json_text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     html_text = render_html(data, OUT_HTML.read_text(encoding="utf-8"))
+    svg_text = render_ledger_svg(data)
 
     if args.check:
         stale = [
             str(p.relative_to(ROOT))
-            for p, want in ((OUT_JSON, json_text), (OUT_HTML, html_text))
+            for p, want in ((OUT_JSON, json_text), (OUT_HTML, html_text), (OUT_SVG, svg_text))
             if not p.exists() or p.read_text(encoding="utf-8") != want
         ]
         if stale:
@@ -471,8 +582,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json_text, encoding="utf-8")
     OUT_HTML.write_text(html_text, encoding="utf-8")
+    OUT_SVG.write_text(svg_text, encoding="utf-8")
     s = data["stats"]
-    print(f"Wrote {OUT_JSON.relative_to(ROOT)} and {OUT_HTML.relative_to(ROOT)}: "
+    print(f"Wrote {OUT_JSON.relative_to(ROOT)}, {OUT_HTML.relative_to(ROOT)} and {OUT_SVG.relative_to(ROOT)}: "
           f"{s['rulings']} rulings, {s['votes_cast']} recorded votes, {s['domains']} domains")
     return 0
 

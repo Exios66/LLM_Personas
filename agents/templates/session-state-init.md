@@ -1,12 +1,12 @@
 # Session state init (minimal)
 
-Use when initializing or resetting `state/current.md`. For full template with all sections, see **`templates/session-start.md`**.
+Use when initializing or resetting `state/current.md`. For full template with all sections, see **`framework/templates/session-start.md`**.
 
 ```markdown
 # MORNINGSTAR Session State
 
 > *Last updated: [YYYY-MM-DD]*
-> *Session: [YYYY-CATC-NNN]*  (per core/case-format.md)
+> *Session: [YYYY-CATC-NNN]*  (per framework/core/case-format.md)
 
 ---
 

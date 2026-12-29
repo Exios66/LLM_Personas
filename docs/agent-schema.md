@@ -14,7 +14,7 @@ Canonical description of optional agent frontmatter for Cursor subagents in this
 
 | Attribute    | Type   | Description |
 |-------------|--------|--------------|
-| `name`      | string | Agent identifier (e.g. `morningstar`, `lil-jeff`, `octavius`). Used for invocation and handoffs. |
+| `name`      | string | Agent identifier (e.g. `morningstar`, `court-reporter`). Used for invocation and handoffs. |
 | `description` | string | When to use this agent. Shown in UI and used for routing; keep concise and actionable. |
 
 ---
@@ -63,4 +63,4 @@ These remain N/A unless Cursor gains equivalent configuration surfaces.
 - **Handoff:** `courtroom/transcripts/HANDOFF-2026-ARCH-001.md`
 - **Precedent:** 2026-ARCH-001-001 (BINDING)
 - **CrewAI:** [Customizing Agents — Key attributes](https://docs.crewai.com/how-to/Customizing-Agents/#key-attributes-for-customization)
-- **Protocol:** `core/inter-agent-protocol.md` (handoff and `allow_delegation`)
+- **Protocol:** `framework/core/inter-agent-protocol.md` (handoff and `allow_delegation`)

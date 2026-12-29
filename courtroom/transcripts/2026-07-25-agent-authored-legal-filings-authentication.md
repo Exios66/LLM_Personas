@@ -6,7 +6,7 @@
 **Presiding:** The Honorable Lucius J. Morningstar  
 **Seated Specialists:** MORNINGSTAR::COMPLIANCE (voting), MORNINGSTAR::DOCUMENTATION (voting)  
 **Expert Witnesses:** Legal Advisor (advisory), Ethics Expert, QA Automation Expert, Data Privacy Expert  
-**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn; Uncle Ruckus
+**Gallery:** Dr. Echo Sageseeker; Dr. Harley Scarlet Quinn
 
 ---
 
@@ -34,9 +34,6 @@ Classified **F4** due to significant professional-ethics tradeoffs, court integr
 
 **DR. HARLEY SCARLET QUINN (Live Commentary):**  
 🃏💋 Hallucinated case law. The gift that keeps on sanctioning. Watch Debugger ask what happens when the citation is null and the judge is not. 🃏💋
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ If your agent invents *Smith v. Reality*, you don’t have a research assistant—you have a contempt machine with autocomplete. ⌨️
 
 ---
 
@@ -203,9 +200,6 @@ The court has ruled. “The model said so” is not a defense in this courtroom�
 
 **DR. ECHO SAGESEEKER (Live Commentary):**  
 📘 Unanimous again. The court refuses to let autocomplete practice law. Maslow: safety of the adjudicative system over self-actualization of the toolchain. 📘
-
-**UNCLE RUCKUS (Live Commentary):**  
-⌨️ Verify the cite. Sign your name. Keep the privilege. Revolutionary stuff. ⌨️
 
 ---
 

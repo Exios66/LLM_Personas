@@ -5,7 +5,7 @@ MORNINGSTAR Court Reporter — Documentation Integration Script
 Audits courtroom and litigation transcripts, regenerates portal manifest,
 and outputs a report for full integration (precedents, metrics, dashboard).
 
-Authenticates transcript filenames per core/case-format.md. Flags non-conforming
+Authenticates transcript filenames per framework/core/case-format.md. Flags non-conforming
 files for rename. Validates headers (Case No., certification).
 
 Run every 3 hours via cron, or invoke before Court Reporter subagent.
@@ -31,7 +31,7 @@ COURTROOM_TRANSCRIPTS = REPO_ROOT / "courtroom" / "transcripts"
 LITIGATION_TRANSCRIPTS = REPO_ROOT / "litigation" / "transcripts"
 CERTIFICATION_MARKER = "Transcript certified by MORNINGSTAR::SCRIBE"
 
-# Filename patterns — per core/case-format.md
+# Filename patterns — per framework/core/case-format.md
 STANDARD_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}-.+")
 SPECIAL_INTEREST_PATTERN = re.compile(r"^\d{8}_\d{6}_special_interest_.+")
 LEGACY_SPECIAL_PATTERN = re.compile(r"^\d{8}_\d{6}_.+")  # YYYYMMDD_HHMMSS_topic (grandfathered)
@@ -60,7 +60,7 @@ def _skip_file(name: str) -> bool:
 
 
 def _extract_header_info(content: str) -> dict:
-    """Extract Case No., Date from transcript header. Per core/case-format.md."""
+    """Extract Case No., Date from transcript header. Per framework/core/case-format.md."""
     info = {"case_no": None, "date": None, "uses_matter_id": False}
     m = CASE_NO_PATTERN.search(content)
     if m:
@@ -246,7 +246,7 @@ def main() -> None:
     if args.rename:
         to_rename = [e for e in court_uncert + lit_uncert if e.get("rename_suggested")]
         if to_rename:
-            print("\n## Rename (per core/case-format.md)")
+            print("\n## Rename (per framework/core/case-format.md)")
             renamed = _do_renames(to_rename, args.yes)
             print(f"  Renamed: {renamed}")
             if renamed:
@@ -274,7 +274,7 @@ def main() -> None:
     print("\n## ACTION REQUIRED (Court Reporter: complete or face contempt)")
     print("  The agent MUST act on this output. Do not merely report.")
     print("")
-    print("  1. AUTHENTICATE/RENAME: Ensure all transcripts follow core/case-format.md.")
+    print("  1. AUTHENTICATE/RENAME: Ensure all transcripts follow framework/core/case-format.md.")
     print("     - Uncertified with non-canonical names: rename (e.g. courtroom/reporter.py --rename)")
     print("     - Certified legacy: leave as-is (grandfathered); ensure in precedents")
     print("     - Header: use Case No. (not Matter ID); Date must match filename")
@@ -284,11 +284,11 @@ def main() -> None:
         case = f" [{e.get('case_no', '?')}]" if e.get("case_no") else ""
         print(f"     - {e['path']}{case}")
     print("  3. METRICS: Sync state/metrics.md from transcript data")
-    print("  4. DASHBOARD: Update templates/project-dashboard.md (transcript counts, metrics)")
-    print("  5. STATE: Validate state/current.md per core/state-schema.md")
+    print("  4. DASHBOARD: Update framework/templates/project-dashboard.md (transcript counts, metrics)")
+    print("  5. STATE: Validate state/current.md per framework/core/state-schema.md")
     print("  6. CHANGELOG: Verify CHANGELOG.md has recent decisions")
     print("")
-    print("  7. WINDDOWN CHECKLIST VERIFICATION (per checklists/courtroom-scribe.md):")
+    print("  7. WINDDOWN CHECKLIST VERIFICATION (per framework/checklists/courtroom-scribe.md):")
     print("     - [ ] CHANGELOG updated with decisions")
     print("     - [ ] All transcripts archived in correct location")
     print("     - [ ] state/current.md checkpointed")

@@ -279,7 +279,7 @@ def _run_config_flow(
     hidx = menu("Hearing type", ht_choices, default=1)
     hearing_type = hearing_types[hidx][0]
 
-    no_spectators = not confirm("Include spectators (Dr. Echo, Dr. Harley, Uncle Ruckus)?", default=True)
+    no_spectators = not confirm("Include spectators (Dr. Echo, Dr. Harley)?", default=True)
 
     sub_section("Save transcript")
     save_choices = [

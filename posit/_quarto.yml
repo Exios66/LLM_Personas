@@ -34,19 +34,13 @@ website:
       - text: Guide
         menu:
           - href: site/guide/quick-start.md
-            text: Quick Start
+            text: Getting Started
           - href: site/guide/the-court.md
             text: The Court
           - href: site/guide/command-reference.md
             text: Commands
-          - href: site/guide/procedures.md
+          - href: site/core/procedures.md
             text: Procedures
-          - href: site/guide/when-to-convene.md
-            text: When to Convene
-          - href: site/guide/domains-and-experts.md
-            text: Domains & Experts
-          - href: site/guide/companion-personas.md
-            text: Companion Personas
           - href: site/guide/glossary.md
             text: Glossary
       - text: Framework
@@ -81,14 +75,12 @@ website:
             text: Model Card
           - href: site/project/metrics.md
             text: Metrics
-          - href: site/project/architecture.md
-            text: Architecture
           - href: site/project/changelog.md
             text: Changelog
           - href: site/project/security.md
             text: Security
-          - href: site/guide/repository-map.md
-            text: Repository Map
+          - href: site/guide/home.md
+            text: Documentation
     right:
       - icon: github
         href: https://github.com/Exios66/LLM_Personas
@@ -113,14 +105,12 @@ website:
           - Getstarted.md
           - site/apps/index.md
           - site/guide/quick-start.md
-          - site/guide/onboarding.md
       - section: "The Court"
         contents:
           - site/guide/the-court.md
           - site/core/personalities.md
           - site/guide/command-reference.md
-          - site/guide/procedures.md
-          - site/guide/when-to-convene.md
+          - site/core/procedures.md
           - site/courtroom/spectators.md
       - section: "Law & procedure"
         contents:
@@ -133,7 +123,6 @@ website:
           - site/guide/edge-cases.md
       - section: "Experts & memory"
         contents:
-          - site/guide/domains-and-experts.md
           - site/courtroom/experts.md
           - site/core/sme-framework.md
           - site/courtroom/precedents.md
@@ -142,9 +131,6 @@ website:
           - site/project/current-state.md
       - section: "Agents & tooling"
         contents:
-          - site/guide/companion-personas.md
-          - site/guide/inter-agent-protocol.md
-          - site/guide/aegis-protocol.md
           - site/litigation/runner.md
           - site/litigation/openrouter.md
           - site/executive/protocol.md
@@ -154,9 +140,9 @@ website:
         contents:
           - site/guide/glossary.md
           - site/guide/runbook.md
-          - site/guide/repository-map.md
+          - site/guide/home.md
+          - site/core/inter-agent-protocol.md
           - site/project/modelcard.md
-          - site/project/architecture.md
           - site/project/agent-schema.md
           - site/project/agent-skills.md
           - site/project/security.md
